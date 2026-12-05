@@ -1368,3 +1368,12 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
   .offer::after,.offer__tag i::after,.plan__offer{animation:none}
   .offer__steps li{opacity:1;translate:none;transition:none}.offer__fill{height:100%;transition:none}
 }
+
+/* 8-link menu: tighten on small laptops before the burger takes over at 940px */
+@media(min-width:941px) and (max-width:1060px){
+  .nav__in{gap:1rem}
+  .nav__links{gap:.6rem}
+  .nav__links a{font-size:.66rem;letter-spacing:.07em}
+  .nav__logo img{height:36px}
+  .nav__cta{padding:.65rem 1rem}
+}

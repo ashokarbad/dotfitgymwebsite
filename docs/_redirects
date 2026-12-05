@@ -5,11 +5,11 @@
 /corporate-wellness.html  /services.html#corporate  301
 /sports-wear.html  /nutrition.html#wear  301
 /gallery.html  /transformations.html  301
-/activities.html  /transformations.html#highlights  301
-/activity.html  /transformations.html#highlights  301
-/dpl.html  /transformations.html#highlights  301
-/trekking.html  /transformations.html#highlights  301
-/fitness-challenges.html  /transformations.html#highlights  301
+/activities.html  /transformations.html#activities  301
+/activity.html  /transformations.html#activities  301
+/dpl.html  /transformations.html#activities  301
+/trekking.html  /transformations.html#activities  301
+/fitness-challenges.html  /transformations.html#activities  301
 /join.html  /membership.html#trial  301
 /shop.html  /nutrition.html#shop  301
 /*  /404.html  404
