@@ -111,19 +111,14 @@ def filter_pills(categories):
         '<div class="tt-cats filters rv" id="classCatFilters" role="group" aria-label="Class">%s</div>'
         % (days, SUN, MOON, "".join(cats)))
 
-def preview_card(c):
-    b = c["batches"][0]
-    days_str = " • ".join(DAY_SHORT[d] for d in b["days"])
+def preview_bar(total):
+    """Home page: the timetable's dark bar, cut down to today + a link."""
     return (
-        '<article class="classcard rv"><div class="classcard__top"><h3>%s</h3>'
-        '<span class="classcard__level">%s</span></div>'
-        '<div class="classcard__batches"><div class="batch">'
-        '<p class="batch__label">%s</p><p class="batch__days">%s</p>'
-        '<p class="batch__time">%s</p></div></div></article>' % (
-            esc(c["name"]), esc(b["time_of_day"].title()),
-            esc(b["label"]), esc(days_str), esc(b["start"]),
-        )
-    )
+        '<div class="tt-bar tt-bar--mini rv">'
+        '<div class="tt-mini"><span class="tt-mini__day" data-tt-today>Today</span>'
+        '<span class="tt-mini__count" data-tt-count>%d classes every week, morning and evening</span></div>'
+        '<a class="btn btn--primary btn--sm" href="classes.html">Full timetable <span aria-hidden="true">→</span></a>'
+        '</div>' % total)
 
 
 def main():
@@ -151,10 +146,12 @@ def main():
     if ph:
         print("  note: %d batches have no real instructor name yet (hidden on the page)" % ph)
 
-    # index.html — short preview (first 3 classes, first batch only)
+    # index.html — short preview (first 3 classes, same cards as the timetable)
     preview = classes[:3]
     if preview:
-        preview_grid = '<div class="classgrid rv">\n' + "\n".join(preview_card(c) for c in preview) + "\n</div>"
+        # Same cards as classes.html (live status, week dots, Book links)
+        preview_grid = (preview_bar(len(classes)) + '\n<div class="ttgrid ttgrid--preview">\n'
+                        + "\n".join(class_card(c, i) for i, c in enumerate(preview)) + "\n</div>")
         path = os.path.join(SITE, "index.html")
         with open(path, encoding="utf-8") as fh:
             html = fh.read()

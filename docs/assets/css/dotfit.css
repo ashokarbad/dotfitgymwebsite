@@ -1737,3 +1737,16 @@ html,body{background:var(--paper)}
 .ttb__book:hover{background:var(--lime);color:#16170F;transform:translateY(-1px)}
 .ttb__book:hover span{transform:translateX(3px)}
 @media(max-width:380px){.ttb__week i{width:21px;height:21px}}
+
+/* ═══════════════════════════════════════════════════════════════
+   Timetable preview on the home page — same theme as classes.html
+   ═══════════════════════════════════════════════════════════════ */
+.tt-bar--mini{margin-bottom:1.6rem;padding:.7rem .7rem .7rem 1.2rem}
+.tt-mini{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.tt-mini__day{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-display);font-weight:800;font-size:.8rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.tt-mini__day::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(188,214,65,.18)}
+.tt-mini__count{font-size:.86rem;color:rgba(255,255,255,.62)}
+.tt-bar--mini .btn{flex:none}
+@media(max-width:1100px) and (min-width:761px){.ttgrid--preview .ttc:nth-child(3){display:none}}
+@media(max-width:760px){.tt-bar--mini{padding:1rem}.tt-bar--mini .btn{justify-content:center}}

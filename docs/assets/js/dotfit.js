@@ -338,10 +338,11 @@ const DOTFIT = {
   });
 
 
-  /* ── Weekly timetable (classes.html) ──
+  /* ── Weekly timetable (classes.html, and the preview on index.html) ──
      Day / batch / class filters combine (AND). Today (Pune time) is marked
-     on the day strip and in every card; today's batches get a live chip. */
-  const ttGrid = $('#classGrid');
+     on the day strip and in every card; today's batches get a live chip.
+     The home preview has no filters — only the live chips and today bar. */
+  const ttGrid = $('#classGrid') || $('.ttgrid');
   if (ttGrid) {
     const KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
     const todayKey = KEYS[now.day];
@@ -362,6 +363,10 @@ const DOTFIT = {
       if (ahead === 0) b.classList.add('is-today');
     });
     $$('.ttb__week i[data-d="' + todayKey + '"]').forEach(i => i.classList.add('is-today'));
+
+    // Home preview bar: "Today · Sun 6 Dec"
+    const todayEl = $('[data-tt-today]');
+    if (todayEl) todayEl.textContent = 'Today · ' + base.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
     // Live status for today's batches
     const live = () => {
