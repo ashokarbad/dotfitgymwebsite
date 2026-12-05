@@ -59,3 +59,9 @@ Slots with no photo yet (sports, rehab, nutrition, shop, corporate, about,
 DPL, trekking, challenges, community) show the brand dot pattern until a file
 with the right name is added — add a matching `image-set` line in the
 `@supports` block when you add a `.webp`.
+
+## Theme
+
+The whole site uses the dark "premium" theme. It lives in one block at the end of
+`docs/assets/css/dotfit.css` ("DARK THEME"), which flips the colour variables and
+fixes a few hard-coded colours. Delete that block to get the original light site back.
