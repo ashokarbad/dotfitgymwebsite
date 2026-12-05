@@ -1,0 +1,12 @@
+{
+  "_readme": "Edit, then run: python3 tools/build_reviews.py — rewrites the reviews section on index.html. Copy reviews word-for-word from Google (don't edit members' wording). For leave_review_url, use the 'Ask for reviews' short link from the Google Business Profile (looks like https://g.page/r/XXXX/review).",
+  "read_reviews_url": "https://maps.app.goo.gl/fq2DvLizS3UX4j9V6",
+  "leave_review_url": "https://www.google.com/search?q=Dotfit+Fitness+Baner+Pune+reviews",
+  "reviews": [
+    { "name": "Dinanath Balwadkar", "stars": 5, "text": "Absolutely loving my experience at Dot Fit Fitness! 💪🔥 The vibe here is next level — super motivating, clean space, and top-notch equipment." },
+    { "name": "Prathamesh Joshi", "stars": 5, "text": "Great atmosphere and required equipment available for working out" },
+    { "name": "Sourabh Dubey", "stars": 5, "text": "Good gym and good trainers" },
+    { "name": "Nilesh Kalebere", "stars": 5, "text": "Last 10 year I join hera good service and awsome staff and sales person is so nic" },
+    { "name": "Sameer Kamthe", "stars": 5, "text": "Good service" }
+  ]
+}

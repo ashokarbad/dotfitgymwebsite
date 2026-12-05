@@ -66,19 +66,19 @@ def plan_card(p, trial_href, i=0, base_monthly=None):
         '<h3 class="plan__name">%s</h3><p class="plan__tag">%s</p>%s'
         '<ul class="plan__feats">%s</ul>'
         '<div class="plan__ctas">'
-        '<a class="btn %s" href="#" data-wa data-wa-msg="%s">%s Enquire now</a>'
-        '<a class="btn plan__ghost" href="%s">Book a trial first</a></div>'
+        '<a class="btn %s" href="#" data-wa data-wa-msg="%s">%s Enquire now</a></div>'
         "</article>" % (
             " plan--hi" if hi else "", esc(p["id"]), i,
             '<span class="plan__badge"><span>%s</span></span>' % esc(p["highlight"]) if hi else "",
             esc(p["name"]), esc(p.get("tagline", "")), price_html, feats,
-            "btn--primary plan__cta" if hi else "plan__cta", esc(msg), WA, trial_href)
+            "btn--primary plan__cta" if hi else "plan__cta", esc(msg), WA)
     )
 
-def grid(plans, trial_href):
+def grid(plans, trial_href, trial_note=False):
     base = next((num(p.get("price")) for p in plans if int(p.get("months") or 0) == 1), None)
-    return ('<div class="plans" data-plans>\n%s\n</div>\n<p class="plans__hint">Swipe to compare plans →</p>'
-            % "\n".join(plan_card(p, trial_href, i, base) for i, p in enumerate(plans)))
+    note = ('\n<p class="plans__trial">Not sure yet? <a href="%s">Book a trial first →</a></p>' % trial_href) if trial_note else ""
+    return ('<div class="plans" data-plans>\n%s\n</div>\n<p class="plans__hint">Swipe to compare plans →</p>%s'
+            % ("\n".join(plan_card(p, trial_href, i, base) for i, p in enumerate(plans)), note))
 
 def main():
     with open(os.path.join(CONTENT, "membership.json"), encoding="utf-8") as fh:
@@ -86,7 +86,7 @@ def main():
     plans = d["plans"]
     print("Membership:")
 
-    plans_html = grid(plans, "#trial")
+    plans_html = grid(plans, "#trial", trial_note=True)
     addons = ""
     if d.get("addons"):
         addons = '\n<div class="addons">%s</div>' % "".join(

@@ -9,6 +9,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | `transformations.html`, preview on `index.html` |
 | Class timetable | `content/classes.json` | `python3 tools/build_classes.py` | `classes.html`, preview on `index.html` |
 | Team | `content/team.json` | `python3 tools/build_team.py` | `team.html`, preview on `index.html` |
+| Google reviews | `content/reviews.json` | `python3 tools/build_reviews.py` | "What our members say" on `index.html` |
 
 Generated parts sit between `<!-- DOTFIT:NAME BEGIN -->` and `<!-- DOTFIT:NAME END -->`
 markers. Anything outside the markers is safe to edit by hand.
