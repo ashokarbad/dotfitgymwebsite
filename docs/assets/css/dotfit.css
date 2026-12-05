@@ -508,30 +508,33 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
    Drop JPGs into /images with these filenames and every page updates.
    Recommended 1600x1000px, under 300 KB. A missing file falls back to
    a light brand tint, so the page still looks finished.
+   NOTE: paths are relative to the HTML page, not this file — the variables
+   are used in inline style="" attributes, where url() resolves against the
+   page. Every page lives in docs/, so images/... is correct here.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --img-hero:url('../../images/hero.jpg');
-  --img-about:url('../../images/about.jpg');
-  --img-community:url('../../images/community.jpg');
-  --img-personal:url('../../images/personal-training.jpg');
-  --img-group:url('../../images/group-fitness.jpg');
-  --img-crossfit:url('../../images/crossfit.jpg');
-  --img-hiit:url('../../images/hiit.jpg');
-  --img-weights:url('../../images/weight-training.jpg');
-  --img-sports:url('../../images/sports-training.jpg');
-  --img-nutrition:url('../../images/nutrition.jpg');
-  --img-online:url('../../images/online-training.jpg');
-  --img-rehab:url('../../images/injury-rehab.jpg');
-  --img-corporate:url('../../images/corporate.jpg');
-  --img-shop:url('../../images/protein-shop.jpg');
-  --img-wear:url('../../images/sports-wear.jpg');
-  --img-dpl:url('../../images/dpl.jpg');
-  --img-trek:url('../../images/trekking.jpg');
-  --img-outdoor:url('../../images/outdoor.jpg');
-  --img-challenge:url('../../images/fitness-challenge.jpg');
-  --img-yoga:url('../../images/yoga.jpg');
-  --img-zumba:url('../../images/zumba.jpg');
-  --img-cycling:url('../../images/cycling.jpg');
+  --img-hero:url('images/hero.jpg');
+  --img-about:url('images/about.jpg');
+  --img-community:url('images/community.jpg');
+  --img-personal:url('images/personal-training.jpg');
+  --img-group:url('images/group-fitness.jpg');
+  --img-crossfit:url('images/crossfit.jpg');
+  --img-hiit:url('images/hiit.jpg');
+  --img-weights:url('images/weight-training.jpg');
+  --img-sports:url('images/sports-training.jpg');
+  --img-nutrition:url('images/nutrition.jpg');
+  --img-online:url('images/online-training.jpg');
+  --img-rehab:url('images/injury-rehab.jpg');
+  --img-corporate:url('images/corporate.jpg');
+  --img-shop:url('images/protein-shop.jpg');
+  --img-wear:url('images/sports-wear.jpg');
+  --img-dpl:url('images/dpl.jpg');
+  --img-trek:url('images/trekking.jpg');
+  --img-outdoor:url('images/outdoor.jpg');
+  --img-challenge:url('images/fitness-challenge.jpg');
+  --img-yoga:url('images/yoga.jpg');
+  --img-zumba:url('images/zumba.jpg');
+  --img-cycling:url('images/cycling.jpg');
 }
 
 /* ── Placeholder treatment for image slots with no photo yet ──
@@ -904,3 +907,31 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .form.via-form .ok-wa{display:none}
 .form:not(.via-form) .ok-form{display:none}
 .form__ok .btn svg{width:17px;height:17px;margin:0;stroke:none;fill:currentColor}
+
+/* ── Photos (v2) ──
+   JPGs above are the fallback. Browsers that understand image-set()+type()
+   get the WebP versions instead (about 60% smaller). Phones get a 720px hero. */
+@supports (background-image: image-set(url("x.webp") type("image/webp"))){
+  :root{
+    --img-hero:image-set(url('images/hero.webp') type('image/webp'),url('images/hero.jpg') type('image/jpeg'));
+    --img-personal:image-set(url('images/personal-training.webp') type('image/webp'),url('images/personal-training.jpg') type('image/jpeg'));
+    --img-group:image-set(url('images/group-fitness.webp') type('image/webp'),url('images/group-fitness.jpg') type('image/jpeg'));
+    --img-crossfit:image-set(url('images/crossfit.webp') type('image/webp'),url('images/crossfit.jpg') type('image/jpeg'));
+    --img-hiit:image-set(url('images/hiit.webp') type('image/webp'),url('images/hiit.jpg') type('image/jpeg'));
+    --img-weights:image-set(url('images/weight-training.webp') type('image/webp'),url('images/weight-training.jpg') type('image/jpeg'));
+    --img-yoga:image-set(url('images/yoga.webp') type('image/webp'),url('images/yoga.jpg') type('image/jpeg'));
+    --img-zumba:image-set(url('images/zumba.webp') type('image/webp'),url('images/zumba.jpg') type('image/jpeg'));
+    --img-cycling:image-set(url('images/cycling.webp') type('image/webp'),url('images/cycling.jpg') type('image/jpeg'));
+  }
+  @media(max-width:700px){
+    :root{--img-hero:image-set(url('images/hero-720.webp') type('image/webp'),url('images/hero-720.jpg') type('image/jpeg'))}
+  }
+}
+@supports not (background-image: image-set(url("x.webp") type("image/webp"))){
+  @media(max-width:700px){ :root{--img-hero:url('images/hero-720.jpg')} }
+}
+
+/* Program tiles are square designs with a title baked in on the left:
+   4:3 keeps the title, tagline and face in frame at every card width. */
+.card__img{aspect-ratio:4/3;background-position:center 45%,0 0}
+.hero__media{background-position:center 60%,0 0}

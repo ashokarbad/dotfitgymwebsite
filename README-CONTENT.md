@@ -45,3 +45,16 @@ Corporate wellness (all merged into Services), Sports wear (into Nutrition), Gal
 "Life at Dotfit" section on Transformations), Join (replaced by Membership), and the
 gallery/selector build tools. `docs/.htaccess` and `docs/_redirects` send old URLs to
 their new homes.
+
+## Photos
+
+Program and hero photos live in `docs/images/` and are wired through the
+image slots at the bottom of `docs/assets/css/dotfit.css` (`--img-crossfit`,
+`--img-hero`, …). To replace one, overwrite the file with the same name —
+ship both a `.jpg` and a `.webp` (the WebP is served where supported, the JPG
+is the fallback). `hero-720.*` is the phone-sized hero.
+
+Slots with no photo yet (sports, rehab, nutrition, shop, corporate, about,
+DPL, trekking, challenges, community) show the brand dot pattern until a file
+with the right name is added — add a matching `image-set` line in the
+`@supports` block when you add a `.webp`.
