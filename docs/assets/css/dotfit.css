@@ -1377,3 +1377,10 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
   .nav__logo img{height:36px}
   .nav__cta{padding:.65rem 1rem}
 }
+
+/* Activities page: 2 x 2 cards, breathing room before the link */
+#activities .grid--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.acard .ticks{grid-template-columns:1fr 1fr;gap:.45rem 1.2rem;margin:.2rem 0 1.4rem}
+.acard .ticks li{font-size:.9rem}
+.acard .acard__body p{margin-bottom:1rem}
+@media(max-width:700px){#activities .grid--2{grid-template-columns:1fr}.acard .ticks{grid-template-columns:1fr}}

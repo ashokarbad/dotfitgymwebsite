@@ -1,6 +1,6 @@
 # Dotfit — editing content
 
-The site lives in `docs/` (9 pages). Four parts of it are generated from JSON so
+The site lives in `docs/` (10 pages). Four parts of it are generated from JSON so
 you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 
 | What | Edit | Then run | Updates |
@@ -46,8 +46,8 @@ schedule or Calendly embed.
 
 About (now the bottom of the home page), Training, Group fitness, Sports performance and
 Corporate wellness (all merged into Services), Sports wear (into Nutrition), Gallery
-(replaced by Transformations), Activities, DPL, Trekking, Fitness challenges (now the
-"Life at Dotfit" section on Transformations), Join (replaced by Membership), and the
+(replaced by Transformations), Activity template, DPL, Trekking and Fitness challenges
+(now one Activities page, `activities.html`), Join (replaced by Membership), and the
 gallery/selector build tools. `docs/.htaccess` and `docs/_redirects` send old URLs to
 their new homes.
 
