@@ -159,10 +159,34 @@ def main():
     put("membership.html", "TRIAL-HEAD",
         '<p class="eyebrow">Trial</p>\n<h2 class="display">%s</h2>\n<p class="lede" style="margin-top:1.15rem">%s</p>'
         % (esc(t.get("title", "Book your trial")), esc(t.get("note", ""))))
-    put("membership.html", "TRIAL-TYPES",
-        '<option value="" selected disabled>Select one</option>' +
-        "".join("<option>%s</option>" % esc(x) for x in t.get("types", [])))
-    cfg = {"daysAhead": int(t.get("days_ahead", 7)), "slots": t.get("slots", {})}
+    # Group classes come straight from content/classes.json, so booking a
+    # class only offers that class's real batch days and start times.
+    classes = []
+    if t.get("class_types"):
+        with open(os.path.join(CONTENT, "classes.json"), encoding="utf-8") as fh:
+            classes = json.load(fh)["classes"]
+    def to24(x):
+        m = re.match(r"\s*(\d{1,2}):(\d{2})\s*(AM|PM)", x, re.I)
+        h = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
+        return "%02d:%s" % (h, m.group(2))
+    cls_cfg = {}
+    for c in classes:
+        slots, labels = {}, {}
+        for b in c["batches"]:
+            hm = to24(b["start"])
+            labels[hm] = "%s · till %s" % (b["label"], b["end"])
+            for dkey in b["days"]:
+                slots.setdefault(dkey, [])
+                if hm not in slots[dkey]: slots[dkey].append(hm)
+        for dkey in slots: slots[dkey].sort()
+        cls_cfg[c["id"]] = {"name": c["name"], "slots": slots, "labels": labels}
+    opts = '<option value="" selected disabled>Select one</option>'
+    opts += '<optgroup label="At the gym">' + "".join("<option>%s</option>" % esc(x) for x in t.get("types", [])) + '</optgroup>'
+    if classes:
+        opts += '<optgroup label="Group classes">' + "".join(
+            '<option data-class="%s">%s class</option>' % (esc(c["id"]), esc(c["name"])) for c in classes) + '</optgroup>'
+    put("membership.html", "TRIAL-TYPES", opts)
+    cfg = {"daysAhead": int(t.get("days_ahead", 7)), "slots": t.get("slots", {}), "classes": cls_cfg}
     put("membership.html", "TRIAL-CONFIG",
         '<script type="application/json" id="trialConfig">%s</script>' % json.dumps(cfg, separators=(",", ":")))
 

@@ -92,7 +92,6 @@
     "types": [
       "Gym trial session",
       "Personal training trial",
-      "Group class trial",
       "Nutrition consultation"
     ],
     "slots": {
@@ -161,7 +160,8 @@
         "19:00",
         "20:00"
       ]
-    }
+    },
+    "class_types": true
   },
   "offers": [
     {

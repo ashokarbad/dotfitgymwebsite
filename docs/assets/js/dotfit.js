@@ -439,39 +439,62 @@ const DOTFIT = {
     // Today's date in Pune, independent of the visitor's timezone
     const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     const base = new Date(ymd + 'T00:00:00');
-    const days = [];
-    for (let i = 0; i < cfg.daysAhead + 7 && days.length < cfg.daysAhead; i++) {
-      const d = new Date(base); d.setDate(base.getDate() + i);
-      let slots = (cfg.slots[KEYS[d.getDay()]] || []).slice();
-      if (i === 0) slots = slots.map(s => ({ s, past: (+s.split(':')[0] + +s.split(':')[1] / 60) <= now.dec + 1 }));
-      else slots = slots.map(s => ({ s, past: false }));
-      if (!slots.length || slots.every(x => x.past)) continue;
-      days.push({ d, slots, i });
-    }
+    // Days and times come from the gym slots, or from the chosen class's batches
+    let days = [], labels = {};
+    const typeSel = $('#t-type');
+    const currentClass = () => { const o = typeSel.selectedOptions[0]; return o && o.dataset.class ? cfg.classes[o.dataset.class] : null; };
+    const buildDays = () => {
+      const cls = currentClass();
+      const map = cls ? cls.slots : cfg.slots; labels = cls ? cls.labels : {};
+      days = [];
+      for (let i = 0; i < 21 && days.length < cfg.daysAhead; i++) {
+        const d = new Date(base); d.setDate(base.getDate() + i);
+        const slots = (map[KEYS[d.getDay()]] || []).map(s => ({ s, past: i === 0 && (+s.split(':')[0] + +s.split(':')[1] / 60) <= now.dec + 1 }));
+        if (!slots.length || slots.every(x => x.past)) continue;
+        days.push({ d, slots, i });
+      }
+    };
     const dayLabel = x => x.i === 0 ? 'Today' : x.i === 1 ? 'Tomorrow'
       : x.d.toLocaleDateString('en-IN', { weekday: 'short' });
     const dateLabel = x => x.d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     const fullLabel = x => x.d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
-
-    dayBox.innerHTML = days.map((x, n) =>
-      '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '" style="--k:' + n + '">' +
-      dayLabel(x) + '<small>' + dateLabel(x) + '</small></button>').join('');
+    const renderDays = () => {
+      buildDays(); inDate.value = ''; inSlot.value = '';
+      const cls = currentClass();
+      $('#l-day').textContent = cls ? 'Pick a day — ' + cls.name + ' runs on these' : 'Pick a day';
+      dayBox.innerHTML = days.length ? days.map((x, n) =>
+        '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '" style="--k:' + n + '">' +
+        dayLabel(x) + '<small>' + dateLabel(x) + '</small></button>').join('')
+        : '<p class="slotpick__empty">No batches in the next week — message us and we will find a time.</p>';
+      slotBox.innerHTML = '<p class="slotpick__empty">Choose a day first.</p>';
+    };
+    renderDays();
+    typeSel.addEventListener('change', renderDays);
 
     const pick = (box, btn) => $$('.filter', box).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     const showSlots = n => {
       const x = days[n];
       inDate.value = fullLabel(x); inSlot.value = '';
-      slotBox.innerHTML = x.slots.map(o =>
-        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '" style="--k:' + x.slots.indexOf(o) + '"' +
-        (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) + '</button>').join('');
+      slotBox.innerHTML = x.slots.map((o, k) =>
+        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '" style="--k:' + k + '"' +
+        (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) +
+        (labels[o.s] ? '<small>' + labels[o.s] + '</small>' : '') + '</button>').join('');
     };
+
+    // Arriving from the timetable's "Book" link: membership.html?class=yoga#trial
+    const want = new URLSearchParams(location.search).get('class');
+    if (want) {
+      const opt = $('#t-type option[data-class="' + CSS.escape(want) + '"]');
+      if (opt) { opt.selected = true; renderDays(); }
+    }
+
     dayBox.addEventListener('click', e => {
       const b = e.target.closest('[data-day]'); if (!b) return;
       pick(dayBox, b); showSlots(+b.dataset.day); $('#f-day').classList.remove('is-bad');
     });
     slotBox.addEventListener('click', e => {
       const b = e.target.closest('[data-slot]'); if (!b || b.disabled) return;
-      pick(slotBox, b); inSlot.value = label12(b.dataset.slot); $('#f-slot').classList.remove('is-bad');
+      pick(slotBox, b); inSlot.value = label12(b.dataset.slot) + (labels[b.dataset.slot] ? ' (' + labels[b.dataset.slot].split(' · ')[0] + ')' : ''); $('#f-slot').classList.remove('is-bad');
     });
 
     const meter = $('#trialMeter'), stepN = $('#trialStep'), stepT = $('#trialStepText');

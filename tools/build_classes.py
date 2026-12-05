@@ -65,7 +65,7 @@ DOT_LETTER = {"mon": "M", "tue": "T", "wed": "W", "thu": "T", "fri": "F", "sat":
 def is_placeholder(v):
     return not str(v).strip() or "[" in str(v)
 
-def batch_html(b, i):
+def batch_html(b, i, cid=""):
     days_str = ", ".join(DAY_LABEL[d] for d in b["days"])
     dots = "".join('<i class="%s" data-d="%s" title="%s">%s</i>' % ("on" if d in b["days"] else "", d, DAY_LABEL[d], DOT_LETTER[d])
                    for d in DAY_ORDER)
@@ -74,11 +74,12 @@ def batch_html(b, i):
         '<div class="ttb" data-batch="%s" data-days="%s" data-start="%s" data-end="%s">'
         '<div class="ttb__head"><span class="ttb__when">%s%s</span><span class="ttb__live" aria-live="polite"></span></div>'
         '<p class="ttb__time">%s <span>– %s</span></p>'
-        '<div class="ttb__week" role="img" aria-label="%s" style="--b:%d">%s</div>%s'
+        '<div class="ttb__foot"><div class="ttb__week" role="img" aria-label="%s" style="--b:%d">%s</div>'
+        '<a class="ttb__book" href="membership.html?class=%s#trial">Book <span aria-hidden="true">→</span></a></div>%s'
         "</div>" % (
             esc(b["time_of_day"]), " ".join(b["days"]), esc(b["start"]), esc(b["end"]),
             SUN if b["time_of_day"] == "morning" else MOON, esc(b["label"]),
-            esc(b["start"]), esc(b["end"]), esc(days_str), i, dots, instr))
+            esc(b["start"]), esc(b["end"]), esc(days_str), i, dots, esc(cid), instr))
 
 def class_card(c, i):
     all_days = sorted({d for b in c["batches"] for d in b["days"]}, key=DAY_ORDER.index)
@@ -90,7 +91,7 @@ def class_card(c, i):
         '<div><h3>%s</h3><span class="ttc__level">%s</span></div></div>'
         '<div class="ttc__batches">%s</div>'
         '</article>' % (esc(c["category"]), " ".join(all_days), i % 3, icon, esc(c["name"]), esc(c["level"]),
-                        "".join(batch_html(b, k) for k, b in enumerate(c["batches"]))))
+                        "".join(batch_html(b, k, c["id"]) for k, b in enumerate(c["batches"]))))
 
 def filter_pills(categories):
     days = ''.join('<button type="button" class="tt-day" data-classday="%s" aria-pressed="false"><b>%s</b><small></small></button>'
