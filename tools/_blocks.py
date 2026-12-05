@@ -24,3 +24,19 @@ def put(page, name, body):
         fh.write(html)
     print("  %-22s %s" % (page, name))
     return True
+
+# ── WhatsApp messages: one consistent, readable format ──────────────
+def wa_msg(intro, asks=(), details=(), ask_title="Could you please share:", close="Thank you!"):
+    """Greeting / intro / optional detail bullets / questions / sign-off.
+    *bold* renders bold in WhatsApp."""
+    parts = ["Hi Dotfit Fitness 👋", intro]
+    if details:
+        parts.append("\n".join("• " + d for d in details))
+    if asks:
+        parts.append(ask_title + "\n" + "\n".join("• " + a for a in asks))
+    parts.append(close)
+    return "\n\n".join(parts)
+
+def wa_attr(msg):
+    """Safe for an HTML attribute; newlines kept as &#10;."""
+    return esc(msg).replace("\n", "&#10;")

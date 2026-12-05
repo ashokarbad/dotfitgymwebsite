@@ -13,7 +13,7 @@ Prices: write them as plain numbers ("2499") or with the symbol ("₹2,499").
 Leave a price empty ("") and the card says "Ask for price".
 """
 import json, os, re
-from _blocks import CONTENT, esc, put
+from _blocks import CONTENT, esc, put, wa_msg, wa_attr
 
 WA = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 '
       '22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>')
@@ -62,7 +62,9 @@ def plan_card(p, trial_href, i=0, base_monthly=None, offer=None):
     if offer:
         price_html += ('<a class="plan__offer" href="#offer-%s">%s: +%d months →</a>'
                        % (esc(offer.get("id", "offer")), esc(offer.get("tag", "Offer")), int(offer.get("extra_months") or 0)))
-    msg = "Hi Dotfit Fitness, I'm interested in the %s membership plan." % p["name"]
+    price_line = (" (%s %s)" % (inr(amount), p.get("period", ""))) if amount else ""
+    msg = wa_msg("I'm interested in the *%s membership*%s." % (p["name"], price_line),
+                 asks=["Any current offers", "What's included in this plan", "How to join and what to bring"])
     return (
         '<article class="plan%s" id="plan-%s" style="--i:%d">%s'
         '<div class="plan__glow" aria-hidden="true"></div>'
@@ -74,7 +76,7 @@ def plan_card(p, trial_href, i=0, base_monthly=None, offer=None):
             " plan--hi" if hi else "", esc(p["id"]), i,
             '<span class="plan__badge"><span>%s</span></span>' % esc(p["highlight"]) if hi else "",
             esc(p["name"]), esc(p.get("tagline", "")), price_html, feats,
-            "btn--primary plan__cta" if hi else "plan__cta", esc(msg), WA)
+            "btn--primary plan__cta" if hi else "plan__cta", wa_attr(msg), WA)
     )
 
 
@@ -102,7 +104,11 @@ def offers_html(d, plans, trial_href):
         save = ""
         if base and base * months > total:
             save = '<span class="plan__save">Save %s vs paying monthly</span>' % inr(base * months - total)
-        msg = "Hi Dotfit Fitness, I'd like the %s upgrade offer (%s + %d months)." % (plan["name"], plan["name"], m2)
+        msg = wa_msg("I'd like to claim the *%s → %d-month upgrade offer*." % (plan["name"], months),
+                     details=["Pay %s now for %d months" % (inr(price), m1),
+                              "Pay %s again within %d days for %d more months" % (inr(price), days, m2)],
+                     asks=["The offer terms", "When the %d extra months start" % m2, "How to join"],
+                     ask_title="Could you please confirm:")
         out.append(
             '<div class="offer rv" id="offer-%s">'
             '<div class="offer__copy"><span class="offer__tag"><i></i>%s</span>'
@@ -119,7 +125,7 @@ def offers_html(d, plans, trial_href):
                 "",
                 inr(price), m1, days, inr(price), m2, m1,
                 months, inr(total), inr(per),
-                save, esc(compare), esc(msg), WA, esc(o.get("terms", ""))))
+                save, esc(compare), wa_attr(msg), WA, esc(o.get("terms", ""))))
     return "\n".join(out)
 
 def grid(plans, trial_href, trial_note=False, offers=()):

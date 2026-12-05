@@ -52,12 +52,40 @@ const DOTFIT = {
     });
   }
 
-  /* ── WhatsApp + phone links ── */
-  const waHref = 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(DOTFIT.waMessage);
+  /* ── WhatsApp + phone links ──
+     Every message uses one format: greeting, what you want (*bold*),
+     the questions as bullets, sign-off. Buttons with data-wa-msg send
+     their own message; the rest (footer, floating button, page CTAs)
+     send the message for the page they are on. */
+  const waMsg = (intro, asks, details, askTitle) => ['Hi Dotfit Fitness 👋', intro]
+    .concat(details && details.length ? [details.map(d => '• ' + d).join('\n')] : [])
+    .concat(asks && asks.length ? [(askTitle || 'Could you please share:') + '\n' + asks.map(a => '• ' + a).join('\n')] : [])
+    .concat(['Thank you!']).join('\n\n');
+  const WA_PAGE = {
+    index: waMsg("I found Dotfit on your website and I'd like to *join the gym*.",
+      ['Membership plans and current offers', 'Trial session availability', 'A good time to visit']),
+    services: waMsg("I'd like help *choosing the right training program*.",
+      ['Which program suits my goal', 'Batch timings', 'Fees'], ['My goal: ']),
+    classes: waMsg("I'd like to *join a group class* at Dotfit.",
+      ["This week's batch timings", 'Which batches have space', 'Fees for group classes'], ['Class I\'m interested in: ']),
+    membership: waMsg('I have a question about *Dotfit membership plans*.',
+      ['Current prices and offers', "What's included in each plan", 'How to join']),
+    nutrition: waMsg("I'd like to *book a consultation with your nutritionist*.",
+      ['Consultation fee', 'Available slots', 'What to bring'], ['My goal: ']),
+    activities: waMsg("I'd like to join *Dotfit activities* (DPL, treks, challenges).",
+      ['Upcoming dates', 'Who can join', 'How to register']),
+    transformations: waMsg("I saw the member transformations on your website and I'd like to *start my own*.",
+      ['Which program would suit me', 'Membership options', 'How to get started'], ['My goal: ']),
+    team: waMsg("I'd like to *train with a Dotfit trainer*.",
+      ['Personal training options', 'Trainer availability', 'Fees']),
+    contact: waMsg("I'm planning to *visit Dotfit Fitness*.",
+      ["Today's timings", 'Directions to Srushti Elegance, 5th floor', 'Parking near the building'])
+  };
+  const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  const pageMsg = WA_PAGE[page] || WA_PAGE.index;
+  const waLink = text => 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(text);
   $$('[data-wa]').forEach(el => {
-    el.href = el.dataset.waMsg
-      ? 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(el.dataset.waMsg)
-      : waHref;
+    el.href = waLink(el.dataset.waMsg || pageMsg);
     el.target = '_blank'; el.rel = 'noopener';
   });
   $$('[data-tel]').forEach(el => { el.href = 'tel:' + DOTFIT.phone; });
@@ -246,7 +274,7 @@ const DOTFIT = {
       const btn = $('#leadSubmit');
       btn.textContent = 'Sending…'; btn.disabled = true;
 
-      const summary = 'New enquiry — Dotfit Fitness\n\n' +
+      const summary = 'Hi Dotfit Fitness 👋\n\n' +
         'Name: ' + d.name + '\nPhone: ' + d.phone + '\nEmail: ' + d.email +
         '\nGoal: ' + d.goal + '\nPreferred training: ' + d.preference +
         (d.message ? '\nMessage: ' + d.message : '');
@@ -383,13 +411,14 @@ const DOTFIT = {
       $('#f-slot').classList.toggle('is-bad', okDay && !okSlot);
       if (!tForm.reportValidity() || !okDay || !okSlot) return;
       const d = Object.fromEntries(new FormData(tForm).entries());
-      const msg = 'Trial booking request — Dotfit Fitness\n\n' +
-        'Name: ' + d.name + '\nPhone: ' + d.phone + '\nFor: ' + d.type +
-        '\nDay: ' + d.date + '\nTime: ' + d.slot + (d.note ? '\nNote: ' + d.note : '');
-      const waLink = 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(msg);
+      const msg = waMsg("I'd like to book a *trial session*.", null,
+        ['Name: ' + d.name, 'Phone: ' + d.phone, 'Trial for: ' + d.type,
+         'Day: ' + d.date, 'Time: ' + d.slot].concat(d.note ? ['Note: ' + d.note] : []))
+        .replace('Thank you!', 'Please confirm my slot. Thank you!');
+      const waLink2 = waLink(msg);
       const btn = $('#trialSubmit');
       $('#trialWhen').textContent = d.date + ', ' + d.slot;
-      $('#trialWa').href = waLink;
+      $('#trialWa').href = waLink2;
       if (DOTFIT.formEndpoint) {
         btn.textContent = 'Sending…'; btn.disabled = true;
         try {
@@ -402,7 +431,7 @@ const DOTFIT = {
           return;
         }
       } else {
-        window.open(waLink, '_blank', 'noopener');
+        window.open(waLink2, '_blank', 'noopener');
         wrap.classList.add('is-sent');
       }
       wrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });

@@ -10,7 +10,7 @@ Reads content/products.json and writes:
   docs/index.html       four-tub mini shelf in the nutrition section (DOTFIT:PRODUCTS-MINI)
 """
 import json, os
-from _blocks import CONTENT, SITE, esc, put
+from _blocks import CONTENT, SITE, esc, put, wa_msg, wa_attr
 from build_membership import inr, WA
 
 def pic(p, cls, lazy=True):
@@ -28,14 +28,16 @@ def card(p, i):
         price_html = '<span class="prod__price"><small>MRP</small>%s</span>' % esc(inr(price or mrp))
     else:
         price_html = '<span class="prod__price prod__price--ask">Ask for price</span>'
-    msg = "Hi Dotfit Fitness, is %s %s (%s, %s) in stock? What's the price?" % (p["brand"], p["name"], p["variant"], p["size"])
+    msg = wa_msg("Is *%s %s* available at the front desk?" % (p["brand"], p["name"]),
+                 details=["Flavour: " + p["variant"], "Size: " + p["size"]],
+                 asks=["Today's price", "Stock / when I can pick it up", "Other flavours available"])
     return ('<article class="prod rv" style="--i:%d">'
             '<div class="prod__media">%s</div>'
             '<div class="prod__body"><p class="prod__brand">%s</p><h3 class="prod__name">%s</h3>'
             '<p class="prod__meta">%s · %s</p>'
             '<div class="prod__foot">%s<a class="prod__ask" href="#" data-wa data-wa-msg="%s">%s Ask stock</a></div></div>'
             '</article>' % (i, pic(p, "prod__img"), esc(p["brand"]), esc(p["name"]), esc(p["variant"]), esc(p["size"]),
-                            price_html, esc(msg), WA))
+                            price_html, wa_attr(msg), WA))
 
 def main():
     with open(os.path.join(CONTENT, "products.json"), encoding="utf-8") as fh:
