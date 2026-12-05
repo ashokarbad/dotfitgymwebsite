@@ -935,3 +935,14 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
    4:3 keeps the title, tagline and face in frame at every card width. */
 .card__img{aspect-ratio:4/3;background-position:center 45%,0 0}
 .hero__media{background-position:center 60%,0 0}
+
+/* ── Hero copy (v2) ── */
+.hero__kicker{font-family:var(--f-display);font-variation-settings:'wdth' 100,'wght' 700;text-transform:uppercase;
+  letter-spacing:.22em;font-size:clamp(.72rem,1vw,.82rem);color:var(--muted);margin:0 0 1.1rem}
+.hero__title{font-size:clamp(3rem,7.4vw,6rem);line-height:.9;letter-spacing:-.01em}
+.hero__title .hl{color:var(--lime)}
+.hero__pillars{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin:1.6rem 0 1.25rem;
+  font-family:var(--f-display);font-variation-settings:'wdth' 100,'wght' 760;text-transform:uppercase;
+  letter-spacing:.24em;font-size:.82rem;color:var(--ink)}
+.hero__pillars i{width:2px;height:1.1em;background:var(--lime-700);display:inline-block}
+.hero__ctas{margin:2rem 0 1.75rem}
