@@ -1384,3 +1384,67 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .acard .ticks li{font-size:.9rem}
 .acard .acard__body p{margin-bottom:1rem}
 @media(max-width:700px){#activities .grid--2{grid-template-columns:1fr}.acard .ticks{grid-template-columns:1fr}}
+
+/* ═══════════════════════════════════════════════════════════════
+   Protein shop — product shelf (nutrition.html) + mini shelf (home)
+   Packshots are on white: multiply blends the white into the stage.
+   ═══════════════════════════════════════════════════════════════ */
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;margin-bottom:3rem}
+.prod{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(35,36,30,.04),0 14px 30px -24px rgba(35,36,30,.4);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.prod:hover{transform:translateY(-6px);border-color:var(--lime);box-shadow:0 30px 50px -30px rgba(35,36,30,.5)}
+.prod__media{position:relative;aspect-ratio:4/4.3;display:grid;place-items:end center;padding:1.2rem 1.2rem .4rem;
+  background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#F4F7E6 55%,#E9EFCF 100%)}
+.prod__media::after{content:"";position:absolute;left:22%;right:22%;bottom:7%;height:7%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(35,36,30,.28),transparent);z-index:0}
+.prod__img{position:relative;z-index:1;width:100%;height:100%;display:block}
+.prod__img img{width:100%;height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply;
+  transition:transform .6s var(--ease)}
+.prod:hover .prod__img img{transform:translateY(-6px) rotate(-2deg) scale(1.03)}
+.prod__body{display:flex;flex-direction:column;gap:.2rem;padding:1.05rem 1.15rem 1.15rem;border-top:1px solid var(--line);flex:1}
+.prod__brand{margin:0;font-family:var(--f-display);font-weight:700;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-ink)}
+.prod__name{margin:0;font-family:var(--f-display);font-variation-settings:'wdth' 100,'wght' 760;font-size:1rem;line-height:1.25;color:var(--ink)}
+.prod__meta{margin:0 0 .8rem;font-size:.84rem;color:var(--muted)}
+.prod__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.prod__price{font-family:var(--f-display);font-weight:800;font-size:1.05rem;color:var(--ink)}
+.prod__price--ask{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.prod__ask{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:999px;background:var(--ink);color:#fff;
+  text-decoration:none;font-size:.74rem;font-weight:700;white-space:nowrap;transition:background .25s,color .25s}
+.prod__ask svg{width:14px;height:14px}
+.prod__ask:hover{background:var(--lime);color:var(--dark,#16170F)}
+.shop__sub{font-family:var(--f-display);font-variation-settings:'wdth' 100,'wght' 760;text-transform:uppercase;letter-spacing:.06em;
+  font-size:.9rem;color:var(--ink);margin:0 0 1rem}
+
+/* Home: four tubs standing on a lit shelf */
+.shelf-link{display:block;text-decoration:none}
+.shelf{position:relative;aspect-ratio:4/3.1;border-radius:var(--r);overflow:hidden;
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:.2rem;padding:12% 5% 11%;
+  background:radial-gradient(ellipse 70% 60% at 50% 45%,#FFFFFF 0%,#F2F6E2 60%,#E3EBC4 100%);
+  box-shadow:inset 0 0 0 1px var(--line)}
+.shelf::after{content:"";position:absolute;left:4%;right:4%;bottom:9%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,rgba(35,36,30,.25),transparent)}
+.shelf__item{position:relative;animation:shelfFloat 5s ease-in-out infinite;animation-delay:calc(var(--i) * -1.2s)}
+.shelf__img img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.shelf__tag{position:absolute;left:1rem;top:1rem;padding:.35rem .75rem;border-radius:999px;background:var(--ink);color:var(--lime);
+  font-family:var(--f-display);font-weight:700;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
+.shelf-link:hover .shelf__item{animation-play-state:paused}
+@keyframes shelfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:1100px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.prod__body{padding:.85rem}
+  .prod__foot{flex-direction:column;align-items:stretch}.prod__ask{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.shelf__item{animation:none}}
+
+/* Blend fix: no stacking context between the packshot and its stage */
+.prod__media{background:
+  radial-gradient(ellipse 30% 4% at 50% 93%,rgba(35,36,30,.22),transparent 100%),
+  radial-gradient(circle at 50% 42%,#FFFFFF 0%,#F4F7E6 55%,#E9EFCF 100%)}
+.prod__media::after{content:none}
+.prod__img{position:static;z-index:auto}
+.prod__img img{mix-blend-mode:multiply}
+.shelf{aspect-ratio:4/2.75;padding:9% 3% 12%;gap:0}
+.shelf__item{mix-blend-mode:multiply}
+.shelf__img img{mix-blend-mode:normal}
+.shelf__item:nth-child(2),.shelf__item:nth-child(3){scale:1.12;transform-origin:50% 100%;z-index:1}
+.shelf__item:nth-child(1),.shelf__item:nth-child(4){scale:.96;transform-origin:50% 100%}
