@@ -1550,3 +1550,28 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
   .trx__tick circle,.trx__tick path{stroke-dashoffset:0;animation:none!important}
 }
 .trx .slotpick .filter[aria-pressed="true"]:hover:not(:disabled){color:#16170F;border-color:var(--lime)}
+
+/* Product price: MRP label */
+.prod__price{display:inline-flex;flex-direction:column;line-height:1.1}
+.prod__price small{font-family:var(--f-body);font-weight:600;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+.prod__price s{font-weight:500;font-size:.78rem;color:var(--muted);margin-left:.3rem}
+
+/* ═══════════════════════════════════════════════════════════════
+   Licensed & certified (nutrition.html)
+   ═══════════════════════════════════════════════════════════════ */
+.lics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+.lic{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:1.6rem 1.5rem 1.4rem;box-shadow:0 1px 2px rgba(35,36,30,.04),0 14px 30px -24px rgba(35,36,30,.4);
+  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
+.lic:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:0 28px 48px -30px rgba(35,36,30,.5)}
+.lic__seal{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:1.1rem;
+  background:linear-gradient(160deg,#1C1D13,#0E0F0A);box-shadow:0 10px 22px -12px rgba(20,22,10,.7),inset 0 0 0 1px rgba(188,214,65,.35)}
+.lic__seal svg{width:24px;height:24px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lic h3{margin:0;font-family:var(--f-display);font-variation-settings:'wdth' 104,'wght' 780;text-transform:uppercase;font-size:1rem;letter-spacing:.03em}
+.lic__who{margin:.3rem 0 0;font-weight:700;color:var(--lime-ink);font-size:.9rem}
+.lic__text{margin:.6rem 0 1.2rem;color:var(--muted);font-size:.9rem;line-height:1.6;flex:1}
+.lic__id{display:flex;flex-direction:column;gap:.2rem;padding:.75rem .9rem;border-radius:12px;border:1px dashed rgba(138,163,32,.55);background:var(--lime-tint)}
+.lic__id span{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-ink)}
+.lic__id b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;letter-spacing:.04em;color:var(--ink)}
+.lic .is-ph{color:var(--muted);font-style:italic;font-weight:500}
+@media(max-width:940px){.lics{grid-template-columns:1fr}}

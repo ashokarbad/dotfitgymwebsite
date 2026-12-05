@@ -11,6 +11,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Team | `content/team.json` | `python3 tools/build_team.py` | `team.html`, preview on `index.html` |
 | Google reviews | `content/reviews.json` | `python3 tools/build_reviews.py` | "What our members say" on `index.html` |
 | Protein shop products | `content/products.json` + images in `docs/images/products/` | `python3 tools/build_products.py` | shelf on `nutrition.html#shop`, mini shelf on `index.html` |
+| Licences & certifications | `content/licences.json` | `python3 tools/build_licences.py` | "Licensed & certified" on `nutrition.html` |
 
 Generated parts sit between `<!-- DOTFIT:NAME BEGIN -->` and `<!-- DOTFIT:NAME END -->`
 markers. Anything outside the markers is safe to edit by hand.
@@ -27,6 +28,10 @@ markers. Anything outside the markers is safe to edit by hand.
   the extra months and the payment window; the totals, per-month rate, saving and the
   comparison with the Annual plan are calculated from the plan prices. Delete the entry
   to take the offer off the site.
+- **FSSAI number & nutritionist** — `content/licences.json` still has [placeholders]. The FSSAI
+  registration/licence number and the nutritionist's name and qualification must be real before launch.
+- **Product MRPs** — `content/products.json` holds MRPs from brand/retailer listings (Dec 2026). Check them
+  against the packs on the shelf; MRPs change between batches.
 - **Trial slots** — `trial.slots` lists the start times offered per weekday (24-hour).
   Slots less than an hour away are hidden automatically.
 

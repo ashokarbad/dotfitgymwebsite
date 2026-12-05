@@ -21,8 +21,13 @@ def pic(p, cls, lazy=True):
             % (cls, base, base, esc(alt), ' loading="lazy"' if lazy else ""))
 
 def card(p, i):
-    price = str(p.get("price", "")).strip()
-    price_html = ('<span class="prod__price">%s</span>' % esc(inr(price))) if price else '<span class="prod__price prod__price--ask">Ask for price</span>'
+    price, mrp = str(p.get("price", "")).strip(), str(p.get("mrp", "")).strip()
+    if price and mrp and price != mrp:
+        price_html = ('<span class="prod__price"><small>Our price</small>%s <s>%s</s></span>' % (esc(inr(price)), esc(inr(mrp))))
+    elif price or mrp:
+        price_html = '<span class="prod__price"><small>MRP</small>%s</span>' % esc(inr(price or mrp))
+    else:
+        price_html = '<span class="prod__price prod__price--ask">Ask for price</span>'
     msg = "Hi Dotfit Fitness, is %s %s (%s, %s) in stock? What's the price?" % (p["brand"], p["name"], p["variant"], p["size"])
     return ('<article class="prod rv" style="--i:%d">'
             '<div class="prod__media">%s</div>'

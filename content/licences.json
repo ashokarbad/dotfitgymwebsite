@@ -1,0 +1,27 @@
+{
+  "_readme": "Licences and qualifications shown on nutrition.html. Edit, then run: python3 tools/build_licences.py. Fill in the real numbers before going live — anything in [square brackets] is a placeholder. Do not use the FSSAI logo without permission; the text badge is enough.",
+  "items": [
+    {
+      "kind": "fssai",
+      "title": "FSSAI registered",
+      "label": "FSSAI Lic. / Reg. No.",
+      "number": "[14-digit FSSAI number]",
+      "text": "Protein and supplements at our front desk are sold under Dotfit's food business registration with the Food Safety and Standards Authority of India."
+    },
+    {
+      "kind": "nutritionist",
+      "title": "Qualified nutritionist",
+      "label": "Qualification",
+      "number": "[Degree / certification, institute]",
+      "name": "[Nutritionist name]",
+      "text": "Every consultation is run by our in-house nutritionist — general fitness nutrition, not medical or clinical dietetics."
+    },
+    {
+      "kind": "packs",
+      "title": "Sealed, original packs",
+      "label": "At the counter",
+      "number": "Batch & expiry on every tub",
+      "text": "Products are sold in the brand's sealed packaging. Ask us to show you the batch number, expiry date and brand authenticity sticker before you buy."
+    }
+  ]
+}
