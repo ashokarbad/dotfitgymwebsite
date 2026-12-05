@@ -341,7 +341,7 @@ const DOTFIT = {
     const fullLabel = x => x.d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
 
     dayBox.innerHTML = days.map((x, n) =>
-      '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '">' +
+      '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '" style="--k:' + n + '">' +
       dayLabel(x) + '<small>' + dateLabel(x) + '</small></button>').join('');
 
     const pick = (box, btn) => $$('.filter', box).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
@@ -349,7 +349,7 @@ const DOTFIT = {
       const x = days[n];
       inDate.value = fullLabel(x); inSlot.value = '';
       slotBox.innerHTML = x.slots.map(o =>
-        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '"' +
+        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '" style="--k:' + x.slots.indexOf(o) + '"' +
         (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) + '</button>').join('');
     };
     dayBox.addEventListener('click', e => {
@@ -360,6 +360,21 @@ const DOTFIT = {
       const b = e.target.closest('[data-slot]'); if (!b || b.disabled) return;
       pick(slotBox, b); inSlot.value = label12(b.dataset.slot); $('#f-slot').classList.remove('is-bad');
     });
+
+    const meter = $('#trialMeter'), stepN = $('#trialStep'), stepT = $('#trialStepText');
+    const progress = () => {
+      if (!meter) return;
+      const details = $('#t-name').value.trim().length > 1 && /^[0-9+ ]{10,14}$/.test($('#t-phone').value.trim());
+      const session = !!$('#t-type').value && !!inDate.value;
+      const time = !!inSlot.value;
+      const done = details + (details && session) + (details && session && time);
+      meter.style.width = (done / 3 * 100) + '%';
+      meter.parentElement.classList.toggle('is-done', done === 3);
+      stepN.textContent = done === 3 ? 'All set' : 'Step ' + (done + 1) + ' of 3';
+      stepT.textContent = ['Your details', 'Session & day', 'Pick a time', 'Ready to send'][done];
+    };
+    ['input', 'change', 'click'].forEach(ev => tForm.addEventListener(ev, () => requestAnimationFrame(progress)));
+    progress();
 
     tForm.addEventListener('submit', async e => {
       e.preventDefault();

@@ -1448,3 +1448,105 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .shelf__img img{mix-blend-mode:normal}
 .shelf__item:nth-child(2),.shelf__item:nth-child(3){scale:1.12;transform-origin:50% 100%;z-index:1}
 .shelf__item:nth-child(1),.shelf__item:nth-child(4){scale:.96;transform-origin:50% 100%}
+
+/* ═══════════════════════════════════════════════════════════════
+   Book your trial — premium dark frame on a light section, animated
+   ═══════════════════════════════════════════════════════════════ */
+.trx{isolation:isolate;overflow:hidden;
+  background:radial-gradient(900px 480px at 0% 0%,rgba(188,214,65,.16),transparent 60%),
+             radial-gradient(800px 460px at 100% 100%,rgba(188,214,65,.12),transparent 60%),#F6F8EE}
+.trx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle,rgba(138,163,32,.28) 1px,transparent 1.3px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 60% at 20% 10%,#000,transparent 70%);
+          mask-image:radial-gradient(ellipse 60% 60% at 20% 10%,#000,transparent 70%)}
+.trx__frame{display:grid;grid-template-columns:1.2fr .8fr;border-radius:28px;overflow:hidden;color:#fff;
+  background:radial-gradient(700px 420px at 0% 0%,rgba(188,214,65,.15),transparent 62%),
+             linear-gradient(165deg,#1A1B12 0%,#0E0F0A 100%);
+  box-shadow:0 60px 100px -50px rgba(20,22,10,.75),0 0 0 1px rgba(35,36,30,.9)}
+.trx__frame.rv{transform:translateY(40px) scale(.985)}
+.trx__frame.rv.is-in{transform:none}
+.trx__main{padding:clamp(1.6rem,3.5vw,2.8rem)}
+.trx__side{padding:clamp(1.6rem,3.5vw,2.8rem);border-left:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));display:flex;flex-direction:column;gap:1.6rem}
+
+/* progress meter */
+.trx__meter{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.trx__meter-fill{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,rgba(188,214,65,.55),var(--lime));transition:width .6s cubic-bezier(.16,1,.3,1)}
+.trx__meter.is-done .trx__meter-fill{box-shadow:0 0 16px rgba(188,214,65,.8)}
+.trx__progress{display:flex;justify-content:space-between;gap:1rem;margin:.7rem 0 1.5rem;font-size:.78rem;color:rgba(255,255,255,.55)}
+.trx__progress b{color:var(--lime);font-family:var(--f-display);letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+
+/* form on dark */
+.trx .form{background:none;border:0;box-shadow:none;padding:0;color:#fff}
+.trx .field label{color:rgba(255,255,255,.66)}
+.trx .field input,.trx .field select,.trx .field textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:#fff}
+.trx .field input::placeholder,.trx .field textarea::placeholder{color:rgba(255,255,255,.38)}
+.trx .field input:focus,.trx .field select:focus,.trx .field textarea:focus{background:rgba(255,255,255,.08);border-color:var(--lime);
+  box-shadow:0 0 0 4px rgba(188,214,65,.14)}
+.trx .field select{color-scheme:dark}
+.trx .field select option{background:#16170F;color:#fff}
+.trx .slotpick__empty{color:rgba(255,255,255,.45)}
+.trx .field__err{color:#FF8A80}
+.trx .form__fine{color:rgba(255,255,255,.45)}
+.trx .slotpick .filter{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.88);
+  animation:chipIn .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k,0) * 45ms)}
+.trx .slotpick .filter:hover:not(:disabled){border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.trx .slotpick .filter[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#16170F;
+  box-shadow:0 0 0 4px rgba(188,214,65,.18),0 10px 24px -10px rgba(188,214,65,.8)}
+.trx .slotpick .filter:disabled{opacity:.3}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+
+/* submit: shine sweep */
+.trx #trialSubmit{position:relative;overflow:hidden;color:#16170F;font-size:.9rem;padding:1.05rem 1.5rem}
+.trx #trialSubmit::after{content:"";position:absolute;inset:0;transform:translateX(-120%);
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);animation:plxShine 3.6s ease-in-out infinite}
+
+/* success: tick draws itself */
+.trx .form__ok h3{color:#fff}
+.trx .form__ok p{color:rgba(255,255,255,.7)}
+.trx .form__ok b{color:var(--lime)}
+.trx__tick{width:76px;height:76px;margin:0 auto 1rem;display:block;fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.trx__tick circle{stroke-dasharray:145;stroke-dashoffset:145;opacity:.55}
+.trx__tick path{stroke-dasharray:36;stroke-dashoffset:36;stroke-width:3.2}
+.trx .form.is-sent .trx__tick circle{animation:tickDraw .7s cubic-bezier(.65,0,.35,1) forwards}
+.trx .form.is-sent .trx__tick path{animation:tickDraw .45s cubic-bezier(.65,0,.35,1) .55s forwards}
+.trx .form.is-sent .form__ok{animation:fadeUp .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes tickDraw{to{stroke-dashoffset:0}}
+
+/* side: steps on a line that fills in sequence */
+.trx__steps{list-style:none;margin:0;padding:0 0 0 .2rem;position:relative;display:grid;gap:1.3rem}
+.trx__steps li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:.9rem;align-items:start;
+  opacity:0;translate:0 12px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.trx__frame.is-in .trx__steps li{opacity:1;translate:0 0}
+.trx__frame.is-in .trx__steps li:nth-child(2){transition-delay:.35s}
+.trx__frame.is-in .trx__steps li:nth-child(3){transition-delay:.7s}
+.trx__ico{position:relative;z-index:1;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:#1D1F13;border:1px solid rgba(188,214,65,.4);box-shadow:0 0 0 5px rgba(14,15,10,.9)}
+.trx__ico svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trx__steps b{display:block;font-family:var(--f-display);font-variation-settings:'wdth' 104,'wght' 760;text-transform:uppercase;
+  font-size:.9rem;letter-spacing:.04em;margin-top:.2rem}
+.trx__steps p{margin:.25rem 0 0;font-size:.86rem;color:rgba(255,255,255,.58);line-height:1.5}
+.trx__track{position:absolute;left:calc(.2rem + 21px);top:22px;bottom:22px;width:2px;background:rgba(255,255,255,.1);border-radius:2px}
+.trx__fill{position:absolute;inset:0 0 auto 0;height:0;border-radius:2px;background:linear-gradient(180deg,var(--lime),rgba(188,214,65,.3));
+  transition:height 1.5s cubic-bezier(.16,1,.3,1) .3s}
+.trx__frame.is-in .trx__fill{height:100%}
+
+.trx__bring p{margin:0 0 .6rem;font-family:var(--f-display);font-weight:700;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.trx__bring ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.trx__bring li{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem;border-radius:999px;font-size:.8rem;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85)}
+.trx__bring svg{width:15px;height:15px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trx__addr{display:flex;gap:.7rem;margin:auto 0 0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.08);font-size:.84rem;color:rgba(255,255,255,.62);line-height:1.55}
+.trx__addr svg{width:20px;height:20px;flex:none;margin-top:.1rem;fill:none;stroke:var(--lime);stroke-width:1.8}
+.trx__addr a{display:block;margin-top:.35rem;color:var(--lime);font-weight:700;text-decoration:none}
+.trx__addr a:hover{text-decoration:underline}
+
+@media(max-width:940px){.trx__frame{grid-template-columns:1fr}.trx__side{border-left:0;border-top:1px solid rgba(255,255,255,.08)}}
+@media(max-width:600px){.trx .form__grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .trx .slotpick .filter,.trx #trialSubmit::after{animation:none}
+  .trx__steps li{opacity:1;translate:none;transition:none}.trx__fill{height:100%;transition:none}
+  .trx__tick circle,.trx__tick path{stroke-dashoffset:0;animation:none!important}
+}
+.trx .slotpick .filter[aria-pressed="true"]:hover:not(:disabled){color:#16170F;border-color:var(--lime)}
