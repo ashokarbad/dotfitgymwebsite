@@ -29,6 +29,11 @@ const DOTFIT = {
   if (nav) {
     const shade = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
     shade(); addEventListener('scroll', shade, { passive: true });
+    // Overlay nav (home): let the hero slide underneath by exactly the nav's height
+    if (nav.classList.contains('nav--overlay')) {
+      const setH = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
+      setH(); addEventListener('resize', setH, { passive: true });
+    }
 
     const burger = $('#burger');
     burger.addEventListener('click', () => {
