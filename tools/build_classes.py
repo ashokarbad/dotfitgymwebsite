@@ -50,6 +50,7 @@ ICONS = {
     "yoga": '<circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 21l4-8 4 8M5 11h14"/>',
     "zumba": '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
     "dance-fitness": '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+    "bollywood": '<circle cx="13" cy="4" r="2"/><path d="M5 7l4 2 4-1 4-3M13 8l-1 6 3 3v4M12 14l-4 3-2 4"/><path d="M19 10l.6 1.4L21 12l-1.4.6L19 14l-.6-1.4L17 12l1.4-.6z"/>',
     "crossfit": '<path d="M3 12h18M6 8v8M18 8v8M10 5v14M14 5v14"/>',
     "hiit": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     "cycling": '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 10 7h4l4.5 10.5M9 7h6"/>',

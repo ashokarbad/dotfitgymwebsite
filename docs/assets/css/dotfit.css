@@ -1750,3 +1750,30 @@ html,body{background:var(--paper)}
 .tt-bar--mini .btn{flex:none}
 @media(max-width:1100px) and (min-width:761px){.ttgrid--preview .ttc:nth-child(3){display:none}}
 @media(max-width:760px){.tt-bar--mini{padding:1rem}.tt-bar--mini .btn{justify-content:center}}
+
+/* ═══════════════════════════════════════════════════════════════
+   Facilities (home, under "Come and see the floor")
+   ═══════════════════════════════════════════════════════════════ */
+.fac{margin-top:clamp(2.5rem,5vw,3.5rem)}
+.fac__head{margin-bottom:1.4rem}
+.fac__head .eyebrow{margin:0 0 .6rem}
+.fac__title{margin:0;font-family:var(--f-display);font-variation-settings:'wdth' 108,'wght' 800;text-transform:uppercase;
+  font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:.01em;line-height:1.15;color:var(--ink);max-width:34ch}
+.fac__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.fac__item{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 1.2rem;border-radius:20px;background:var(--card);
+  border:1px solid var(--line);box-shadow:0 18px 40px -32px rgba(20,22,10,.45);
+  transition:opacity .7s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.fac__item:hover{transform:translateY(-4px);border-color:rgba(138,163,32,.45);box-shadow:0 26px 50px -30px rgba(20,22,10,.5)}
+.fac__ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(165deg,#1A1B12,#0E0F0A);box-shadow:0 10px 22px -12px rgba(20,22,10,.8)}
+.fac__ico svg{width:24px;height:24px;fill:none;stroke:var(--lime);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fac__item h4{margin:.15rem 0 .3rem;font-family:var(--f-display);font-weight:800;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.fac__item p{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted)}
+/* icons draw in when the card appears; shower drops fall on hover */
+.fac__item.rv .fac__ico svg *{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.1s var(--ease) .15s}
+.fac__item.rv.is-in .fac__ico svg *{stroke-dashoffset:0}
+.fac__item:hover .fac__drops{animation:facDrop .9s linear infinite}
+@keyframes facDrop{0%{transform:translateY(-1.5px);opacity:.3}50%{opacity:1}100%{transform:translateY(1.5px);opacity:.3}}
+@media(max-width:1000px){.fac__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fac__grid{gap:.75rem}.fac__item{flex-direction:column;gap:.75rem;padding:1rem}.fac__ico{width:42px;height:42px;border-radius:12px}.fac__item h4{font-size:.8rem;margin:0 0 .25rem}.fac__item p{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.fac__item.rv .fac__ico svg *{stroke-dasharray:none;stroke-dashoffset:0;transition:none}.fac__item:hover .fac__drops{animation:none}}

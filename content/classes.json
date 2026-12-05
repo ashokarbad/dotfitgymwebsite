@@ -54,6 +54,10 @@
       "Dance Fitness"
     ],
     [
+      "bollywood",
+      "Bollywood"
+    ],
+    [
       "mobility",
       "Mobility"
     ],
@@ -306,6 +310,26 @@
           ],
           "start": "7:00 PM",
           "end": "8:00 PM",
+          "time_of_day": "evening",
+          "instructor": "[Instructor Name]"
+        }
+      ]
+    },
+    {
+      "id": "bollywood",
+      "name": "Bollywood",
+      "category": "bollywood",
+      "level": "All levels",
+      "batches": [
+        {
+          "label": "Evening Batch",
+          "days": [
+            "mon",
+            "wed",
+            "fri"
+          ],
+          "start": "8:00 PM",
+          "end": "9:00 PM",
           "time_of_day": "evening",
           "instructor": "[Instructor Name]"
         }
