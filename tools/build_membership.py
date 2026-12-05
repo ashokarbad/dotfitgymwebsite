@@ -31,27 +31,54 @@ def inr(price):
         s = head + "," + tail
     return "₹" + s
 
-def plan_card(p, trial_href):
+CHECK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'
+         '<path d="m7.5 12.5 3 3 6-6.5"/></svg>')
+
+def num(price):
+    d = str(price).replace("₹", "").replace(",", "").strip()
+    return int(d) if d.isdigit() else None
+
+def plan_card(p, trial_href, i=0, base_monthly=None):
+    """base_monthly: price of the 1-month plan, for the 'save' line."""
     hi = bool(p.get("highlight"))
-    price = str(p.get("price", "")).strip()
-    price_html = ('<p class="plan__price">%s</p><span class="plan__per">%s</span>' % (esc(inr(price)), esc(p.get("period", "")))
-                  if price else
-                  '<p class="plan__price plan__price--ask">Ask for price</p><span class="plan__per">%s</span>' % esc(p.get("period", "")))
-    feats = "".join("<li>%s</li>" % esc(f) for f in p.get("features", []))
+    amount, months = num(p.get("price", "")), int(p.get("months") or 0)
+    if amount:
+        price_html = ('<div class="plan__price"><span class="plan__cur">₹</span>'
+                      '<span class="plan__amt" data-price="%d">%s</span></div>' % (amount, inr(amount)[1:]))
+        per = esc(p.get("period", ""))
+        if months > 1:
+            per += ' <b>· %s/mo</b>' % inr(round(amount / months))
+        price_html += '<p class="plan__per">%s</p>' % per
+        if base_monthly and months > 1 and base_monthly * months > amount:
+            saved = base_monthly * months - amount
+            price_html += ('<span class="plan__save">Save %s <i>· %d%%</i></span>'
+                           % (inr(saved), round(saved * 100 / (base_monthly * months))))
+        else:
+            price_html += '<span class="plan__save plan__save--none">Pay month to month</span>'
+    else:
+        price_html = ('<div class="plan__price plan__price--ask">Ask for price</div>'
+                      '<p class="plan__per">%s</p>' % esc(p.get("period", "")))
+    feats = "".join("<li>%s<span>%s</span></li>" % (CHECK, esc(f)) for f in p.get("features", []))
     msg = "Hi Dotfit Fitness, I'm interested in the %s membership plan." % p["name"]
     return (
-        '<article class="plan rv%s" id="plan-%s">%s'
+        '<article class="plan%s" id="plan-%s" style="--i:%d">%s'
+        '<div class="plan__glow" aria-hidden="true"></div>'
         '<h3 class="plan__name">%s</h3><p class="plan__tag">%s</p>%s'
-        '<ul class="ticks">%s</ul>'
-        '<div class="btnrow" style="flex-direction:column">'
-        '<a class="btn %s" href="#" data-wa data-wa-msg="%s">%s Enquire on WhatsApp</a>'
-        '<a class="btn btn--ghost" href="%s">Book a trial first</a></div>'
+        '<ul class="plan__feats">%s</ul>'
+        '<div class="plan__ctas">'
+        '<a class="btn %s" href="#" data-wa data-wa-msg="%s">%s Enquire now</a>'
+        '<a class="btn plan__ghost" href="%s">Book a trial first</a></div>'
         "</article>" % (
-            " plan--hi" if hi else "", esc(p["id"]),
-            '<span class="plan__badge">%s</span>' % esc(p["highlight"]) if hi else "",
+            " plan--hi" if hi else "", esc(p["id"]), i,
+            '<span class="plan__badge"><span>%s</span></span>' % esc(p["highlight"]) if hi else "",
             esc(p["name"]), esc(p.get("tagline", "")), price_html, feats,
-            "btn--primary" if hi else "btn--dark", esc(msg), WA, trial_href)
+            "btn--primary plan__cta" if hi else "plan__cta", esc(msg), WA, trial_href)
     )
+
+def grid(plans, trial_href):
+    base = next((num(p.get("price")) for p in plans if int(p.get("months") or 0) == 1), None)
+    return ('<div class="plans" data-plans>\n%s\n</div>\n<p class="plans__hint">Swipe to compare plans →</p>'
+            % "\n".join(plan_card(p, trial_href, i, base) for i, p in enumerate(plans)))
 
 def main():
     with open(os.path.join(CONTENT, "membership.json"), encoding="utf-8") as fh:
@@ -59,19 +86,18 @@ def main():
     plans = d["plans"]
     print("Membership:")
 
-    grid = '<div class="plans">\n%s\n</div>' % "\n".join(plan_card(p, "#trial") for p in plans)
+    plans_html = grid(plans, "#trial")
     addons = ""
     if d.get("addons"):
-        addons = '\n<div class="addons rv">%s</div>' % "".join(
+        addons = '\n<div class="addons">%s</div>' % "".join(
             '<div class="addon"><h3>%s</h3><p>%s</p><b>%s</b></div>' % (
                 esc(a["name"]), esc(a.get("text", "")),
                 esc(inr(a["price"]) + " " + a.get("period", "")) if str(a.get("price", "")).strip() else "Ask for price")
             for a in d["addons"])
     fine = '\n<p class="small rv" style="margin-top:1.6rem;max-width:64ch">%s</p>' % esc(d["fine_print"]) if d.get("fine_print") else ""
-    put("membership.html", "PLANS", grid + addons + fine)
+    put("membership.html", "PLANS", plans_html + addons + fine)
 
-    put("index.html", "PLANS-PREVIEW",
-        '<div class="plans">\n%s\n</div>' % "\n".join(plan_card(p, "membership.html#trial") for p in plans))
+    put("index.html", "PLANS-PREVIEW", grid(plans, "membership.html#trial"))
 
     t = d["trial"]
     put("membership.html", "TRIAL-HEAD",

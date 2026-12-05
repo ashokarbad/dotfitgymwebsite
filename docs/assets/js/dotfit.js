@@ -265,6 +265,45 @@ const DOTFIT = {
     });
   }
 
+
+  /* ── Membership plans: staggered entrance, price count-up, cursor glow ── */
+  // Indian digit grouping (1,00,000) without relying on the browser's locale data
+  const inr = n => {
+    const d = String(Math.round(n));
+    if (d.length <= 3) return d;
+    return d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + d.slice(-3);
+  };
+  $$('[data-plans]').forEach(grid => {
+    const amts = $$('.plan__amt[data-price]', grid);
+    const countUp = () => amts.forEach((el, k) => {
+      const end = +el.dataset.price;
+      if (reduced) { el.textContent = inr(end); return; }
+      const delay = k * 110 + 250, dur = 1300, t0 = performance.now() + delay;
+      el.textContent = '0';
+      const step = t => {
+        const p = Math.min(Math.max((t - t0) / dur, 0), 1);
+        el.textContent = inr(end * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    const reveal = () => { grid.classList.add('is-in'); countUp(); };
+    if ('IntersectionObserver' in window && !reduced) {
+      const pio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { reveal(); pio.disconnect(); }
+      }), { threshold: .2 });
+      pio.observe(grid);
+    } else reveal();
+
+    if (matchMedia('(hover: hover)').matches) $$('.plan', grid).forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  });
+
   /* ── Trial slot booking (membership.html) ──
      Slots come from content/membership.json via tools/build_membership.py.
      With DOTFIT.formEndpoint set, the booking is POSTed there; otherwise it

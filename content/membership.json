@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number.",
+  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically.",
   "plans": [
     {
       "id": "monthly",
@@ -12,46 +12,50 @@
         "Trainer-guided starting plan",
         "Locker and changing room"
       ],
-      "highlight": ""
+      "highlight": "",
+      "months": 1
     },
     {
       "id": "quarterly",
       "name": "Quarterly",
       "price": "7500",
       "period": "for 3 months",
-      "tagline": "Works out to ₹2,500 a month.",
+      "tagline": "Long enough to see real change.",
       "features": [
         "Everything in Monthly",
         "Progress check-in with a trainer",
         "Group classes"
       ],
-      "highlight": ""
+      "highlight": "",
+      "months": 3
     },
     {
       "id": "half-yearly",
       "name": "Half-yearly",
       "price": "10500",
       "period": "for 6 months",
-      "tagline": "Works out to ₹1,750 a month.",
+      "tagline": "For people building a habit.",
       "features": [
         "Everything in Quarterly",
         "Nutrition consultation",
         "Membership freeze option"
       ],
-      "highlight": ""
+      "highlight": "",
+      "months": 6
     },
     {
       "id": "annual",
       "name": "Annual",
       "price": "15000",
       "period": "for 12 months",
-      "tagline": "Works out to ₹1,250 a month.",
+      "tagline": "Your full year, at the lowest rate.",
       "features": [
         "Everything in Half-yearly",
         "Priority batch booking",
         "Member events: DPL, treks, challenges"
       ],
-      "highlight": "Best value"
+      "highlight": "Best value",
+      "months": 12
     }
   ],
   "addons": [
