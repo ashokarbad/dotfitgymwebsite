@@ -1575,3 +1575,10 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .lic__id b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;letter-spacing:.04em;color:var(--ink)}
 .lic .is-ph{color:var(--muted);font-style:italic;font-weight:500}
 @media(max-width:940px){.lics{grid-template-columns:1fr}}
+
+/* Weight management photo (nutrition.html, "Training and food") —
+   inline-style slot, so the path is relative to the page */
+:root{--img-weight:url('images/weight-management.jpg')}
+@supports (background-image: image-set(url("x.webp") type("image/webp"))){
+  :root{--img-weight:image-set(url('images/weight-management.webp') type('image/webp'),url('images/weight-management.jpg') type('image/jpeg'))}
+}
