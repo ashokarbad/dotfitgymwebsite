@@ -337,6 +337,91 @@ const DOTFIT = {
     });
   });
 
+
+  /* ── Weekly timetable (classes.html) ──
+     Day / batch / class filters combine (AND). Today (Pune time) is marked
+     on the day strip and in every card; today's batches get a live chip. */
+  const ttGrid = $('#classGrid');
+  if (ttGrid) {
+    const KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
+    const todayKey = KEYS[now.day];
+    const cards = $$('.ttc', ttGrid), empty = $('#classEmpty');
+    const st = { cat: 'all', day: 'all', time: 'all' };
+    const toDec = t => { const m = String(t).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h + (+m[2]) / 60; };
+    const dur = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return (H ? H + 'h ' : '') + M + 'm'; };
+
+    // Day strip: date under each day, "Today" under today
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const base = new Date(ymd + 'T00:00:00');
+    $$('.tt-day[data-classday]').forEach(b => {
+      const k = b.dataset.classday; if (k === 'all') return;
+      const ahead = (KEYS.indexOf(k) - now.day + 7) % 7;
+      const d = new Date(base); d.setDate(base.getDate() + ahead);
+      b.querySelector('small').textContent = ahead === 0 ? 'Today' : d.getDate() + ' ' + d.toLocaleDateString('en-IN', { month: 'short' });
+      if (ahead === 0) b.classList.add('is-today');
+    });
+    $$('.ttb__week i[data-d="' + todayKey + '"]').forEach(i => i.classList.add('is-today'));
+
+    // Live status for today's batches
+    const live = () => {
+      cards.forEach(c => c.classList.remove('is-today'));
+      $$('.ttb', ttGrid).forEach(b => {
+        const chip = $('.ttb__live', b); chip.className = 'ttb__live'; chip.textContent = '';
+        if (!(b.dataset.days || '').split(' ').includes(todayKey)) return;
+        b.closest('.ttc').classList.add('is-today');
+        const a = toDec(b.dataset.start), z = toDec(b.dataset.end), t = puneNow().dec;
+        if (a == null || z == null) return;
+        if (t < a) { chip.textContent = a - t <= 12 ? 'Today · starts in ' + dur(a - t) : 'Today'; chip.classList.add('is-soon'); }
+        else if (t < z) { chip.textContent = 'On now'; chip.classList.add('is-on'); }
+        else { chip.textContent = 'Done for today'; chip.classList.add('is-done'); }
+      });
+    };
+    live(); setInterval(live, 60000);
+
+    // Sliding indicator on the Morning / Evening switch
+    const seg = $('#classTimeFilters'), ind = seg && $('.tt-seg__ind', seg);
+    const moveInd = () => { const b = $('[aria-pressed="true"]', seg); if (!b || !ind) return;
+      ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)'; };
+
+    const apply = () => {
+      let any = false;
+      cards.forEach(card => {
+        const catOk = st.cat === 'all' || card.dataset.cat === st.cat;
+        let has = false;
+        $$('.ttb', card).forEach(b => {
+          const ok = catOk && (st.day === 'all' || (b.dataset.days || '').split(' ').includes(st.day))
+                           && (st.time === 'all' || b.dataset.batch === st.time);
+          b.hidden = !ok; if (ok) has = true;
+        });
+        any = any || has;
+        if (has && card.hidden) {                       // fade back in
+          card.hidden = false; card.classList.remove('tt-out');
+          if (!reduced) { card.classList.add('tt-in'); setTimeout(() => card.classList.remove('tt-in'), 520); }
+        } else if (!has && !card.hidden) {              // fade out, then hide
+          if (reduced) card.hidden = true;
+          else { card.classList.add('tt-out'); setTimeout(() => { if (card.classList.contains('tt-out')) card.hidden = true; }, 220); }
+        } else if (has) card.classList.remove('tt-out');
+      });
+      if (empty) empty.hidden = any;
+      moveInd();
+    };
+    const wire = (id, key, attr) => { const box = document.getElementById(id); if (!box) return;
+      box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+        $$('[data-' + attr + ']', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        st[key] = b.dataset[attr.replace(/-./g, m => m[1].toUpperCase())]; apply(); }); };
+    wire('classCatFilters', 'cat', 'classcat');
+    wire('classDayFilters', 'day', 'classday');
+    wire('classTimeFilters', 'time', 'classtime');
+    const reset = $('#classReset');
+    if (reset) reset.addEventListener('click', () => {
+      ['classcat', 'classday', 'classtime'].forEach(a => $$('[data-' + a + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[a] === 'all'))));
+      st.cat = st.day = st.time = 'all'; apply(); });
+    addEventListener('resize', moveInd, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+    apply();
+  }
+
   /* ── Trial slot booking (membership.html) ──
      Slots come from content/membership.json via tools/build_membership.py.
      With DOTFIT.formEndpoint set, the booking is POSTed there; otherwise it
