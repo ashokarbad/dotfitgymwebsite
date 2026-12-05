@@ -1257,77 +1257,50 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   DARK THEME — whole site in the premium dark look of the plans section.
-   Flips the palette variables, then fixes the few hard-coded colours.
-   To go back to the light site, delete this block.
+   HYBRID THEME — light content sections, dark premium accents:
+   page headers (.phero), plans (.plx), gym timing (.pw), home hero,
+   footer. Lime CTA banners unchanged.
    ═══════════════════════════════════════════════════════════════ */
-:root{
-  color-scheme:dark;
-  --ink:#F1F2EB;                       /* main text (was charcoal) */
-  --ink-2:rgba(241,242,235,.84);
-  --muted:rgba(241,242,235,.6);
-  --line:rgba(255,255,255,.1);
-  --paper:#121309;                     /* card / tile base */
-  --mist:#0F100B;
-  --lime-ink:#C9E05A;                  /* lime readable on dark */
-  --lime-tint:rgba(188,214,65,.08);
-  --lime-tint-2:rgba(188,214,65,.14);
-  --shadow-1:0 2px 12px -4px rgba(0,0,0,.6);
-  --shadow-2:0 28px 55px -28px rgba(0,0,0,.9);
-  --dark:#16170F;                      /* text on lime */
-  --glass:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
-}
-html,body{background:#0B0C08}
-body{color:var(--ink)}
+:root{--dark:#16170F}
 ::selection{background:var(--lime);color:var(--dark)}
 
-/* Section backgrounds: three dark tones so long pages keep their rhythm */
-.band{background:linear-gradient(180deg,#0B0C08,#0D0E0A)}
-.band+.band,.band+section,.pw+section,section+.band{border-top:1px solid rgba(255,255,255,.04)}
-.band--mist{background:radial-gradient(900px 460px at 100% 0%,rgba(188,214,65,.07),transparent 60%),#111209}
-.band--tint,.phero{isolation:isolate;overflow:hidden;
-  background:radial-gradient(800px 420px at 85% 0%,rgba(188,214,65,.15),transparent 60%),
+/* Dark page headers — same glow + dot texture as the plans section;
+   they also sit under the transparent menu */
+.phero{isolation:isolate;overflow:hidden;color:#fff;border-bottom:0;
+  background:radial-gradient(800px 420px at 85% 0%,rgba(188,214,65,.16),transparent 60%),
              radial-gradient(700px 460px at 0% 100%,rgba(188,214,65,.07),transparent 60%),
-             linear-gradient(170deg,#17180F 0%,#0B0C08 100%)}
-.band--tint::before,.phero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+             linear-gradient(170deg,#17180F 0%,#0B0C08 100%);
+  padding-top:calc(var(--navh,74px) + clamp(2.25rem,4.5vw,3.75rem));margin-top:calc(var(--navh,74px) * -1)}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
   top:0;right:0;width:auto;height:auto;max-width:none;max-height:none;border-radius:0;
   background:none;background-image:radial-gradient(circle,rgba(188,214,65,.22) 1px,transparent 1.3px);background-size:26px 26px;
-  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 20%,#000,transparent 75%);
-          mask-image:radial-gradient(ellipse 70% 70% at 70% 20%,#000,transparent 75%)}
-.phero{border-bottom-color:rgba(255,255,255,.06);padding-top:calc(var(--navh,74px) + clamp(2rem,4vw,3.5rem));
-  margin-top:calc(var(--navh,74px) * -1)}
-.vz{background:radial-gradient(900px 500px at 50% 0%,rgba(188,214,65,.08),transparent 60%),#0D0E0A}
-.vz__frame{box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
-.rail{background:#0E0F0A}
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 75% 20%,#000,transparent 75%);
+          mask-image:radial-gradient(ellipse 70% 80% at 75% 20%,#000,transparent 75%)}
+.phero .display{color:#fff}
+.phero .lede{color:rgba(255,255,255,.68)}
+.phero .eyebrow{color:var(--lime)}
+.phero .crumb,.phero .crumb a{color:rgba(255,255,255,.5)}
+.phero .crumb a:hover{color:var(--lime)}
+.phero .btn--primary{color:var(--dark)}
+.phero .btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.phero .btn--ghost:hover{border-color:var(--lime);color:var(--lime)}
+.phero .filter{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.18)}
+.phero .filter:hover{border-color:var(--lime);color:var(--lime)}
 
-/* Glass cards everywhere */
-.card,.band--mist .card,.band--tint .card,.acard,.classcard,.team__card,.rcard,.tx,.form,.empty{
-  background:var(--glass);border-color:rgba(255,255,255,.1);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.card:hover,.acard:hover,.team__card:hover,.rcard:hover,.classcard:hover{
-  border-color:rgba(188,214,65,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -32px rgba(0,0,0,.95)}
-.tile,.stat,.batch{background:#111209}
-.tiles,.stats,.classcard__batches{background:rgba(255,255,255,.08)}
-.empty{border-style:dashed}
+/* Dark footer (uses the light logo) */
+.foot{background:linear-gradient(180deg,#131409,#0A0B07);border-top:0;color:rgba(255,255,255,.65)}
+.foot h4{color:#fff}
+.foot a{color:rgba(255,255,255,.6)}
+.foot a:hover{color:var(--lime)}
+.foot__blurb,.foot .addr{color:rgba(255,255,255,.6)}
+.foot .hashtag{color:var(--lime)}
+.foot__base{border-top-color:rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
+.foot .socials a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.foot .socials a:hover{background:rgba(188,214,65,.14);border-color:var(--lime)}
+.foot .socials svg{fill:rgba(255,255,255,.8)}
 
-/* Buttons and text on lime keep dark text */
-.btn--primary,.filter[aria-pressed="true"],.plan__badge,.plan__cta,.plan__cta.btn--primary{color:var(--dark)}
-.btn--dark{background:#F1F2EB;color:var(--dark)}
-.btn--dark:hover{background:#fff}
-.cta .display,.cta .btn--dark{color:var(--dark)}
-.cta .btn--dark{background:var(--dark);color:#fff}
-.cta .btn--dark:hover{background:#000}
-.cta .btn--ghost{background:rgba(22,23,15,.08);color:var(--dark);border-color:rgba(22,23,15,.35)}
-.cta .btn--ghost:hover{border-color:var(--dark);color:var(--dark)}
-.cta .hashtag::before{background:var(--dark)}
-.skip{color:var(--dark)}
-.form__fine{color:rgba(255,255,255,.5)}
-.field input,.field select,.field textarea{background:rgba(255,255,255,.04);color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{background:rgba(255,255,255,.07)}
-.field select option{background:#121309;color:#F1F2EB}
-
-/* Footer */
-.foot{background:#08090600;background:linear-gradient(180deg,#0E0F0A,#080906);border-top-color:rgba(255,255,255,.06)}
+/* Light sections: a touch more depth on cards */
+.card,.acard,.classcard,.team__card,.rcard,.tx{box-shadow:0 1px 2px rgba(35,36,30,.04),0 12px 28px -22px rgba(35,36,30,.35)}
 
 /* ═══════════════════════════════════════════════════════════════
    Membership offers — premium panel, animated

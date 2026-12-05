@@ -66,6 +66,6 @@ with the right name is added — add a matching `image-set` line in the
 
 ## Theme
 
-The whole site uses the dark "premium" theme. It lives in one block at the end of
-`docs/assets/css/dotfit.css` ("DARK THEME"), which flips the colour variables and
-fixes a few hard-coded colours. Delete that block to get the original light site back.
+Light content sections with dark premium accents: page headers, the plans/offer
+section, gym timing, the home hero and the footer. The accent rules live in the
+"HYBRID THEME" block near the end of `docs/assets/css/dotfit.css`.
