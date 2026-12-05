@@ -1137,12 +1137,9 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
    Hero v3 — full-bleed gym photo, animated headline
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  /* the kettlebell + shaker shot now fills the protein-shop slot */
-  --img-shop:url('images/hero.jpg');
 }
 @supports (background-image: image-set(url("x.webp") type("image/webp"))){
   :root{
-    --img-shop:image-set(url('images/hero.webp') type('image/webp'),url('images/hero.jpg') type('image/jpeg'));
   }
 }
 
