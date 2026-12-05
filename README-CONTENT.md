@@ -22,6 +22,10 @@ markers. Anything outside the markers is safe to edit by hand.
 - **Transformations** — the three entries marked `"sample": true` are layout
   placeholders. Replace them with real members, and only with written consent
   (`"consent": true`). Before/after photos: portrait, same framing, ~3:4.
+- **Offers** — `offers` in `membership.json`. Each offer names a plan (`"plan": "quarterly"`),
+  the extra months and the payment window; the totals, per-month rate, saving and the
+  comparison with the Annual plan are calculated from the plan prices. Delete the entry
+  to take the offer off the site.
 - **Trial slots** — `trial.slots` lists the start times offered per weekday (24-hour).
   Slots less than an hour away are hidden automatically.
 

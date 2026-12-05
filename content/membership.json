@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically.",
+  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically. Offers: each entry in \"offers\" points at a plan by id; the totals, per-month rate and comparison with the Annual plan are calculated from the plan prices. Delete an entry to take the offer off the site.",
   "plans": [
     {
       "id": "monthly",
@@ -162,5 +162,17 @@
         "20:00"
       ]
     }
-  }
+  },
+  "offers": [
+    {
+      "id": "quarter-to-year",
+      "plan": "quarterly",
+      "extra_months": 9,
+      "window_days": 30,
+      "tag": "Upgrade offer",
+      "title": "Start with 3 months. Turn it into a full year.",
+      "text": "Join on the Quarterly plan. Pay for your next membership within your first month, and the same amount gets you 9 months instead of 3 — a full year in total.",
+      "terms": "Second payment must be made within 30 days of joining. Applies to the Quarterly plan. Ask the front desk for full terms."
+    }
+  ]
 }

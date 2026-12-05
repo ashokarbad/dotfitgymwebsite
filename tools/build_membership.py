@@ -38,7 +38,7 @@ def num(price):
     d = str(price).replace("₹", "").replace(",", "").strip()
     return int(d) if d.isdigit() else None
 
-def plan_card(p, trial_href, i=0, base_monthly=None):
+def plan_card(p, trial_href, i=0, base_monthly=None, offer=None):
     """base_monthly: price of the 1-month plan, for the 'save' line."""
     hi = bool(p.get("highlight"))
     amount, months = num(p.get("price", "")), int(p.get("months") or 0)
@@ -59,6 +59,9 @@ def plan_card(p, trial_href, i=0, base_monthly=None):
         price_html = ('<div class="plan__price plan__price--ask">Ask for price</div>'
                       '<p class="plan__per">%s</p>' % esc(p.get("period", "")))
     feats = "".join("<li>%s<span>%s</span></li>" % (CHECK, esc(f)) for f in p.get("features", []))
+    if offer:
+        price_html += ('<a class="plan__offer" href="#offer-%s">%s: +%d months →</a>'
+                       % (esc(offer.get("id", "offer")), esc(offer.get("tag", "Offer")), int(offer.get("extra_months") or 0)))
     msg = "Hi Dotfit Fitness, I'm interested in the %s membership plan." % p["name"]
     return (
         '<article class="plan%s" id="plan-%s" style="--i:%d">%s'
@@ -74,11 +77,57 @@ def plan_card(p, trial_href, i=0, base_monthly=None):
             "btn--primary plan__cta" if hi else "plan__cta", esc(msg), WA)
     )
 
-def grid(plans, trial_href, trial_note=False):
+
+def offers_html(d, plans, trial_href):
+    """Offer banners, worked out from the plan prices so they never drift."""
+    out = []
     base = next((num(p.get("price")) for p in plans if int(p.get("months") or 0) == 1), None)
+    for o in d.get("offers", []):
+        plan = next((p for p in plans if p["id"] == o.get("plan")), None)
+        if not plan or not num(plan.get("price")):
+            print("  ! offer %s skipped: plan %r has no price" % (o.get("id"), o.get("plan")))
+            continue
+        price, m1, m2 = num(plan["price"]), int(plan.get("months") or 0), int(o.get("extra_months") or 0)
+        total, months = price * 2, m1 + m2
+        per = round(total / months)
+        days = int(o.get("window_days") or 30)
+        compare = ""
+        longest = max((p for p in plans if num(p.get("price"))), key=lambda p: int(p.get("months") or 0))
+        if int(longest.get("months") or 0) == months and longest["id"] != plan["id"]:
+            lp = num(longest["price"])
+            if lp == total:
+                compare = "The %s rate — without committing to a full year on day one." % longest["name"]
+            elif lp > total:
+                compare = "%s less than the %s plan." % (inr(lp - total), longest["name"])
+        save = ""
+        if base and base * months > total:
+            save = '<span class="plan__save">Save %s vs paying monthly</span>' % inr(base * months - total)
+        msg = "Hi Dotfit Fitness, I'd like the %s upgrade offer (%s + %d months)." % (plan["name"], plan["name"], m2)
+        out.append(
+            '<div class="offer rv" id="offer-%s">'
+            '<div class="offer__copy"><span class="offer__tag"><i></i>%s</span>'
+            '<h3 class="offer__title">%s</h3><p class="offer__text">%s</p>%s</div>'
+            '<ol class="offer__steps" aria-label="How the offer works">'
+            '<li><span class="offer__when">Day 1</span><b>Pay %s</b><span>%d months</span></li>'
+            '<li><span class="offer__when">Within %d days</span><b>Pay %s again</b><span>+%d months, not %d</span></li>'
+            '<li class="offer__total"><span class="offer__when">Total</span><b>%d months · %s</b><span>%s/mo</span></li>'
+            '<span class="offer__track" aria-hidden="true"><span class="offer__fill"></span></span></ol>'
+            '<div class="offer__side">%s<p class="offer__compare">%s</p>'
+            '<a class="btn btn--primary plan__cta" href="#" data-wa data-wa-msg="%s">%s Claim this offer</a>'
+            '<p class="offer__terms">%s</p></div></div>' % (
+                esc(o.get("id", "offer")), esc(o.get("tag", "Offer")), esc(o["title"]), esc(o.get("text", "")),
+                "",
+                inr(price), m1, days, inr(price), m2, m1,
+                months, inr(total), inr(per),
+                save, esc(compare), esc(msg), WA, esc(o.get("terms", ""))))
+    return "\n".join(out)
+
+def grid(plans, trial_href, trial_note=False, offers=()):
+    base = next((num(p.get("price")) for p in plans if int(p.get("months") or 0) == 1), None)
+    by_plan = {o.get("plan"): o for o in offers}
     note = ('\n<p class="plans__trial">Not sure yet? <a href="%s">Book a trial first →</a></p>' % trial_href) if trial_note else ""
     return ('<div class="plans" data-plans>\n%s\n</div>\n<p class="plans__hint">Swipe to compare plans →</p>%s'
-            % ("\n".join(plan_card(p, trial_href, i, base) for i, p in enumerate(plans)), note))
+            % ("\n".join(plan_card(p, trial_href, i, base, by_plan.get(p["id"])) for i, p in enumerate(plans)), note))
 
 def main():
     with open(os.path.join(CONTENT, "membership.json"), encoding="utf-8") as fh:
@@ -86,7 +135,7 @@ def main():
     plans = d["plans"]
     print("Membership:")
 
-    plans_html = grid(plans, "#trial", trial_note=True)
+    plans_html = grid(plans, "#trial", trial_note=True, offers=d.get("offers", []))
     addons = ""
     if d.get("addons"):
         addons = '\n<div class="addons">%s</div>' % "".join(
@@ -95,9 +144,10 @@ def main():
                 esc(inr(a["price"]) + " " + a.get("period", "")) if str(a.get("price", "")).strip() else "Ask for price")
             for a in d["addons"])
     fine = '\n<p class="small rv" style="margin-top:1.6rem;max-width:64ch">%s</p>' % esc(d["fine_print"]) if d.get("fine_print") else ""
-    put("membership.html", "PLANS", plans_html + addons + fine)
+    offers = offers_html(d, plans, "#trial")
+    put("membership.html", "PLANS", plans_html + ("\n" + offers if offers else "") + addons + fine)
 
-    put("index.html", "PLANS-PREVIEW", grid(plans, "membership.html#trial"))
+    put("index.html", "PLANS-PREVIEW", grid(plans, "membership.html#trial", offers=d.get("offers", [])) + ("\n" + offers if offers else ""))
 
     t = d["trial"]
     put("membership.html", "TRIAL-HEAD",
