@@ -1,0 +1,47 @@
+# Dotfit — editing content
+
+The site lives in `docs/` (9 pages). Four parts of it are generated from JSON so
+you never hand-edit repeated markup. Edit the JSON, run the script, commit.
+
+| What | Edit | Then run | Updates |
+|---|---|---|---|
+| Membership plans, add-ons, trial slots | `content/membership.json` | `python3 tools/build_membership.py` | `membership.html`, plan preview on `index.html` |
+| Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | `transformations.html`, preview on `index.html` |
+| Class timetable | `content/classes.json` | `python3 tools/build_classes.py` | `classes.html`, preview on `index.html` |
+| Team | `content/team.json` | `python3 tools/build_team.py` | `team.html`, preview on `index.html` |
+
+Generated parts sit between `<!-- DOTFIT:NAME BEGIN -->` and `<!-- DOTFIT:NAME END -->`
+markers. Anything outside the markers is safe to edit by hand.
+
+## Before launch
+
+- **Prices** — every plan in `membership.json` has `"price": ""`, which shows
+  "Ask for price". Put the real numbers in (`"2499"` becomes ₹2,499).
+- **Plan inclusions** — the `features` lists are a draft. Confirm each line with the gym.
+- **Transformations** — the three entries marked `"sample": true` are layout
+  placeholders. Replace them with real members, and only with written consent
+  (`"consent": true`). Before/after photos: portrait, same framing, ~3:4.
+- **Trial slots** — `trial.slots` lists the start times offered per weekday (24-hour).
+  Slots less than an hour away are hidden automatically.
+
+## How trial booking works
+
+The site is static, so it can't reserve a slot by itself. When someone books:
+
+- if `formEndpoint` in `docs/assets/js/dotfit.js` is set (Formspree, Web3Forms, etc.),
+  the booking is POSTed there and the gym calls back to confirm;
+- otherwise WhatsApp opens with a pre-filled booking message to +91 98228 43366,
+  and the gym confirms by replying.
+
+Two people can request the same slot — the front desk resolves that on confirmation.
+If the gym wants real availability, swap the form for a Google Calendar appointment
+schedule or Calendly embed.
+
+## Removed in this restructure
+
+About (now the bottom of the home page), Training, Group fitness, Sports performance and
+Corporate wellness (all merged into Services), Sports wear (into Nutrition), Gallery
+(replaced by Transformations), Activities, DPL, Trekking, Fitness challenges (now the
+"Life at Dotfit" section on Transformations), Join (replaced by Membership), and the
+gallery/selector build tools. `docs/.htaccess` and `docs/_redirects` send old URLs to
+their new homes.

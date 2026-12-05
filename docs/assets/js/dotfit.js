@@ -49,7 +49,12 @@ const DOTFIT = {
 
   /* ── WhatsApp + phone links ── */
   const waHref = 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(DOTFIT.waMessage);
-  $$('[data-wa]').forEach(el => { el.href = waHref; el.target = '_blank'; el.rel = 'noopener'; });
+  $$('[data-wa]').forEach(el => {
+    el.href = el.dataset.waMsg
+      ? 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(el.dataset.waMsg)
+      : waHref;
+    el.target = '_blank'; el.rel = 'noopener';
+  });
   $$('[data-tel]').forEach(el => { el.href = 'tel:' + DOTFIT.phone; });
 
   /* ── Scroll reveal ── */
@@ -249,6 +254,91 @@ const DOTFIT = {
         btn.textContent = 'Join Dotfit'; btn.disabled = false;
         alert('That did not send. Please message us on WhatsApp and we will take your details there.');
       }
+    });
+  }
+
+  /* ── Trial slot booking (membership.html) ──
+     Slots come from content/membership.json via tools/build_membership.py.
+     With DOTFIT.formEndpoint set, the booking is POSTed there; otherwise it
+     is handed to WhatsApp as a pre-filled message. Either way the gym
+     confirms the slot — a static site cannot hold a slot by itself. */
+  const tForm = $('#trialForm'), tCfgEl = $('#trialConfig');
+  if (tForm && tCfgEl) {
+    const cfg = JSON.parse(tCfgEl.textContent);
+    const KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
+    const dayBox = $('#trialDays'), slotBox = $('#trialSlots');
+    const inDate = $('#t-date'), inSlot = $('#t-slot');
+    const wrap = tForm.closest('.form');
+    const label12 = hm => { const [h, m] = hm.split(':').map(Number); return fmt(h + m / 60); };
+
+    // Today's date in Pune, independent of the visitor's timezone
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const base = new Date(ymd + 'T00:00:00');
+    const days = [];
+    for (let i = 0; i < cfg.daysAhead + 7 && days.length < cfg.daysAhead; i++) {
+      const d = new Date(base); d.setDate(base.getDate() + i);
+      let slots = (cfg.slots[KEYS[d.getDay()]] || []).slice();
+      if (i === 0) slots = slots.map(s => ({ s, past: (+s.split(':')[0] + +s.split(':')[1] / 60) <= now.dec + 1 }));
+      else slots = slots.map(s => ({ s, past: false }));
+      if (!slots.length || slots.every(x => x.past)) continue;
+      days.push({ d, slots, i });
+    }
+    const dayLabel = x => x.i === 0 ? 'Today' : x.i === 1 ? 'Tomorrow'
+      : x.d.toLocaleDateString('en-IN', { weekday: 'short' });
+    const dateLabel = x => x.d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const fullLabel = x => x.d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    dayBox.innerHTML = days.map((x, n) =>
+      '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '">' +
+      dayLabel(x) + '<small>' + dateLabel(x) + '</small></button>').join('');
+
+    const pick = (box, btn) => $$('.filter', box).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const showSlots = n => {
+      const x = days[n];
+      inDate.value = fullLabel(x); inSlot.value = '';
+      slotBox.innerHTML = x.slots.map(o =>
+        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '"' +
+        (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) + '</button>').join('');
+    };
+    dayBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-day]'); if (!b) return;
+      pick(dayBox, b); showSlots(+b.dataset.day); $('#f-day').classList.remove('is-bad');
+    });
+    slotBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-slot]'); if (!b || b.disabled) return;
+      pick(slotBox, b); inSlot.value = label12(b.dataset.slot); $('#f-slot').classList.remove('is-bad');
+    });
+
+    tForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const okDay = !!inDate.value, okSlot = !!inSlot.value;
+      $('#f-day').classList.toggle('is-bad', !okDay);
+      $('#f-slot').classList.toggle('is-bad', okDay && !okSlot);
+      if (!tForm.reportValidity() || !okDay || !okSlot) return;
+      const d = Object.fromEntries(new FormData(tForm).entries());
+      const msg = 'Trial booking request — Dotfit Fitness\n\n' +
+        'Name: ' + d.name + '\nPhone: ' + d.phone + '\nFor: ' + d.type +
+        '\nDay: ' + d.date + '\nTime: ' + d.slot + (d.note ? '\nNote: ' + d.note : '');
+      const waLink = 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(msg);
+      const btn = $('#trialSubmit');
+      $('#trialWhen').textContent = d.date + ', ' + d.slot;
+      $('#trialWa').href = waLink;
+      if (DOTFIT.formEndpoint) {
+        btn.textContent = 'Sending…'; btn.disabled = true;
+        try {
+          const r = await fetch(DOTFIT.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(tForm) });
+          if (!r.ok) throw new Error('rejected');
+          wrap.classList.add('is-sent', 'via-form');
+        } catch (err) {
+          btn.textContent = 'Request this slot'; btn.disabled = false;
+          alert('That did not send. Please use the WhatsApp button and we will book you there.');
+          return;
+        }
+      } else {
+        window.open(waLink, '_blank', 'noopener');
+        wrap.classList.add('is-sent');
+      }
+      wrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     });
   }
 })();

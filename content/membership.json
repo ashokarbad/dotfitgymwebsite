@@ -1,0 +1,66 @@
+{
+  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number.",
+
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "price": "",
+      "period": "per month",
+      "tagline": "Start without a long commitment.",
+      "features": ["Full gym floor access", "Trainer-guided starting plan", "Locker and changing room"],
+      "highlight": ""
+    },
+    {
+      "id": "quarterly",
+      "name": "Quarterly",
+      "price": "",
+      "period": "for 3 months",
+      "tagline": "Long enough to see real change.",
+      "features": ["Everything in Monthly", "Progress check-in with a trainer", "Group classes"],
+      "highlight": ""
+    },
+    {
+      "id": "half-yearly",
+      "name": "Half-yearly",
+      "price": "",
+      "period": "for 6 months",
+      "tagline": "For people building a habit.",
+      "features": ["Everything in Quarterly", "Nutrition consultation", "Membership freeze option"],
+      "highlight": ""
+    },
+    {
+      "id": "annual",
+      "name": "Annual",
+      "price": "",
+      "period": "for 12 months",
+      "tagline": "Lowest cost per month.",
+      "features": ["Everything in Half-yearly", "Priority batch booking", "Member events: DPL, treks, challenges"],
+      "highlight": "Best value"
+    }
+  ],
+
+  "addons": [
+    { "name": "Personal training", "price": "", "period": "per month", "text": "One trainer, one plan — added to any membership." },
+    { "name": "Nutrition consultation", "price": "", "period": "per consult", "text": "Sit down with our nutritionist for a plan built around your kitchen." },
+    { "name": "Online personal training", "price": "", "period": "per month", "text": "Your program, check-ins and tracking, wherever you are." }
+  ],
+
+  "fine_print": "Prices and inclusions can change — the front desk will confirm the current plan when you join.",
+
+  "trial": {
+    "title": "Book your trial",
+    "note": "No commitment. Pick a day and a time, and a trainer will be waiting for you.",
+    "days_ahead": 7,
+    "types": ["Gym trial session", "Personal training trial", "Group class trial", "Nutrition consultation"],
+    "slots": {
+      "sun": ["07:00", "08:00", "09:00"],
+      "mon": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
+      "tue": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
+      "wed": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
+      "thu": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
+      "fri": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
+      "sat": ["06:00", "07:00", "08:00", "09:00", "17:00", "18:00", "19:00", "20:00"]
+    }
+  }
+}

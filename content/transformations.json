@@ -1,0 +1,39 @@
+{
+  "_readme": "Edit this file, then run: python3 tools/build_transformations.py — it rewrites transformations.html and the preview on index.html. Put photos in docs/images/transformations/. Only entries with \"consent\": true are published: get the member's written OK before adding their photos or name. Entries with \"sample\": true show a SAMPLE badge — delete them once real stories are in.",
+
+  "items": [
+    {
+      "sample": true,
+      "consent": true,
+      "name": "[Member name]",
+      "result": "−[X] kg",
+      "duration": "[X] weeks",
+      "program": "Personal training + nutrition",
+      "quote": "[One or two lines in the member's own words.]",
+      "before": "images/transformations/member-1-before.jpg",
+      "after": "images/transformations/member-1-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "[Member name]",
+      "result": "+[X] kg deadlift",
+      "duration": "[X] months",
+      "program": "Weight training",
+      "quote": "[One or two lines in the member's own words.]",
+      "before": "images/transformations/member-2-before.jpg",
+      "after": "images/transformations/member-2-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "[Member name]",
+      "result": "−[X] cm waist",
+      "duration": "[X] weeks",
+      "program": "HIIT + group classes",
+      "quote": "[One or two lines in the member's own words.]",
+      "before": "images/transformations/member-3-before.jpg",
+      "after": "images/transformations/member-3-after.jpg"
+    }
+  ]
+}
