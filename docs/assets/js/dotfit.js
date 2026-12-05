@@ -116,28 +116,36 @@ const DOTFIT = {
   };
   const now = puneNow(), today = DOTFIT.hours[now.day];
 
-  /* ── Open / closed badge ── */
-  const badge = $('#openBadge'), badgeTxt = $('#openText');
-  if (badge && badgeTxt) {
+  /* ── Open / closed status (hero badge + every [data-open-status] pill) ── */
+  const statusHTML = () => {
     if (today && now.dec >= today[0] && now.dec < today[1]) {
       const left = today[1] - now.dec, h = Math.floor(left), m = Math.round((left - h) * 60);
-      badge.classList.add('is-open');
-      badgeTxt.innerHTML = '<b>Open now</b> <span>· closes ' + fmt(today[1]) +
-        ' · ' + (h ? h + ' hr ' : '') + m + ' min left</span>';
-    } else {
-      let next = null, add = 0;
-      if (today && now.dec < today[0]) { next = today; }
-      else for (let i = 1; i <= 7; i++) {
-        const h = DOTFIT.hours[(now.day + i) % 7];
-        if (h) { next = h; add = i; break; }
-      }
-      badgeTxt.innerHTML = next
-        ? '<b>Closed now</b> <span>· opens ' +
-          (add === 0 ? 'today' : add === 1 ? 'tomorrow' : DAYS[(now.day + add) % 7]) +
-          ' at ' + fmt(next[0]) + '</span>'
-        : '<b>Closed now</b>';
+      return { open: true, html: '<b>Open now</b> <span>· closes ' + fmt(today[1]) +
+        ' · ' + (h ? h + ' hr ' : '') + m + ' min left</span>' };
     }
-  }
+    let next = null, add = 0;
+    if (today && now.dec < today[0]) { next = today; }
+    else for (let i = 1; i <= 7; i++) {
+      const h = DOTFIT.hours[(now.day + i) % 7];
+      if (h) { next = h; add = i; break; }
+    }
+    return { open: false, html: next
+      ? '<b>Closed now</b> <span>· opens ' +
+        (add === 0 ? 'today' : add === 1 ? 'tomorrow' : DAYS[(now.day + add) % 7]) +
+        ' at ' + fmt(next[0]) + '</span>'
+      : '<b>Closed now</b>' };
+  };
+  const st = statusHTML();
+  const badge = $('#openBadge'), badgeTxt = $('#openText');
+  if (badge && badgeTxt) { badge.classList.toggle('is-open', st.open); badgeTxt.innerHTML = st.html; }
+  $$('[data-open-status]').forEach(el => { el.classList.toggle('is-open', st.open); el.innerHTML = st.html; });
+
+  /* ── Gym timing list: highlight today (Pune time) ── */
+  $$('.pw__row').forEach(r => {
+    const isToday = +r.dataset.day === now.day;
+    r.classList.toggle('is-today', isToday);
+    if (isToday) r.setAttribute('aria-current', 'date');
+  });
 
   /* ── Opening-hours track ── */
   const table = $('#hoursTable');
