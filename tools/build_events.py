@@ -28,18 +28,19 @@ def d(s):
 def nth(n):
     return "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
 
-def day(x, weekday=True, month=True):
-    """Sat 5th Dec"""
-    return " ".join(([x.strftime("%a")] if weekday else []) + [nth(x.day)] + ([x.strftime("%b")] if month else []))
+def day(x, weekday=True, month=True, year=False):
+    """Sat 5th Dec (2026)"""
+    return " ".join(([x.strftime("%a")] if weekday else []) + [nth(x.day)] + ([x.strftime("%b")] if month else [])
+                    + ([str(x.year)] if year else []))
 
 def when(e):
     a, z = d(e["start"]), d(e.get("end") or e["start"])
     if a == z:
-        s = day(a)
+        s = day(a, year=True)
     elif a.month == z.month:
-        s = "%s – %s" % (day(a, month=False), day(z))
+        s = "%s – %s" % (day(a, month=False), day(z, year=True))
     else:
-        s = "%s – %s" % (day(a), day(z))
+        s = "%s – %s" % (day(a, year=a.year != z.year), day(z, year=True))
     return s + (" · " + e["time"] if e.get("time") else "")
 
 def event(e, i):

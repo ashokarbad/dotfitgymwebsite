@@ -1985,3 +1985,6 @@ a.acard__img{display:block;overflow:hidden}
 .gal__grid:has(> .gal__tile:only-child),.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)){grid-template-columns:repeat(auto-fill,minmax(200px,300px))}
 .gal__grid:has(> .gal__tile:only-child) .gal__tile,.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile{grid-column:auto;grid-row:auto;aspect-ratio:auto}
 .gal__grid:has(> .gal__tile:only-child) .gal__tile img,.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile img{height:auto;aspect-ratio:auto}
+.ev__date b sup{font-size:.42em;vertical-align:top;position:relative;top:.15em;margin-left:.05em;letter-spacing:0}
+.ev__local{display:block;margin-top:.3rem;font-family:var(--f-body,inherit);font-weight:700;font-size:.82em;text-transform:none;letter-spacing:0;color:var(--lime-ink)}
+.evlist[data-ev-up] .ev:first-child .ev__local{color:var(--lime)}

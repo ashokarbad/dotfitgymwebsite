@@ -43,8 +43,9 @@ def photos(ev):
 
 def date_block(ev):
     a = d(ev["start"])
-    return ('<div class="ev__date" aria-hidden="true"><b>%s</b><span>%s</span><small>%s</small></div>'
-            % (a.strftime("%-d"), a.strftime("%b"), a.strftime("%Y")))
+    n = build_events.nth(a.day)
+    return ('<div class="ev__date" aria-hidden="true"><b>%s<sup>%s</sup></b><span>%s</span><small>%s</small></div>'
+            % (n[:-2], n[-2:], a.strftime("%b"), a.strftime("%Y")))
 
 def gallery(ev, gid):
     ph = photos(ev)
@@ -75,7 +76,7 @@ def event_card(ev, act):
         '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(date)s'
         '<div class="ev__body">'
         '<p class="ev__tag">%(icon)s%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
-        '<h3 class="ev__title">%(name)s</h3>'
+        '<h3 class="ev__title">%(name)s%(local)s</h3>'
         '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
         # shown while upcoming
         '<div class="ev__up"><p class="ev__about">%(about)s</p><ul class="ev__facts">%(facts)s</ul>'
@@ -84,7 +85,8 @@ def event_card(ev, act):
         '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
         '</div></article>' % dict(
             id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
-            sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]), when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
+            sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]),
+            local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
             facts=facts, msg=wa_attr(msg), wa=WA, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
