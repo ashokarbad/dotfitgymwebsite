@@ -140,7 +140,10 @@ def page_main(act, events, acts):
                   for i, (h, t) in enumerate(act["how"]))
     bring = "".join("<li>%s</li>" % esc(b) for b in act.get("bring", []))
     gets = "".join("<li>%s</li>" % esc(b) for b in act.get("get", []))
-    extra = ('<div class="awho__col awho__col--get rv"><h3>What you get</h3><ul class="ticks">%s</ul></div>' % gets if gets else "") + \
+    fee = str(act.get("fee", "")).strip()
+    fee_html = ('<p class="awho__fee"><span>Entry</span><b>₹%s</b><small>per player</small></p>' % (
+        "{:,}".format(int(fee)) if fee.isdigit() else esc(fee))) if fee else ""
+    extra = ('<div class="awho__col awho__col--get rv"><h3>What you get</h3>%s<ul class="ticks">%s</ul></div>' % (fee_html, gets) if gets else "") + \
             ('<div class="awho__col rv"><h3>What to bring</h3><ul class="ticks">%s</ul></div>' % bring if bring else "")
     faq = "".join('<details class="faq__item rv"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in act["faq"])
     others = "".join(

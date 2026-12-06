@@ -8,7 +8,8 @@
     "(fees, sport, distances). Replace them with the real details when you have them.",
     "img: the CSS image variable used for the page header (see dotfit.css).",
     "icon: cricket | trek | trophy | people (SVG icons in tools/build_events.py).",
-    "get: optional 'What you get' list (shown instead of 'What to bring' when bring is empty)."
+    "get: optional 'What you get' list (shown instead of 'What to bring' when bring is empty).",
+    "fee: optional entry fee (plain number), shown on the 'What you get' box."
   ],
   "activities": [
     {
@@ -68,16 +69,17 @@
         ],
         [
           "Is there an entry fee?",
-          "Any fee is announced with the season details, before registration opens."
+          "₹1,200 per player for the season. It covers your team T-shirt with the team logo, snacks on match days and lunch."
         ]
       ],
       "wa_intro": "I'd like to play in the *Dotfit Premier League (DPL)* cricket.",
       "wa_asks": [
         "Season 14 dates and fixtures",
         "How teams are picked",
-        "How to register"
+        "How to register and pay the ₹1,200 entry"
       ],
-      "icon": "cricket"
+      "icon": "cricket",
+      "fee": "1200"
     },
     {
       "id": "trekking",
