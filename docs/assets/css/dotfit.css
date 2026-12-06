@@ -2116,3 +2116,27 @@ a.acard__img{display:block;overflow:hidden}
   transform:perspective(700px) rotateX(58deg);transform-origin:bottom;
   -webkit-mask-image:linear-gradient(0deg,#000,transparent 85%);mask-image:linear-gradient(0deg,#000,transparent 85%)}
 .plx .head .display{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+
+/* Membership page: plans on a light stage, so the dark page header and the
+   plans no longer read as one section. Cards, offer and add-ons stay dark. */
+.plx--light{color:var(--ink);
+  background:radial-gradient(900px 480px at 100% 0%,rgba(188,214,65,.16),transparent 60%),
+             radial-gradient(800px 460px at 0% 100%,rgba(188,214,65,.10),transparent 60%),#F3F5EA}
+.plx--light::after,.plx--light>.shell::before{display:none}
+.plx--light::before{opacity:.55;background:none;background-image:radial-gradient(circle,rgba(138,163,32,.28) 1px,transparent 1.3px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 55% at 85% 5%,#000,transparent 70%);mask-image:radial-gradient(ellipse 55% 55% at 85% 5%,#000,transparent 70%)}
+.plx--light .eyebrow{color:var(--lime-ink)}
+.plx--light .head .display{color:var(--ink);text-shadow:none}
+.plx--light .head .lede,.plx--light>.shell>.small,.plx--light .small{color:var(--muted)}
+.plx--light .plans__trial{color:var(--muted)}
+.plx--light .plans__trial a{color:var(--lime-ink);border-bottom-color:rgba(92,109,20,.45)}
+.plx--light .plans__hint{color:var(--muted)}
+.plx--light .plan{background:linear-gradient(180deg,#1E2014,#121309);border-color:rgba(188,214,65,.14);
+  box-shadow:0 30px 60px -36px rgba(20,22,10,.75)}
+.plx--light .plan:hover{box-shadow:0 44px 70px -36px rgba(20,22,10,.85),0 0 0 1px rgba(188,214,65,.35)}
+.plx--light .plan--hi{box-shadow:0 40px 90px -40px rgba(138,163,32,.55),0 30px 60px -30px rgba(20,22,10,.8)}
+.plx--light .offer{background:radial-gradient(600px 300px at 0% 0%,rgba(188,214,65,.18),transparent 60%),linear-gradient(180deg,#1E2014,#121309);
+  box-shadow:0 40px 80px -42px rgba(20,22,10,.7)}
+.plx--light .addons{background:#2A2C1E;border-color:transparent;box-shadow:0 30px 60px -40px rgba(20,22,10,.6)}
+.plx--light .addon{background:#16170F}
+.plx--light .addon:hover{background:#1E2014}
