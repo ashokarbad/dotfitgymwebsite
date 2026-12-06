@@ -1,103 +1,87 @@
 #!/usr/bin/env python3
-"""
-Dotfit team builder
-====================
+"""Build the team cards from content/team.json:
+  docs/team.html   every member, with role filters   (DOTFIT:TEAM)
+  docs/index.html  the featured 3-4                  (DOTFIT:TEAM-PREVIEW)
 
     python3 tools/build_team.py
 
-Reads content/team.json and writes the team grid into docs/team.html
-(inside the DOTFIT:TEAM markers) and a 3-4 person preview into
-docs/index.html (inside DOTFIT:TEAM-PREVIEW). Safe to re-run — both
-blocks are replaced in place, nothing else on either page is touched.
+Placeholder names ("[Trainer Name]") are never shown: the card uses the role
+as its title until a real name is filled in. Missing photos show the role's
+icon artwork instead of a broken image. Safe to re-run."""
+import json, os
+from _blocks import CONTENT, SITE, esc, put, wa_msg, wa_attr
 
-Add a team member: add an entry to content/team.json, run this script.
-Remove one: delete the entry, run this script.
-"""
+ICONS = {
+    "star": '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/>',
+    "dumbbell": '<path d="M2 12h2M20 12h2M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/>',
+    "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    "kettlebell": '<path d="M8.5 9a3.5 3.5 0 1 1 7 0"/><path d="M7.2 9h9.6a6 6 0 1 1-9.6 0z"/>',
+    "yoga": '<circle cx="12" cy="5" r="2"/><path d="M12 7v6M8 21l4-8 4 8M5 11h14"/>',
+    "music": '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+    "leaf": '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/>',
+    "clipboard": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+    "headset": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/>',
+}
+GROUPS = [("coaching", "Coaches"), ("classes", "Class instructors"), ("nutrition", "Nutrition"), ("support", "Floor & support")]
+GROUP_LABEL = dict(GROUPS)
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
-import json
-import os
-import re
+def placeholder(v):
+    return not str(v or "").strip() or "[" in str(v)
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, "docs")
-DATA = os.path.join(ROOT, "content", "team.json")
+def cta(m, who):
+    g = m.get("group")
+    if g == "coaching":
+        return "Train with %s" % (who.split()[0] if who != m["role"] else "this coach"), wa_msg(
+            "I'd like to train with %s." % ("*%s* (%s)" % (who, m["role"]) if who != m["role"] else "your *%s*" % m["role"]),
+            asks=["Availability for 1-on-1 sessions", "Fees", "A good time for a first session"])
+    if g == "classes":
+        return "Join the class", wa_msg("I'd like to join the class run by your *%s*." % m["role"],
+                                        asks=["Batch timings", "How to join", "Fees for group classes"])
+    if g == "nutrition":
+        return "Book a consultation", wa_msg("I'd like a consultation with your *%s*." % m["role"],
+                                             asks=["Consultation fee", "Available slots", "What to bring"])
+    return "Ask on WhatsApp", wa_msg("I have a question for your *%s*." % m["role"], asks=[], details=["My question: "])
 
-BEGIN = "<!-- DOTFIT:%s BEGIN -->"
-END = "<!-- DOTFIT:%s END -->"
-
-
-def esc(s):
-    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
-            .replace(">", "&gt;").replace('"', "&quot;"))
-
-
-def put(html, name, body):
-    block = BEGIN % name + "\n" + body + "\n" + END % name
-    pattern = re.compile(re.escape(BEGIN % name) + r".*?" + re.escape(END % name), re.S)
-    if pattern.search(html):
-        return pattern.sub(lambda _: block, html), True
-    return html, False
-
-
-def card(m, compact=False):
-    tags = ""
-    spec = m.get("specialization") or []
-    if spec and not compact:
-        tags = ('<div class="team__tags">' +
-                "".join('<span class="team__tag">%s</span>' % esc(s) for s in spec) +
-                "</div>")
+def card(m, i, compact=False):
+    name = None if placeholder(m.get("name")) else m["name"]
+    title = name or m["role"]
+    photo = m.get("photo") or ""
+    has_photo = bool(photo) and os.path.exists(os.path.join(SITE, photo))
+    img = ('<img src="%s" alt="%s, %s at Dotfit Fitness" loading="lazy" decoding="async">'
+           % (esc(photo), esc(title), esc(m["role"]))) if has_photo else ""
+    tags = "" if compact else "".join('<li>%s</li>' % esc(t) for t in m.get("specialization") or [])
+    label, msg = cta(m, title)
     return (
-        '<article class="team__card">\n'
-        '  <div class="team__photo" style="background-image:url(\'%s\'),var(--dots)">\n'
-        '    <img src="%s" alt="%s, %s at Dotfit Fitness" loading="lazy" decoding="async"\n'
-        '         onerror="this.remove()">\n'
-        '  </div>\n'
-        '  <div class="team__body">\n'
-        '    <h3 class="team__name">%s</h3>\n'
-        '    <p class="team__role">%s</p>\n'
-        '    <p class="team__bio">%s</p>\n'
-        "    %s\n"
-        "  </div>\n"
-        "</article>" % (
-            esc(m["photo"]), esc(m["photo"]), esc(m["name"]), esc(m["role"]),
-            esc(m["name"]), esc(m["role"]), esc(m["bio"]), tags,
-        )
-    )
-
+        '<article class="tm rv%s" data-group="%s" style="--i:%d">'
+        '<div class="tm__media">'
+        '<div class="tm__art" aria-hidden="true"><span class="tm__ring"></span><svg viewBox="0 0 24 24">%s</svg></div>%s'
+        '<span class="tm__group">%s</span></div>'
+        '<div class="tm__body">'
+        '%s<h3 class="tm__name">%s</h3>'
+        '<p class="tm__bio">%s</p>%s'
+        '<a class="tm__cta" href="#" data-wa data-wa-msg="%s">%s %s</a>'
+        '</div></article>' % (
+            " has-photo" if has_photo else "", esc(m.get("group", "")), i % 3, ICONS.get(m.get("icon"), ICONS["dumbbell"]), img,
+            esc(GROUP_LABEL.get(m.get("group"), "")),
+            '<p class="tm__role">%s</p>' % esc(m["role"]) if name else "", esc(title),
+            esc(m.get("bio", "")), '<ul class="tm__tags">%s</ul>' % tags if tags else "",
+            wa_attr(msg), esc(label), ARROW))
 
 def main():
-    with open(DATA, encoding="utf-8") as fh:
-        data = json.load(fh)
-    members = data["members"]
+    with open(os.path.join(CONTENT, "team.json"), encoding="utf-8") as fh:
+        members = json.load(fh)["members"]
+    present = [g for g in GROUPS if any(m.get("group") == g[0] for m in members)]
+    filters = ('<div class="tm-filters filters rv" role="group" aria-label="Show">'
+               '<button type="button" class="filter" data-team="all" aria-pressed="true">Everyone</button>%s</div>'
+               % "".join('<button type="button" class="filter" data-team="%s" aria-pressed="false">%s</button>' % (k, esc(v)) for k, v in present))
+    put("team.html", "TEAM", filters + '\n<div class="tmgrid" id="teamGrid">\n%s\n</div>' % "\n".join(card(m, i) for i, m in enumerate(members)))
     featured = [m for m in members if m.get("featured")][:4]
-
-    # team.html — full roster
-    team_grid = "\n".join(card(m) for m in members)
-    path = os.path.join(SITE, "team.html")
-    with open(path, encoding="utf-8") as fh:
-        html = fh.read()
-    html, found = put(html, "TEAM", '<div class="team rv">\n' + team_grid + "\n</div>")
-    if not found:
-        raise SystemExit("No DOTFIT:TEAM markers in docs/team.html")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(html)
-    print("  team.html      %d members" % len(members))
-
-    # index.html — featured preview
     if featured:
-        preview_grid = "\n".join(card(m, compact=True) for m in featured)
-        path = os.path.join(SITE, "index.html")
-        with open(path, encoding="utf-8") as fh:
-            html = fh.read()
-        html, found = put(html, "TEAM-PREVIEW", '<div class="team team--preview rv">\n' + preview_grid + "\n</div>")
-        if found:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(html)
-            print("  index.html     %d featured" % len(featured))
-        else:
-            print("  ! no DOTFIT:TEAM-PREVIEW markers in index.html — skipped")
-
+        put("index.html", "TEAM-PREVIEW", '<div class="tmgrid tmgrid--preview">\n%s\n</div>' % "\n".join(card(m, i, compact=True) for i, m in enumerate(featured)))
+    print("  team    %d members, %d featured, %d with photos, %d with real names" % (
+        len(members), len(featured), sum(1 for m in members if m.get("photo") and os.path.exists(os.path.join(SITE, m["photo"]))),
+        sum(1 for m in members if not placeholder(m.get("name")))))
 
 if __name__ == "__main__":
     main()
-    import finish_pages; finish_pages.main()   # clean URLs + versioned CSS/JS

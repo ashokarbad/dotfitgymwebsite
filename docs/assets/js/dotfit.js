@@ -101,7 +101,8 @@ const DOTFIT = {
   /* ── Scroll reveal ── */
   if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (e.isIntersecting) { const t = e.target; t.classList.add('is-in'); io.unobserve(t);
+        setTimeout(() => { t.style.transitionDelay = ''; }, 1400); }   // stagger only the entrance, not later hovers
     }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
     $$('.rv').forEach((el, i) => {
       el.style.transitionDelay = (Math.min(i % 4, 3) * 65) + 'ms';
@@ -425,6 +426,30 @@ const DOTFIT = {
       next.hidden = false;
     }
   }
+
+  /* ── Team (team.html, home preview): role filters + cursor spotlight ── */
+  const tmGrid = $('#teamGrid');
+  if (tmGrid) {
+    const cards = $$('.tm', tmGrid);
+    const box = $('.tm-filters');
+    if (box) box.addEventListener('click', e => {
+      const b = e.target.closest('[data-team]'); if (!b) return;
+      $$('[data-team]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const g = b.dataset.team;
+      cards.forEach(c => {
+        const show = g === 'all' || c.dataset.group === g;
+        if (show && c.hidden) { c.hidden = false; c.classList.remove('tm-out');
+          if (!reduced) { c.classList.add('tm-in'); setTimeout(() => c.classList.remove('tm-in'), 520); } }
+        else if (!show && !c.hidden) {
+          if (reduced) c.hidden = true;
+          else { c.classList.add('tm-out'); setTimeout(() => { if (c.classList.contains('tm-out')) c.hidden = true; }, 230); } }
+      });
+    });
+  }
+  if (matchMedia('(hover:hover)').matches) $$('.tm').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
 
   /* ── Packed timetable grid: each card spans as many 6px rows as it is
      tall, so cards of different heights sit snugly in left-to-right order

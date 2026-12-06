@@ -4,7 +4,9 @@
 /sports-performance.html  /services#performance  301
 /corporate-wellness.html  /services#corporate  301
 /sports-wear.html  /nutrition#wear  301
-/gallery.html  /transformations  301
+/gallery.html  /services#transformations  301
+/transformations.html  /services#transformations  301
+/transformations  /services#transformations  301
 /activity.html  /activities  301
 /join.html  /membership#trial  301
 /shop.html  /nutrition#shop  301

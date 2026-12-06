@@ -6,7 +6,7 @@ Dotfit transformations builder
     python3 tools/build_transformations.py
 
 Reads content/transformations.json and writes:
-  docs/transformations.html   every published story
+  docs/services.html          every published story (#transformations)
   docs/index.html             the first three, as a home-page preview
 
 Only entries with "consent": true are published. Photos go in
@@ -39,7 +39,7 @@ def main():
     with open(os.path.join(CONTENT, "transformations.json"), encoding="utf-8") as fh:
         items = [t for t in json.load(fh).get("items", []) if t.get("consent")]
     print("Transformations: %d published" % len(items))
-    put("transformations.html", "TRANSFORMATIONS",
+    put("services.html", "TRANSFORMATIONS",
         '<div class="txgrid">\n%s\n</div>' % "\n".join(card(t) for t in items) if items else EMPTY)
     put("index.html", "TX-PREVIEW",
         '<div class="txgrid">\n%s\n</div>' % "\n".join(card(t) for t in items[:3]) if items else EMPTY)
