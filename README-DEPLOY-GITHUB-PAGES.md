@@ -53,6 +53,6 @@ use, and the folder name never shows up in the live URL either way.
 ## Local content-editing workflow doesn't change
 `content/team.json`, `content/services.json` and so on, plus the scripts in
 `tools/`, still work exactly as documented in
-`README-GALLERY-AND-SELECTOR.md`. Run them from the folder containing
+`README-CONTENT.md`. Run them from the folder containing
 `docs/` (or wherever `site/` used to be), same as before — only the output
 folder's name changed, not how you generate it.

@@ -1,0 +1,121 @@
+{
+  "_readme": [
+    "Site-wide FAQs on contact.html (#faq). Edit, then run: python3 tools/build_faq.py",
+    "Each topic becomes a filter button. Answers can use [link text](page#anchor) for links.",
+    "These tokens are filled in from the other content files, so answers stay in sync:",
+    "  {plans} membership prices · {day_pass} · {pt_day} personal training day rate",
+    "  {pt_online} · {yoga} Iyengar Yoga timings and packages · {classes} class names",
+    "  {facilities} · {products} protein brands · {nutrition_fee} · {dpl_season}",
+    "The questions also go into Google's FAQ markup on the page."
+  ],
+  "topics": [
+    {
+      "id": "start",
+      "name": "Getting started",
+      "items": [
+        [
+          "Where is Dotfit Fitness?",
+          "On the 5th floor of Srushti Elegance, Old Baner-Balewadi Road, near Prathamesh Park, Balewadi Phata, Baner, Pune 411045. [Get directions](https://maps.app.goo.gl/fq2DvLizS3UX4j9V6)."
+        ],
+        [
+          "What are your opening hours?",
+          "Monday to Saturday, 6 AM to 10 PM. Sunday, 7 AM to 11 AM. Hours may differ on public holidays."
+        ],
+        [
+          "Can I try the gym before I join?",
+          "Yes. [Book a trial slot](membership.html#trial): pick a day and a time, and we confirm it on WhatsApp. There's no commitment to join."
+        ],
+        [
+          "How do I join?",
+          "Choose a plan on the [Membership page](membership.html), then visit the front desk or message us on WhatsApp. We'll help you pick the right plan and get you started."
+        ]
+      ]
+    },
+    {
+      "id": "membership",
+      "name": "Membership and prices",
+      "items": [
+        [
+          "How much does a membership cost?",
+          "{plans}. Prices, inclusions and current offers are confirmed at the front desk when you join. See [all plans](membership.html#plans)."
+        ],
+        [
+          "Is there a membership offer?",
+          "Yes. Join on the Quarterly plan, pay for your next membership within your first month, and the same amount gets you 9 months instead of 3: a full year in total. [See the offer](membership.html#plans)."
+        ],
+        [
+          "Can I pay for just one day?",
+          "Yes. A day pass is {day_pass} and gives you full gym access for the day."
+        ]
+      ]
+    },
+    {
+      "id": "training",
+      "name": "Training and classes",
+      "items": [
+        [
+          "Do you have personal trainers?",
+          "Yes. Personal training is {pt_day}: one session with your trainer on the days you train, with a plan written for you and progress tracked. [More about personal training](services.html#personal-training)."
+        ],
+        [
+          "Which group classes do you run?",
+          "{classes}. Check the [weekly timetable](classes.html) for days and times, and tap Book on any batch to try it."
+        ],
+        [
+          "When is yoga, and what does it cost?",
+          "{yoga}. [More about yoga](services.html#yoga)."
+        ],
+        [
+          "Can I train with you online?",
+          "Yes. Online personal training is {pt_online}: your program, check-ins and tracking, wherever you are."
+        ],
+        [
+          "I'm a complete beginner. Is Dotfit for me?",
+          "Yes. Every plan starts with where you are today, and trainers on the floor correct your form as you go. You can start with a [trial session](membership.html#trial)."
+        ]
+      ]
+    },
+    {
+      "id": "nutrition",
+      "name": "Nutrition and shop",
+      "items": [
+        [
+          "Do you have a nutritionist?",
+          "Yes, an in-house nutritionist. A consultation is {nutrition_fee}, and the plan is built around what you actually eat. [Nutrition](nutrition.html)."
+        ],
+        [
+          "Do you sell protein and supplements?",
+          "Yes, at the front desk: {products}, in sealed original packs. Ask us to show you the batch number and expiry before you buy. [See the shop](nutrition.html#shop)."
+        ]
+      ]
+    },
+    {
+      "id": "facilities",
+      "name": "Facilities",
+      "items": [
+        [
+          "What facilities are there?",
+          "{facilities}. The gym floor has free weights, racks, machines and a turf track."
+        ],
+        [
+          "What should I bring?",
+          "Clean indoor shoes, a towel and a water bottle. Changing rooms and showers are available if you're heading to work after."
+        ]
+      ]
+    },
+    {
+      "id": "community",
+      "name": "Community and events",
+      "items": [
+        [
+          "What is DPL?",
+          "The Dotfit Premier League: our own cricket league for members, now in {dpl_season}. Entry is ₹1,200 per player and includes your team T-shirt, snacks and lunch. [All about DPL](dpl.html)."
+        ],
+        [
+          "Do you organise treks and events?",
+          "Yes: treks around Pune, fitness challenges, and community events like Fitness Ki Dandiya. See [Activities](activities.html) for what's coming up and photos from past events."
+        ]
+      ]
+    }
+  ]
+}

@@ -22,6 +22,25 @@ const DOTFIT = {
   const $  = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Filter switch without flicker: the grid fades out, the shown/hidden
+     cards are swapped while it is invisible, then it fades back in with the
+     cards rising one after another. Rapid clicks: only the last one runs. */
+  const swapGrid = (grid, change) => {
+    if (reduced) { change(); return; }
+    const tok = grid._tok = (grid._tok || 0) + 1;
+    grid.classList.add('is-swapping');
+    setTimeout(() => {
+      if (grid._tok !== tok) return;
+      change();
+      let k = 0;
+      [...grid.children].forEach(c => { if (c.hidden) return;
+        c.classList.remove('sw-in'); void c.offsetWidth;
+        c.style.animationDelay = Math.min(k++, 8) * 45 + 'ms'; c.classList.add('sw-in'); });
+      grid.classList.remove('is-swapping');
+      setTimeout(() => { if (grid._tok === tok) [...grid.children].forEach(c => { c.classList.remove('sw-in'); c.style.animationDelay = ''; }); }, 1000);
+    }, 180);
+  };
   const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
   /* ── Sticky nav shadow ── */
@@ -29,6 +48,11 @@ const DOTFIT = {
   if (nav) {
     const shade = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
     shade(); addEventListener('scroll', shade, { passive: true });
+    // Overlay nav (home): let the hero slide underneath by exactly the nav's height
+    if (nav.classList.contains('nav--overlay')) {
+      const setH = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
+      setH(); addEventListener('resize', setH, { passive: true });
+    }
 
     const burger = $('#burger');
     burger.addEventListener('click', () => {
@@ -47,15 +71,73 @@ const DOTFIT = {
     });
   }
 
-  /* ── WhatsApp + phone links ── */
-  const waHref = 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(DOTFIT.waMessage);
-  $$('[data-wa]').forEach(el => { el.href = waHref; el.target = '_blank'; el.rel = 'noopener'; });
+  /* ── WhatsApp + phone links ──
+     Every message uses one format: greeting, what you want (*bold*),
+     the questions as bullets, sign-off. Buttons with data-wa-msg send
+     their own message; the rest (footer, floating button, page CTAs)
+     send the message for the page they are on. */
+  const waMsg = (intro, asks, details, askTitle) => ['Hi Dotfit Fitness 👋', intro]
+    .concat(details && details.length ? [details.map(d => '• ' + d).join('\n')] : [])
+    .concat(asks && asks.length ? [(askTitle || 'Could you please share:') + '\n' + asks.map(a => '• ' + a).join('\n')] : [])
+    .concat(['Thank you!']).join('\n\n');
+  const WA_PAGE = {
+    index: waMsg("I found Dotfit on your website and I'd like to *join the gym*.",
+      ['Membership plans and current offers', 'Trial session availability', 'A good time to visit']),
+    services: waMsg("I'd like help *choosing the right training program*.",
+      ['Which program suits my goal', 'Batch timings', 'Fees'], ['My goal: ']),
+    classes: waMsg("I'd like to *join a group class* at Dotfit.",
+      ["This week's batch timings", 'Which batches have space', 'Fees for group classes'], ['Class I\'m interested in: ']),
+    membership: waMsg('I have a question about *Dotfit membership plans*.',
+      ['Current prices and offers', "What's included in each plan", 'How to join']),
+    nutrition: waMsg("I'd like to *book a consultation with your nutritionist*.",
+      ['Consultation fee', 'Available slots', 'What to bring'], ['My goal: ']),
+    activities: waMsg("I'd like to join *Dotfit activities* (DPL, treks, challenges).",
+      ['Upcoming dates', 'Who can join', 'How to register']),
+    dpl: waMsg("I'd like to play in the *Dotfit Premier League (DPL)* cricket.",
+      ['Season 14 dates and fixtures', 'How teams are picked', 'How to register']),
+    trekking: waMsg("I'd like to join the next *Dotfit monsoon trek*.",
+      ['Date and destination', 'Difficulty level', "Cost and what's included"]),
+    'fitness-challenges': waMsg("I'd like to join the next *Dotfit fitness challenge*.",
+      ['Which challenge is starting next', 'Start date and duration', 'Entry fee and how to join']),
+    'community-events': waMsg("I'd like to know about upcoming *Dotfit community events*.",
+      ['Upcoming events and dates', 'Who can join', 'How to register']),
+    transformations: waMsg("I saw the member transformations on your website and I'd like to *start my own*.",
+      ['Which program would suit me', 'Membership options', 'How to get started'], ['My goal: ']),
+    team: waMsg("I'd like to *train with a Dotfit trainer*.",
+      ['Personal training options', 'Trainer availability', 'Fees']),
+    contact: waMsg("I'm planning to *visit Dotfit Fitness*.",
+      ["Today's timings", 'Directions to Srushti Elegance, 5th floor', 'Parking near the building'])
+  };
+  const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  const pageMsg = WA_PAGE[page] || WA_PAGE.index;
+  const waLink = text => 'https://wa.me/' + DOTFIT.whatsapp + '?text=' + encodeURIComponent(text);
+  $$('[data-wa]').forEach(el => {
+    el.href = waLink(el.dataset.waMsg || pageMsg);
+    el.target = '_blank'; el.rel = 'noopener';
+  });
   $$('[data-tel]').forEach(el => { el.href = 'tel:' + DOTFIT.phone; });
+
+  /* ── "Book a trial" from anywhere: tell the booking form what was clicked ──
+     Links to membership#trial without ?class / ?try get ?try=<nearest section
+     ids> (e.g. zumba,group or nutrition), plus nutrition on the Nutrition page.
+     The form picks the matching option, or a gym trial. */
+  if (!/membership$/.test(page)) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href');
+    if (!/^membership(\.html)?#trial$/.test(href)) return;
+    const ids = a.dataset.try ? [a.dataset.try] : [];
+    for (let n = a; n && ids.length < 4; n = n.parentElement) if (n.id && n.id !== 'main') ids.push(n.id);
+    // the menu, footer and closing call-to-action are general: a gym trial
+    if (a.closest('header, footer, .cta, .wafab')) ids.length = 0, ids.push('gym');
+    else if (page === 'nutrition') ids.push('nutrition');
+    if (ids.length) a.setAttribute('href', href.replace('#trial', '?try=' + encodeURIComponent(ids.join(',')) + '#trial'));
+  }, true);
 
   /* ── Scroll reveal ── */
   if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (e.isIntersecting) { const t = e.target; t.classList.add('is-in'); io.unobserve(t);
+        setTimeout(() => { t.style.transitionDelay = ''; }, 1400); }   // stagger only the entrance, not later hovers
     }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
     $$('.rv').forEach((el, i) => {
       el.style.transitionDelay = (Math.min(i % 4, 3) * 65) + 'ms';
@@ -111,28 +193,36 @@ const DOTFIT = {
   };
   const now = puneNow(), today = DOTFIT.hours[now.day];
 
-  /* ── Open / closed badge ── */
-  const badge = $('#openBadge'), badgeTxt = $('#openText');
-  if (badge && badgeTxt) {
+  /* ── Open / closed status (hero badge + every [data-open-status] pill) ── */
+  const statusHTML = () => {
     if (today && now.dec >= today[0] && now.dec < today[1]) {
       const left = today[1] - now.dec, h = Math.floor(left), m = Math.round((left - h) * 60);
-      badge.classList.add('is-open');
-      badgeTxt.innerHTML = '<b>Open now</b> <span>· closes ' + fmt(today[1]) +
-        ' · ' + (h ? h + ' hr ' : '') + m + ' min left</span>';
-    } else {
-      let next = null, add = 0;
-      if (today && now.dec < today[0]) { next = today; }
-      else for (let i = 1; i <= 7; i++) {
-        const h = DOTFIT.hours[(now.day + i) % 7];
-        if (h) { next = h; add = i; break; }
-      }
-      badgeTxt.innerHTML = next
-        ? '<b>Closed now</b> <span>· opens ' +
-          (add === 0 ? 'today' : add === 1 ? 'tomorrow' : DAYS[(now.day + add) % 7]) +
-          ' at ' + fmt(next[0]) + '</span>'
-        : '<b>Closed now</b>';
+      return { open: true, html: '<b>Open now</b> <span>· closes ' + fmt(today[1]) +
+        ' · ' + (h ? h + ' hr ' : '') + m + ' min left</span>' };
     }
-  }
+    let next = null, add = 0;
+    if (today && now.dec < today[0]) { next = today; }
+    else for (let i = 1; i <= 7; i++) {
+      const h = DOTFIT.hours[(now.day + i) % 7];
+      if (h) { next = h; add = i; break; }
+    }
+    return { open: false, html: next
+      ? '<b>Closed now</b> <span>· opens ' +
+        (add === 0 ? 'today' : add === 1 ? 'tomorrow' : DAYS[(now.day + add) % 7]) +
+        ' at ' + fmt(next[0]) + '</span>'
+      : '<b>Closed now</b>' };
+  };
+  const st = statusHTML();
+  const badge = $('#openBadge'), badgeTxt = $('#openText');
+  if (badge && badgeTxt) { badge.classList.toggle('is-open', st.open); badgeTxt.innerHTML = st.html; }
+  $$('[data-open-status]').forEach(el => { el.classList.toggle('is-open', st.open); el.innerHTML = st.html; });
+
+  /* ── Gym timing list: highlight today (Pune time) ── */
+  $$('.pw__row').forEach(r => {
+    const isToday = +r.dataset.day === now.day;
+    r.classList.toggle('is-today', isToday);
+    if (isToday) r.setAttribute('aria-current', 'date');
+  });
 
   /* ── Opening-hours track ── */
   const table = $('#hoursTable');
@@ -228,7 +318,7 @@ const DOTFIT = {
       const btn = $('#leadSubmit');
       btn.textContent = 'Sending…'; btn.disabled = true;
 
-      const summary = 'New enquiry — Dotfit Fitness\n\n' +
+      const summary = 'Hi Dotfit Fitness 👋\n\n' +
         'Name: ' + d.name + '\nPhone: ' + d.phone + '\nEmail: ' + d.email +
         '\nGoal: ' + d.goal + '\nPreferred training: ' + d.preference +
         (d.message ? '\nMessage: ' + d.message : '');
@@ -249,6 +339,397 @@ const DOTFIT = {
         btn.textContent = 'Join Dotfit'; btn.disabled = false;
         alert('That did not send. Please message us on WhatsApp and we will take your details there.');
       }
+    });
+  }
+
+
+  /* ── Membership plans: staggered entrance, price count-up, cursor glow ── */
+  // Indian digit grouping (1,00,000) without relying on the browser's locale data
+  const inr = n => {
+    const d = String(Math.round(n));
+    if (d.length <= 3) return d;
+    return d.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + d.slice(-3);
+  };
+  $$('[data-plans]').forEach(grid => {
+    const amts = $$('.plan__amt[data-price]', grid);
+    const countUp = () => amts.forEach((el, k) => {
+      const end = +el.dataset.price;
+      if (reduced) { el.textContent = inr(end); return; }
+      const delay = k * 110 + 250, dur = 1300, t0 = performance.now() + delay;
+      el.textContent = '0';
+      const step = t => {
+        const p = Math.min(Math.max((t - t0) / dur, 0), 1);
+        el.textContent = inr(end * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    const reveal = () => { grid.classList.add('is-in'); countUp(); };
+    if ('IntersectionObserver' in window && !reduced) {
+      const pio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { reveal(); pio.disconnect(); }
+      }), { threshold: .2 });
+      pio.observe(grid);
+    } else reveal();
+
+    if (matchMedia('(hover: hover)').matches) $$('.plan', grid).forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  });
+
+
+  /* ── Activity pages: upcoming vs past by Pune date, countdowns ──
+     Cards are built into "Upcoming" or "Past" by tools/build_activities.py;
+     on every visit an upcoming event whose end date has passed moves to
+     "Past events" (newest first), so the pages never go stale. */
+  const evUp = $('[data-ev-up]'), evPast = $('[data-ev-past]');
+  if (evUp && evPast) {
+    const ymdP = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const dn = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+    const t0 = dn(ymdP);
+    $$('.ev', evUp).forEach(ev => {
+      const a = dn(ev.dataset.start) - t0, z = dn(ev.dataset.end) - t0;
+      if (z < 0) { evPast.prepend(ev); return; }
+      const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
+      $$('[data-event-count]', ev).forEach(el => { el.textContent = label; });
+    });
+    $$('.ev', evPast).forEach(ev => ev.classList.add('is-past'));
+    // nothing upcoming: hide the Upcoming section and its menu link, point the header button at Past
+    const anyUp = !!$('.ev', evUp);
+    $$('[data-ev-up-sec],[data-ev-up-link]').forEach(el => { el.hidden = !anyUp; });
+    const nb = $('[data-ev-next-btn]');
+    if (nb) { nb.href = anyUp ? '#upcoming' : '#past'; nb.textContent = anyUp ? "See what's next" : 'See past events'; }
+    const pastE = $('[data-ev-past-empty]');
+    if (pastE) pastE.hidden = !!$('.ev', evPast);
+    // sub-nav: highlight the section in view
+    const sub = $$('.asub a');
+    if (sub.length && 'IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+        sub.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+      sub.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) io2.observe(sec); });
+    }
+  }
+
+  /* ── Photo lightbox: any [data-lb] link; same data-lb value = one gallery ── */
+  if ($('[data-lb]')) {
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<div class="lb__stage"><img class="lb__img" alt=""></div><div class="lb__bar"><span class="lb__n"></span><span class="lb__cap"></span></div>' +
+      '<button type="button" class="lb__x" aria-label="Close">×</button><button type="button" class="lb__prev" aria-label="Previous photo">‹</button>' +
+      '<button type="button" class="lb__next" aria-label="Next photo">›</button>';
+    document.body.appendChild(lb);
+    const img = $('.lb__img', lb), num = $('.lb__n', lb), cap = $('.lb__cap', lb);
+    let set = [], i = 0, back = null;
+    const show = k => { i = (k + set.length) % set.length; const a = set[i];
+      img.src = a.getAttribute('href'); img.alt = a.dataset.cap || ''; cap.textContent = a.dataset.cap || '';
+      num.textContent = (i + 1) + ' / ' + set.length;
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+      $('.lb__prev', lb).hidden = $('.lb__next', lb).hidden = set.length < 2; };
+    const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; if (back) back.focus(); };
+    document.addEventListener('click', e => { const a = e.target.closest('[data-lb]'); if (!a) return;
+      e.preventDefault(); back = a; set = $$('[data-lb="' + a.dataset.lb + '"]'); show(set.indexOf(a));
+      lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $('.lb__x', lb).focus(); });
+    $('.lb__x', lb).addEventListener('click', close);
+    $('.lb__prev', lb).addEventListener('click', () => show(i - 1));
+    $('.lb__next', lb).addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) close(); });
+    document.addEventListener('keydown', e => { if (lb.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1); });
+    let x0 = null;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 45) show(i + (dx < 0 ? 1 : -1)); });
+  }
+
+  /* ── Hero "Upcoming" event pill (index.html, content/events.json) ──
+     Shows the next event that hasn't finished (Pune date) with a live
+     countdown; past events hide themselves. Tapping it opens the event's page. */
+  const evps = $$('[data-event]');
+  if (evps.length) {
+    const ymdPune = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const dayN = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+    const t = dayN(ymdPune);
+    const next = evps.find(e => dayN(e.dataset.end || e.dataset.start) >= t);
+    if (next) {
+      const a = dayN(next.dataset.start) - t, z = dayN(next.dataset.end || next.dataset.start) - t;
+      const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
+      $$('[data-event-count]', next).forEach(el => { el.textContent = label; });
+      next.hidden = false;
+    }
+  }
+
+  /* ── FAQ topics (contact.html): show one topic or all ── */
+  const faqList = $('#faqList');
+  if (faqList) {
+    const box = $('.faqx__chips');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-faq]'); if (!b) return;
+      $$('[data-faq]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const t = b.dataset.faq;
+      swapGrid(faqList, () => $$('.faqx__group', faqList).forEach(g => { g.hidden = !(t === 'all' || g.dataset.topic === t); }));
+    });
+  }
+
+  /* ── Personal training price card: spotlight follows the cursor ── */
+  if (matchMedia('(hover:hover)').matches) $$('.ptx__card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  /* ── Team (team.html, home preview): role filters + cursor spotlight ── */
+  const tmGrid = $('#teamGrid');
+  if (tmGrid) {
+    const cards = $$('.tm', tmGrid);
+    const box = $('.tm-filters');
+    if (box) box.addEventListener('click', e => {
+      const b = e.target.closest('[data-team]'); if (!b) return;
+      $$('[data-team]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const g = b.dataset.team;
+      swapGrid(tmGrid, () => cards.forEach(c => { c.hidden = !(g === 'all' || c.dataset.group === g); }));
+    });
+  }
+  if (matchMedia('(hover:hover)').matches) $$('.tm').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  /* ── Packed timetable grid: each card spans as many 6px rows as it is
+     tall, so cards of different heights sit snugly in left-to-right order
+     instead of leaving holes under the short ones. ── */
+  $$('.ttgrid').forEach(grid => {
+    if (!('ResizeObserver' in window)) return;
+    grid.classList.add('is-packed');
+    const fit = card => { const h = card.offsetHeight;   // layout height, ignores hover/fade transforms
+      card.style.gridRowEnd = h ? 'span ' + Math.ceil((h + parseFloat(getComputedStyle(card).marginBottom)) / 6) : ''; };
+    const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+    $$('.ttc', grid).forEach(c => { fit(c); ro.observe(c); });
+  });
+
+  /* ── Weekly timetable (classes.html, and the preview on index.html) ──
+     Day / batch / class filters combine (AND). Today (Pune time) is marked
+     on the day strip and in every card; today's batches get a live chip.
+     The home preview has no filters — only the live chips and today bar. */
+  const ttGrid = $('#classGrid') || $('.ttgrid');
+  if (ttGrid) {
+    const KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
+    const todayKey = KEYS[now.day];
+    const cards = $$('.ttc', ttGrid), empty = $('#classEmpty');
+    const st = { cat: 'all', day: 'all', time: 'all' };
+    const toDec = t => { const m = String(t).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h + (+m[2]) / 60; };
+    const dur = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return (H ? H + 'h ' : '') + M + 'm'; };
+
+    // Day strip: date under each day, "Today" under today
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const base = new Date(ymd + 'T00:00:00');
+    $$('.tt-day[data-classday]').forEach(b => {
+      const k = b.dataset.classday; if (k === 'all') return;
+      const ahead = (KEYS.indexOf(k) - now.day + 7) % 7;
+      const d = new Date(base); d.setDate(base.getDate() + ahead);
+      b.querySelector('small').textContent = ahead === 0 ? 'Today' : d.getDate() + ' ' + d.toLocaleDateString('en-IN', { month: 'short' });
+      if (ahead === 0) b.classList.add('is-today');
+    });
+    $$('.ttb__week i[data-d="' + todayKey + '"]').forEach(i => i.classList.add('is-today'));
+
+    // Home preview bar: "Today · Sun 6 Dec"
+    const todayEl = $('[data-tt-today]');
+    if (todayEl) todayEl.textContent = 'Today · ' + base.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
+    // Live status for today's batches
+    const live = () => {
+      cards.forEach(c => c.classList.remove('is-today'));
+      $$('.ttb', ttGrid).forEach(b => {
+        const chip = $('.ttb__live', b); chip.className = 'ttb__live'; chip.textContent = '';
+        if (!(b.dataset.days || '').split(' ').includes(todayKey)) return;
+        b.closest('.ttc').classList.add('is-today');
+        const a = toDec(b.dataset.start), z = toDec(b.dataset.end), t = puneNow().dec;
+        if (a == null || z == null) return;
+        if (t < a) { chip.textContent = a - t <= 12 ? 'Today · starts in ' + dur(a - t) : 'Today'; chip.classList.add('is-soon'); }
+        else if (t < z) { chip.textContent = 'On now'; chip.classList.add('is-on'); }
+        else { chip.textContent = 'Done for today'; chip.classList.add('is-done'); }
+      });
+    };
+    live(); setInterval(live, 60000);
+
+    // Sliding indicator on the Morning / Evening switch
+    const seg = $('#classTimeFilters'), ind = seg && $('.tt-seg__ind', seg);
+    const moveInd = () => { const b = $('[aria-pressed="true"]', seg); if (!b || !ind) return;
+      ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)'; };
+
+    const render = () => {
+      let any = false;
+      cards.forEach(card => {
+        const catOk = st.cat === 'all' || card.dataset.cat === st.cat;
+        let has = false;
+        $$('.ttb', card).forEach(b => {
+          const ok = catOk && (st.day === 'all' || (b.dataset.days || '').split(' ').includes(st.day))
+                           && (st.time === 'all' || b.dataset.batch === st.time);
+          b.hidden = !ok; if (ok) has = true;
+        });
+        card.hidden = !has;
+        any = any || has;
+      });
+      if (empty) empty.hidden = any;
+    };
+    const apply = instant => { moveInd(); if (instant) render(); else swapGrid(ttGrid, render); };
+    const wire = (id, key, attr) => { const box = document.getElementById(id); if (!box) return;
+      box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+        $$('[data-' + attr + ']', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        st[key] = b.dataset[attr.replace(/-./g, m => m[1].toUpperCase())]; apply(); }); };
+    wire('classCatFilters', 'cat', 'classcat');
+    wire('classDayFilters', 'day', 'classday');
+    wire('classTimeFilters', 'time', 'classtime');
+    const reset = $('#classReset');
+    if (reset) reset.addEventListener('click', () => {
+      ['classcat', 'classday', 'classtime'].forEach(a => $$('[data-' + a + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[a] === 'all'))));
+      st.cat = st.day = st.time = 'all'; apply(); });
+    addEventListener('resize', moveInd, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+    apply(true);
+  }
+
+  /* ── Trial slot booking (membership.html) ──
+     Slots come from content/membership.json via tools/build_membership.py.
+     With DOTFIT.formEndpoint set, the booking is POSTed there; otherwise it
+     is handed to WhatsApp as a pre-filled message. Either way the gym
+     confirms the slot — a static site cannot hold a slot by itself. */
+  const tForm = $('#trialForm'), tCfgEl = $('#trialConfig');
+  if (tForm && tCfgEl) {
+    const cfg = JSON.parse(tCfgEl.textContent);
+    const KEYS = ['sun','mon','tue','wed','thu','fri','sat'];
+    const dayBox = $('#trialDays'), slotBox = $('#trialSlots');
+    const inDate = $('#t-date'), inSlot = $('#t-slot');
+    const wrap = tForm.closest('.form');
+    const label12 = hm => { const [h, m] = hm.split(':').map(Number); return fmt(h + m / 60); };
+
+    // Today's date in Pune, independent of the visitor's timezone
+    const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const base = new Date(ymd + 'T00:00:00');
+    // Days and times come from the gym slots, or from the chosen class's batches
+    let days = [], labels = {};
+    const typeSel = $('#t-type');
+    const currentClass = () => { const o = typeSel.selectedOptions[0]; return o && o.dataset.class ? cfg.classes[o.dataset.class] : null; };
+    const buildDays = () => {
+      const cls = currentClass();
+      const map = cls ? cls.slots : cfg.slots; labels = cls ? cls.labels : {};
+      days = [];
+      for (let i = 0; i < 21 && days.length < cfg.daysAhead; i++) {
+        const d = new Date(base); d.setDate(base.getDate() + i);
+        const slots = (map[KEYS[d.getDay()]] || []).map(s => ({ s, past: i === 0 && (+s.split(':')[0] + +s.split(':')[1] / 60) <= now.dec + 1 }));
+        if (!slots.length || slots.every(x => x.past)) continue;
+        days.push({ d, slots, i });
+      }
+    };
+    const dayLabel = x => x.i === 0 ? 'Today' : x.i === 1 ? 'Tomorrow'
+      : x.d.toLocaleDateString('en-IN', { weekday: 'short' });
+    const dateLabel = x => x.d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const fullLabel = x => x.d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    const renderDays = () => {
+      buildDays(); inDate.value = ''; inSlot.value = '';
+      const cls = currentClass();
+      $('#l-day').textContent = cls ? 'Pick a day — ' + cls.name + ' runs on these' : 'Pick a day';
+      dayBox.innerHTML = days.length ? days.map((x, n) =>
+        '<button type="button" class="filter" aria-pressed="false" data-day="' + n + '" style="--k:' + n + '">' +
+        dayLabel(x) + '<small>' + dateLabel(x) + '</small></button>').join('')
+        : '<p class="slotpick__empty">No batches in the next week — message us and we will find a time.</p>';
+      slotBox.innerHTML = '<p class="slotpick__empty">Choose a day first.</p>';
+    };
+    renderDays();
+    typeSel.addEventListener('change', renderDays);
+
+    const pick = (box, btn) => $$('.filter', box).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const showSlots = n => {
+      const x = days[n];
+      inDate.value = fullLabel(x); inSlot.value = '';
+      slotBox.innerHTML = x.slots.map((o, k) =>
+        '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '" style="--k:' + k + '"' +
+        (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) +
+        (labels[o.s] ? '<small>' + labels[o.s] + '</small>' : '') + '</button>').join('');
+    };
+
+    // Preselect what the visitor came for. ?class=zumba / ?try=pt|nutrition|gym
+    // or a list of section ids from the page they clicked on (?try=zumba,group).
+    // Anything unknown falls back to a gym trial, so the dropdown is never empty.
+    const ALIAS = { 'personal-training': 'pt', personal: 'pt', 'one-on-one': 'pt', online: 'pt',
+                    nutrition: 'nutrition', 'nutrition-shop': 'nutrition', shop: 'nutrition' };
+    const choose = list => {
+      const sel = $('#t-type');
+      for (const raw of list) {
+        const k = ALIAS[raw] || raw; if (!k) continue;
+        const opt = $('option[data-class="' + CSS.escape(k) + '"], option[data-try="' + CSS.escape(k) + '"]', sel);
+        if (opt) { opt.selected = true; renderDays(); return true; }
+      }
+      return false;
+    };
+    const qs = new URLSearchParams(location.search);
+    const wanted = [qs.get('class'), ...(qs.get('try') || '').split(',')].filter(Boolean);
+    if (!choose(wanted)) choose(['gym']);
+    // in-page "Book a trial" links on this page (#trial) use their section too
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href="#trial"]'); if (!a) return;
+      const ids = []; for (let n = a; n && ids.length < 4; n = n.parentElement) if (n.id && n.id !== 'trial' && n.id !== 'main') ids.push(n.id);
+      if (!choose(a.dataset.try ? [a.dataset.try] : ids) && !$('#t-type').value) choose(['gym']);
+    });
+
+    dayBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-day]'); if (!b) return;
+      pick(dayBox, b); showSlots(+b.dataset.day); $('#f-day').classList.remove('is-bad');
+    });
+    slotBox.addEventListener('click', e => {
+      const b = e.target.closest('[data-slot]'); if (!b || b.disabled) return;
+      pick(slotBox, b); inSlot.value = label12(b.dataset.slot) + (labels[b.dataset.slot] ? ' (' + labels[b.dataset.slot].split(' · ')[0] + ')' : ''); $('#f-slot').classList.remove('is-bad');
+    });
+
+    const meter = $('#trialMeter'), stepN = $('#trialStep'), stepT = $('#trialStepText');
+    const progress = () => {
+      if (!meter) return;
+      const details = $('#t-name').value.trim().length > 1 && /^[0-9+ ]{10,14}$/.test($('#t-phone').value.trim());
+      const session = !!$('#t-type').value && !!inDate.value;
+      const time = !!inSlot.value;
+      const done = details + (details && session) + (details && session && time);
+      meter.style.width = (done / 3 * 100) + '%';
+      meter.parentElement.classList.toggle('is-done', done === 3);
+      stepN.textContent = done === 3 ? 'All set' : 'Step ' + (done + 1) + ' of 3';
+      stepT.textContent = ['Your details', 'Session & day', 'Pick a time', 'Ready to send'][done];
+    };
+    ['input', 'change', 'click'].forEach(ev => tForm.addEventListener(ev, () => requestAnimationFrame(progress)));
+    progress();
+
+    tForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const okDay = !!inDate.value, okSlot = !!inSlot.value;
+      $('#f-day').classList.toggle('is-bad', !okDay);
+      $('#f-slot').classList.toggle('is-bad', okDay && !okSlot);
+      if (!tForm.reportValidity() || !okDay || !okSlot) return;
+      const d = Object.fromEntries(new FormData(tForm).entries());
+      const msg = waMsg("I'd like to book a *trial session*.", null,
+        ['Name: ' + d.name, 'Phone: ' + d.phone, 'Trial for: ' + d.type,
+         'Day: ' + d.date, 'Time: ' + d.slot].concat(d.note ? ['Note: ' + d.note] : []))
+        .replace('Thank you!', 'Please confirm my slot. Thank you!');
+      const waLink2 = waLink(msg);
+      const btn = $('#trialSubmit');
+      $('#trialWhen').textContent = d.date + ', ' + d.slot;
+      $('#trialWa').href = waLink2;
+      if (DOTFIT.formEndpoint) {
+        btn.textContent = 'Sending…'; btn.disabled = true;
+        try {
+          const r = await fetch(DOTFIT.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(tForm) });
+          if (!r.ok) throw new Error('rejected');
+          wrap.classList.add('is-sent', 'via-form');
+        } catch (err) {
+          btn.textContent = 'Request this slot'; btn.disabled = false;
+          alert('That did not send. Please use the WhatsApp button and we will book you there.');
+          return;
+        }
+      } else {
+        window.open(waLink2, '_blank', 'noopener');
+        wrap.classList.add('is-sent');
+      }
+      wrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     });
   }
 })();

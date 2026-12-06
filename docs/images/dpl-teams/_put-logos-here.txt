@@ -1,0 +1,1 @@
+Put team logos here (square PNG with transparent background works best), e.g. team-01.png, then set "logo" in content/dpl-teams.json and run python3 tools/build_activities.py

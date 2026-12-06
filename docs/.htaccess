@@ -1,5 +1,34 @@
 ErrorDocument 404 /404.html
-Redirect 301 /shop.html /nutrition.html#shop
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Pages that were merged or removed in the restructure
+RewriteRule ^about(\.html)?$ /#about [R=301,NE,L]
+RewriteRule ^training(\.html)?$ /services#strength [R=301,NE,L]
+RewriteRule ^group-fitness(\.html)?$ /services#group [R=301,NE,L]
+RewriteRule ^sports-performance(\.html)?$ /services#personal-training [R=301,NE,L]
+RewriteRule ^corporate-wellness(\.html)?$ /services#corporate [R=301,NE,L]
+RewriteRule ^sports-wear(\.html)?$ /nutrition#shop [R=301,NE,L]
+RewriteRule ^gallery(\.html)?$ /services#transformations [R=301,NE,L]
+RewriteRule ^transformations(\.html)?$ /services#transformations [R=301,NE,L]
+RewriteRule ^activity(\.html)?$ /activities [R=301,L]
+RewriteRule ^join(\.html)?$ /membership#trial [R=301,NE,L]
+RewriteRule ^shop(\.html)?$ /nutrition#shop [R=301,NE,L]
+
+# Clean URLs: /index and /index.html -> /, /page.html -> /page
+RewriteRule ^index(\.html)?$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,NE,L]
+
+# /page serves page.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 1 month"

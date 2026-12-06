@@ -1,0 +1,63 @@
+{
+  "_readme": [
+    "DPL (Dotfit Premier League) teams, shown on dpl.html in 'The 10 teams' section.",
+    "Edit, then run: python3 tools/build_activities.py",
+    "name: the team name. Empty shows 'Team 1', 'Team 2'... as a placeholder.",
+    "logo: path to the logo, e.g. images/dpl-teams/team-01.png (square, transparent PNG is best). Empty shows a numbered shield.",
+    "captain: optional, shown under the name.",
+    "season: shown in the section heading."
+  ],
+  "season": "Season 14",
+  "teams": [
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    },
+    {
+      "name": "",
+      "logo": "",
+      "captain": ""
+    }
+  ]
+}
