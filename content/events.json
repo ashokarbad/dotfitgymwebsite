@@ -86,18 +86,6 @@
       "photos": "images/activities/dpl/season-13"
     },
     {
-      "id": "monsoon-trek-2026",
-      "activity": "trekking",
-      "sample": true,
-      "name": "Monsoon trek",
-      "tag": "Weekend trek",
-      "start": "2026-07-19",
-      "end": "2026-07-19",
-      "summary": "Sample entry. Add where the group went, how it went and the photos here.",
-      "highlights": [],
-      "photos": "images/activities/trekking/monsoon-2026"
-    },
-    {
       "id": "consistency-challenge-2026",
       "activity": "challenges",
       "sample": true,
@@ -120,6 +108,25 @@
       "summary": "Sample entry. Add what happened on the day and the photos here.",
       "highlights": [],
       "photos": "images/activities/community/fitness-camp-2026"
+    },
+    {
+      "id": "harishchandragad-2026-12",
+      "activity": "trekking",
+      "name": "Harishchandragad · हरिश्चंद्र गड 🚩",
+      "short": "Harishchandragad trek",
+      "tag": "Weekend trek",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "summary": "The Dotfit trek group made it to the top of Harishchandragad. Photos from the summit below.",
+      "highlights": [
+        "Harishchandragad, Sahyadri"
+      ],
+      "photos": [
+        {
+          "src": "images/activities/trekking/harishchandragad-2026-12/01.jpg",
+          "alt": "The Dotfit trek group at the top of Harishchandragad, with the saffron flag"
+        }
+      ]
     }
   ]
 }

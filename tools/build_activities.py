@@ -57,7 +57,7 @@ def gallery(ev, gid):
                '<span class="gal__more">+%d</span>' % more if (more > 0 and i == 8) else "")
             for i, p in enumerate(shown))
         hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s" hidden></a>' % (esc(p["src"]), gid, esc(p["alt"])) for p in ph[9:])
-        return '<div class="gal" data-gallery="%s"><p class="gal__count">%s %d photos</p><div class="gal__grid">%s</div>%s</div>' % (gid, CAM, len(ph), tiles, hidden)
+        return '<div class="gal" data-gallery="%s"><p class="gal__count">%s %d photo%s</p><div class="gal__grid">%s</div>%s</div>' % (gid, CAM, len(ph), "" if len(ph) == 1 else "s", tiles, hidden)
     if ev.get("sample"):
         return ('<div class="gal gal--empty"><div class="gal__grid">%s</div>'
                 '<p class="gal__hint">Photo gallery: put this event\'s photos in <code>docs/%s</code> and rebuild.</p></div>'

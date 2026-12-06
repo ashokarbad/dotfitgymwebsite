@@ -1980,3 +1980,7 @@ a.acard__img{display:block;overflow:hidden}
 .acard h3 a{display:inline-flex;align-items:center;gap:.55rem}
 .acard__ico{width:26px;height:26px;padding:5px;border-radius:8px;background:#16170F;color:var(--lime);stroke-width:2}
 @media(prefers-reduced-motion:reduce){.ahero__ico{animation:none}}
+/* a gallery with one or two photos: show them whole, not cropped square */
+.gal__grid:has(> .gal__tile:only-child),.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)){grid-template-columns:repeat(auto-fill,minmax(200px,300px))}
+.gal__grid:has(> .gal__tile:only-child) .gal__tile,.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile{grid-column:auto;grid-row:auto;aspect-ratio:auto}
+.gal__grid:has(> .gal__tile:only-child) .gal__tile img,.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile img{height:auto;aspect-ratio:auto}
