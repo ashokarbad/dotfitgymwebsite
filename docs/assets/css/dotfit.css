@@ -2530,3 +2530,4 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .ev-map__head b{color:var(--lime);font-family:var(--f-display);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-right:.4rem}
 .ev-map__head a{color:var(--lime);font-weight:700;font-size:.82rem;text-decoration:none}
 .ev-map iframe{display:block;width:100%;height:220px;border:0;filter:grayscale(.2) contrast(1.03)}
+.ev__venue b{font-weight:700;color:var(--lime);margin-right:.1rem}
