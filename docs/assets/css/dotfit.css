@@ -2233,3 +2233,5 @@ a.acard__img{display:block;overflow:hidden}
   .ptx__card{order:1;margin:.4rem 0 .6rem}
   .ptx__intro .ptx__h,.ptx__inc,.ptx__for{order:2}
 }
+.gal__grid:has(> .gal__tile:only-child),.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)){align-items:start}
+.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile{background:none}
