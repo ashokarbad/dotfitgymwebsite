@@ -81,18 +81,6 @@
       "photos": "images/activities/challenges/consistency-2026"
     },
     {
-      "id": "fitness-camp-2026",
-      "activity": "community",
-      "sample": true,
-      "name": "Outdoor fitness camp",
-      "tag": "Community event",
-      "start": "2026-10-11",
-      "end": "2026-10-11",
-      "summary": "Sample entry. Add what happened on the day and the photos here.",
-      "highlights": [],
-      "photos": "images/activities/community/fitness-camp-2026"
-    },
-    {
       "id": "harishchandragad-2026-12",
       "activity": "trekking",
       "name": "Harishchandra gad",
@@ -109,6 +97,28 @@
         {
           "src": "images/activities/trekking/harishchandragad-2026-12/01.jpg",
           "alt": "The Dotfit trek group at the top of Harishchandra gad, with the saffron flag"
+        }
+      ]
+    },
+    {
+      "id": "fitness-ki-dandiya-2026",
+      "activity": "community",
+      "name": "Fitness Ki Dandiya",
+      "short": "Fitness Ki Dandiya",
+      "tag": "Community event",
+      "start": "2026-10-15",
+      "end": "2026-10-15",
+      "time": "7 PM – 10 PM",
+      "venue": "Sports Orbit Turf, Kolte Patil, Ingawale Nagar, near 24k Glitterati, Pimple Nilakh, Pimpri-Chinchwad 411027",
+      "summary": "Dotfit Fitness presented Fitness Ki Dandiya: an evening of dandiya, dance and fitness at Sports Orbit Turf, Pimple Nilakh.",
+      "highlights": [
+        "Dance · Fitness · Fun",
+        "Entry ₹99"
+      ],
+      "photos": [
+        {
+          "src": "images/activities/community/fitness-ki-dandiya-2026/01.jpg",
+          "alt": "Fitness Ki Dandiya poster: Dotfit Fitness presents, Dance, Fitness, Fun. 15 October, Thursday, 7 PM to 10 PM at Sports Orbit Turf, Pimple Nilakh. Entry ₹99"
         }
       ]
     }
