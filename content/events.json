@@ -71,12 +71,11 @@
     {
       "id": "dpl-season-9",
       "activity": "dpl",
-      "sample": true,
       "name": "DPL Season 9",
       "tag": "Dotfit Premier League · Cricket",
-      "start": "2026-03-14",
-      "end": "2026-04-12",
-      "summary": "Sample entry. Add Season 9's champions, the final result and the photos here.",
+      "start": "2026-02-21",
+      "end": "2026-02-21",
+      "summary": "",
       "highlights": [],
       "photos": "images/activities/dpl/season-9"
     },
