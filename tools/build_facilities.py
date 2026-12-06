@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Facilities list on index.html and contact.html from
+"""Build the Facilities list on contact.html from
 content/facilities.json (DOTFIT:FACILITIES block). Safe to re-run."""
 import json, os
 from _blocks import CONTENT, esc, put
@@ -21,8 +21,7 @@ def main():
         items = json.load(fh)["items"]
     body = ('<div class="fac" id="facilities">\n<p class="eyebrow fac__eyebrow">Facilities</p>\n'
             '<ul class="fac__list rv" aria-label="Facilities">\n' + "\n".join(item(f) for f in items) + '\n</ul>\n</div>')
-    for page in ("index.html", "contact.html"):
-        put(page, "FACILITIES", body)
+    put("contact.html", "FACILITIES", body)
 
 if __name__ == "__main__":
     main()
