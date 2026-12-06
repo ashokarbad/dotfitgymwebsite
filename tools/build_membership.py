@@ -43,8 +43,12 @@ def plan_card(p, trial_href, i=0, base_monthly=None, offer=None):
     hi = bool(p.get("highlight"))
     amount, months = num(p.get("price", "")), int(p.get("months") or 0)
     if amount:
-        price_html = ('<div class="plan__price"><span class="plan__cur">₹</span>'
-                      '<span class="plan__amt" data-price="%d">%s</span></div>' % (amount, inr(amount)[1:]))
+        was = num(p.get("was", ""))
+        was = was if was and was > amount else 0
+        price_html = ('%s<div class="plan__price"><span class="plan__cur">₹</span>'
+                      '<span class="plan__amt" data-price="%d"%s>%s</span>%s</div>' % (
+                          '<p class="plan__was"><s>%s</s><span>%d%% off</span></p>' % (inr(was), round((was - amount) * 100 / was)) if was else "",
+                          amount, ' data-from="%d"' % was if was else "", inr(amount)[1:], ""))
         per = esc(p.get("period", ""))
         if months > 1:
             per += ' <b>· %s/mo</b>' % inr(round(amount / months))

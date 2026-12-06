@@ -353,14 +353,17 @@ const DOTFIT = {
   $$('[data-plans]').forEach(grid => {
     const amts = $$('.plan__amt[data-price]', grid);
     const countUp = () => amts.forEach((el, k) => {
-      const end = +el.dataset.price;
-      if (reduced) { el.textContent = inr(end); return; }
-      const delay = k * 110 + 250, dur = 1300, t0 = performance.now() + delay;
-      el.textContent = '0';
+      // counts down from the old price (data-from) to the new one, or up from 0
+      const end = +el.dataset.price, from = +(el.dataset.from || 0);
+      const card = el.closest('.plan');
+      if (reduced) { el.textContent = inr(end); if (card) card.classList.add('is-dropped'); return; }
+      const delay = k * 140 + 350, dur = from ? 1600 : 1300, t0 = performance.now() + delay;
+      el.textContent = inr(from);
       const step = t => {
         const p = Math.min(Math.max((t - t0) / dur, 0), 1);
-        el.textContent = inr(end * (1 - Math.pow(1 - p, 4)));
+        el.textContent = inr(from + (end - from) * (1 - Math.pow(1 - p, 4)));
         if (p < 1) requestAnimationFrame(step);
+        else if (card) card.classList.add('is-dropped');
       };
       requestAnimationFrame(step);
     });

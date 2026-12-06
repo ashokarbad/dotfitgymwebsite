@@ -2557,3 +2557,18 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 /* watermark only on the next upcoming card; never part of the card grid */
 .ev__wm{display:none}
 .evlist[data-ev-up] .ev:first-child .ev__wm{display:block;position:absolute}
+
+/* Plan prices: old price struck through, new price counts down to it */
+.plan__was{display:flex;align-items:center;gap:.55rem;margin:0 0 .15rem;min-height:1.4rem}
+.plan__was s{position:relative;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:rgba(255,255,255,.5)}
+.plan__was s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;border-radius:2px;background:#F26B5B;
+  transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.plan__was span{padding:.14rem .5rem;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--lime);color:#16170F;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.plan.is-dropped .plan__was s::after{transform:scaleX(1)}
+.plan.is-dropped .plan__was span{opacity:1;transform:none}
+.plan.is-dropped .plan__amt{animation:priceLand .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes priceLand{0%{transform:scale(1)}40%{transform:scale(1.08);color:var(--lime)}100%{transform:scale(1)}}
+.plan__amt{display:inline-block;transform-origin:left bottom}
+.plx--light .plan__was s{color:rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){.plan__was s::after,.plan__was span{transition:none}.plan.is-dropped .plan__amt{animation:none}}

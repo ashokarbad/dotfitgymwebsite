@@ -4,7 +4,8 @@
     {
       "id": "monthly",
       "name": "Monthly",
-      "price": "3000",
+      "was": "3000",
+      "price": "2000",
       "period": "per month",
       "tagline": "Start without a long commitment.",
       "features": [
@@ -18,7 +19,8 @@
     {
       "id": "quarterly",
       "name": "Quarterly",
-      "price": "7500",
+      "was": "7500",
+      "price": "5000",
       "period": "for 3 months",
       "tagline": "Long enough to see real change.",
       "features": [
@@ -32,7 +34,8 @@
     {
       "id": "half-yearly",
       "name": "Half-yearly",
-      "price": "10500",
+      "was": "10500",
+      "price": "7000",
       "period": "for 6 months",
       "tagline": "For people building a habit.",
       "features": [
@@ -46,7 +49,8 @@
     {
       "id": "annual",
       "name": "Annual",
-      "price": "15000",
+      "was": "15000",
+      "price": "10000",
       "period": "for 12 months",
       "tagline": "Your full year, at the lowest rate.",
       "features": [
