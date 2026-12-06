@@ -2092,3 +2092,27 @@ a.acard__img{display:block;overflow:hidden}
 .ttgrid,.tmgrid{transition:opacity .18s ease,transform .18s ease}
 .ttgrid.is-swapping,.tmgrid.is-swapping{opacity:0;transform:translateY(8px)}
 .ttc.sw-in,.tm.sw-in{animation:ttIn .55s cubic-bezier(.16,1,.3,1) both}
+
+/* ═══════════════════════════════════════════════════════════════
+   Plans section backdrop: the gym photo, darkened and softened, a lime
+   spotlight behind the cards and a faint floor grid fading in below
+   ═══════════════════════════════════════════════════════════════ */
+.plx{background:#0D0E09}
+.plx::after{content:"";position:absolute;inset:-24px;z-index:-2;pointer-events:none;
+  background:url('../../images/hero-bg.jpg') center 40%/cover no-repeat;filter:blur(6px) saturate(.7) brightness(.55)}
+@supports (background-image:image-set(url("x.webp") type("image/webp"))){
+  .plx::after{background-image:image-set(url('../../images/hero-bg.webp') type("image/webp"),url('../../images/hero-bg.jpg') type("image/jpeg"))}
+}
+.plx::before{opacity:1;-webkit-mask-image:none;mask-image:none;background-size:auto;
+  background:
+    radial-gradient(900px 460px at 50% 34%,rgba(188,214,65,.16),transparent 65%),
+    linear-gradient(180deg,rgba(12,13,8,.9) 0%,rgba(14,15,9,.8) 40%,rgba(12,13,8,.94) 100%),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(5,6,3,.7) 100%)}
+.plx>.shell{position:relative}
+.plx>.shell::before{content:"";position:absolute;left:-12vw;right:-12vw;bottom:-6rem;height:55%;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(188,214,65,.07) 0 1px,transparent 1px 80px),
+    repeating-linear-gradient(0deg,rgba(188,214,65,.06) 0 1px,transparent 1px 80px);
+  transform:perspective(700px) rotateX(58deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent 85%);mask-image:linear-gradient(0deg,#000,transparent 85%)}
+.plx .head .display{text-shadow:0 2px 30px rgba(0,0,0,.45)}
