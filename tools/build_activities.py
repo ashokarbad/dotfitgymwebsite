@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Build one dedicated page per activity from content/activities.json and
+content/events.json:
+
+    dpl.html  trekking.html  fitness-challenges.html  community-events.html
+
+Each page: header, upcoming events (with countdown), how it works, who can
+join / what to bring, past events with photo galleries, FAQs, other activities.
+
+The pages are generated whole from activities.html (same head, menu and
+footer), so edit activities.html for shared parts and re-run this script.
+Upcoming/past is re-checked by dotfit.js on every visit (Pune date), so an
+event moves to "Past events" by itself once it's over.
+Also rebuilds the hero pill on index.html (build_events.py). Safe to re-run."""
+import datetime, glob, json, os, re
+from _blocks import CONTENT, SITE, esc, wa_msg, wa_attr
+import build_events
+
+ARROW = build_events.ARROW
+WA = build_events.WA
+CAM = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>')
+d = build_events.d
+when = build_events.when
+TODAY = datetime.date.today()
+
+def photos(ev):
+    p = ev.get("photos")
+    if not p:
+        return []
+    if isinstance(p, list):
+        return [{"src": x["src"], "alt": x.get("alt") or ev["name"]} for x in p
+                if os.path.exists(os.path.join(SITE, x["src"])) or print("  ! missing photo %s" % x["src"])]
+    files = sorted(f for f in glob.glob(os.path.join(SITE, p, "*"))
+                   if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+    names = {}
+    for f in files:   # prefer the .jpg/.png when a .webp twin exists
+        stem, ext = os.path.splitext(f)
+        if stem not in names or ext.lower() != ".webp":
+            names[stem] = f
+    return [{"src": os.path.relpath(f, SITE).replace(os.sep, "/"),
+             "alt": "%s, photo %d" % (ev["name"], i + 1)} for i, f in enumerate(sorted(names.values()))]
+
+def date_block(ev):
+    a = d(ev["start"])
+    return ('<div class="ev__date" aria-hidden="true"><b>%s</b><span>%s</span><small>%s</small></div>'
+            % (a.strftime("%-d"), a.strftime("%b"), a.strftime("%Y")))
+
+def gallery(ev, gid):
+    ph = photos(ev)
+    if ph:
+        shown, more = ph[:9], len(ph) - 9
+        tiles = "".join(
+            '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s</a>'
+            % (" gal__tile--more" if (more > 0 and i == 8) else "", esc(p["src"]), gid, esc(p["alt"]),
+               ' style="--more:\'+%d\'"' % more if (more > 0 and i == 8) else "", esc(p["src"]), esc(p["alt"]),
+               '<span class="gal__more">+%d</span>' % more if (more > 0 and i == 8) else "")
+            for i, p in enumerate(shown))
+        hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s" hidden></a>' % (esc(p["src"]), gid, esc(p["alt"])) for p in ph[9:])
+        return '<div class="gal" data-gallery="%s"><p class="gal__count">%s %d photos</p><div class="gal__grid">%s</div>%s</div>' % (gid, CAM, len(ph), tiles, hidden)
+    if ev.get("sample"):
+        return ('<div class="gal gal--empty"><div class="gal__grid">%s</div>'
+                '<p class="gal__hint">Photo gallery: put this event\'s photos in <code>docs/%s</code> and rebuild.</p></div>'
+                % ("".join('<span class="gal__ph">%s</span>' % CAM for _ in range(5)), esc(ev.get("photos") or "images/activities/…")))
+    return '<p class="gal__soon">%s Photos coming soon.</p>' % CAM
+
+def event_card(ev, act):
+    end = ev.get("end") or ev["start"]
+    sample = '<span class="ev__sample">Sample</span>' if ev.get("sample") else ""
+    facts = "".join("<li>%s</li>" % esc(f) for f in ev.get("facts", [])[:4])
+    venue = '<span>%s</span>' % esc(ev["venue"]) if ev.get("venue") else ""
+    msg = wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"])
+    hl = "".join("<li>%s</li>" % esc(h) for h in ev.get("highlights", []))
+    return (
+        '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(date)s'
+        '<div class="ev__body">'
+        '<p class="ev__tag">%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
+        '<h3 class="ev__title">%(name)s</h3>'
+        '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
+        # shown while upcoming
+        '<div class="ev__up"><p class="ev__about">%(about)s</p><ul class="ev__facts">%(facts)s</ul>'
+        '<div class="btnrow ev__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a></div></div>'
+        # shown once past
+        '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
+        '</div></article>' % dict(
+            id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
+            sample=sample, name=esc(ev["name"]), when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
+            facts=facts, msg=wa_attr(msg), wa=WA, summary=esc(ev.get("summary", "")),
+            hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
+
+def page_main(act, events, acts):
+    mine = [e for e in events if e.get("activity") == act["id"]]
+    up = sorted([e for e in mine if d(e.get("end") or e["start"]) >= TODAY], key=lambda e: e["start"])
+    past = sorted([e for e in mine if d(e.get("end") or e["start"]) < TODAY], key=lambda e: e["start"], reverse=True)
+    msg = wa_attr(wa_msg(act["wa_intro"], asks=act["wa_asks"]))
+    wa_btn = '<a class="btn btn--ghost" href="#" data-wa data-wa-msg="%s">%s Ask on WhatsApp</a>' % (msg, WA)
+    facts = "".join("<li>%s</li>" % esc(f) for f in act["facts"])
+    how = "".join('<div class="tile rv"><span class="tile__n">%02d</span><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(h), esc(t))
+                  for i, (h, t) in enumerate(act["how"]))
+    bring = "".join("<li>%s</li>" % esc(b) for b in act["bring"])
+    faq = "".join('<details class="faq__item rv"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in act["faq"])
+    others = "".join(
+        '<a class="aother rv" href="%s" style="background-image:linear-gradient(180deg,rgba(11,12,8,.15),rgba(11,12,8,.85)),var(%s),var(--dots)">'
+        '<span class="aother__eb">%s</span><b>%s</b><span class="aother__go">Explore %s</span></a>'
+        % (esc(o["page"]), esc(o["img"]), esc(o["eyebrow"]), esc(o["name"]), ARROW)
+        for o in acts if o["id"] != act["id"])
+    return '''
+<section class="phero phero--act" style="--ah-img:var(%(img)s)">
+  <div class="shell phero__in">
+    <p class="crumb"><a href="index.html">Home</a> · <a href="activities.html">Activities</a> · %(short)s</p>
+    <p class="eyebrow">%(eyebrow)s</p>
+    <h1 class="display">%(title)s</h1>
+    <p class="lede" style="margin-top:1.25rem">%(lede)s</p>
+    <ul class="ahero__facts">%(facts)s</ul>
+    <div class="btnrow" style="margin-top:1.8rem"><a class="btn btn--primary" href="#upcoming">See what's next</a>%(wa_btn)s</div>
+  </div>
+</section>
+
+<nav class="asub" aria-label="On this page"><div class="shell asub__in">
+  <a href="#upcoming">Upcoming</a><a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
+</div></nav>
+
+<section class="band evs" id="upcoming">
+  <div class="shell">
+    <div class="head rv"><p class="eyebrow">Upcoming</p><h2 class="display">What's next.</h2></div>
+    <div class="evlist" data-ev-up>%(up)s</div>
+    <div class="ev-empty rv" data-ev-up-empty%(up_hidden)s>
+      <p><b>No date announced yet.</b> Ask us on WhatsApp and we'll tell you as soon as the next one is fixed.</p>
+      %(wa_btn)s
+    </div>
+  </div>
+</section>
+
+<section class="band band--mist" id="how">
+  <div class="shell">
+    <div class="head rv"><p class="eyebrow">How it works</p><h2 class="display">From sign-up<br>to the finish.</h2></div>
+    <div class="tiles">%(how)s</div>
+    <div class="awho">
+      <div class="awho__col rv"><h3>Who can join</h3><p>%(who)s</p></div>
+      <div class="awho__col rv"><h3>What to bring</h3><ul class="ticks">%(bring)s</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band evs" id="past">
+  <div class="shell">
+    <div class="head rv"><p class="eyebrow">Past events</p><h2 class="display">The story so far.</h2>
+      <p class="lede">Results, highlights and photos from earlier %(short_l)s.</p></div>
+    <div class="evlist evlist--past" data-ev-past>%(past)s</div>
+    <div class="ev-empty rv" data-ev-past-empty%(past_hidden)s><p><b>The first one is still ahead.</b> Photos and results will appear here after it.</p></div>
+  </div>
+</section>
+
+<section class="band band--mist" id="faq">
+  <div class="shell faq">
+    <div class="head rv"><p class="eyebrow">FAQs</p><h2 class="display">Good questions.</h2></div>
+    <div class="faq__list">%(faq)s</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="head rv"><p class="eyebrow">More activities</p><h2 class="display">There's more<br>than one way in.</h2></div>
+    <div class="aothers">%(others)s</div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="shell">
+    <h2 class="display">Come to the next one.</h2>
+    <p>Members hear about every %(short_l1)s first. Start with a trial session.</p>
+    <div class="btnrow">
+      <a class="btn btn--dark" href="membership.html#trial">Book a trial</a>
+      <a class="btn btn--ghost" href="#" data-wa>Chat on WhatsApp</a>
+    </div>
+    <a class="hashtag" href="https://www.instagram.com/dotfit.fitness/" target="_blank" rel="noopener">#stayfitwithdotfit</a>
+  </div>
+</section>
+''' % dict(img=esc(act["img"]), short=esc(act["short"]), eyebrow=esc(act["eyebrow"]), title=act["title"],
+           lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn,
+           up="\n".join(event_card(e, act) for e in up), up_hidden=" hidden" if up else "",
+           how=how, who=esc(act["who"]), bring=bring,
+           short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
+           short_l1={"dpl": "season", "trekking": "trek", "challenges": "challenge", "community": "event"}.get(act["id"], "event"),
+           past="\n".join(event_card(e, act).replace('class="ev rv"', 'class="ev rv is-past"', 1) for e in past), past_hidden=" hidden" if past else "",
+           faq=faq, others=others)
+
+def set_meta(html, page, title, desc):
+    url = "https://dotfitfitness.in/" + page
+    html = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(title), html, count=1, flags=re.S)
+    html = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc(desc), html, count=1)
+    html = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + esc(desc), html, count=1)
+    html = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(title), html, count=1)
+    html = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, html, count=1)
+    html = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, html, count=1)
+    return html
+
+def main():
+    with open(os.path.join(CONTENT, "activities.json"), encoding="utf-8") as fh:
+        acts = json.load(fh)["activities"]
+    with open(os.path.join(CONTENT, "events.json"), encoding="utf-8") as fh:
+        events = json.load(fh)["events"]
+    ids = {a["id"] for a in acts}
+    for e in events:
+        if e.get("activity") not in ids:
+            print("  ! event %s has unknown activity %r" % (e["id"], e.get("activity")))
+    with open(os.path.join(SITE, "activities.html"), encoding="utf-8") as fh:
+        tpl = fh.read()
+    head, rest = tpl.split('<main id="main">', 1)
+    _, tail = rest.split("</main>", 1)
+    tail = tail.replace('href="#activities"', 'href="activities.html"')
+    for a in acts:
+        html = set_meta(head, a["page"], "%s | Dotfit Fitness, Baner, Pune" % a["name"], a["meta"])
+        html += '<main id="main">\n' + page_main(a, events, acts) + "\n</main>" + tail
+        with open(os.path.join(SITE, a["page"]), "w", encoding="utf-8") as fh:
+            fh.write(html)
+        mine = [e for e in events if e.get("activity") == a["id"]]
+        n_ph = sum(len(photos(e)) for e in mine)
+        print("  %-24s %d events, %d photos" % (a["page"], len(mine), n_ph))
+    build_events.main()
+
+if __name__ == "__main__":
+    main()

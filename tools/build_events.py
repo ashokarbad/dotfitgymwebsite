@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 'Upcoming' event pill in the home page hero from
+"""Build the 'Upcoming' event pill (also run by build_activities.py) in the home page hero from
 content/events.json (DOTFIT:EVENT-PILL block in index.html).
 
 Every event is written into the page, hidden; dotfit.js shows the next one
@@ -47,7 +47,7 @@ def event(e, i):
         '<p class="evp__when"><span>%(when)s</span><b data-event-count></b></p>%(venue)s'
         '<p class="evp__about">%(about)s</p><ul class="evp__facts">%(facts)s</ul>%(sample)s'
         '<div class="evp__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a>'
-        '<a class="evp__more" href="%(link)s">All activities %(arrow)s</a></div>'
+        '<a class="evp__more" href="%(link)s">Full details %(arrow)s</a></div>'
         '<button type="button" class="evp__close" aria-label="Close">×</button>'
         '</div></div>' % dict(
             start=esc(e["start"]), end=esc(e.get("end") or e["start"]), pid=pid,
@@ -59,9 +59,14 @@ def event(e, i):
 def main():
     with open(os.path.join(CONTENT, "events.json"), encoding="utf-8") as fh:
         events = json.load(fh)["events"]
+    with open(os.path.join(CONTENT, "activities.json"), encoding="utf-8") as fh:
+        pages = {a["id"]: a["page"] for a in json.load(fh)["activities"]}
+    for e in events:   # "Full details" goes to the event's own activity page
+        e.setdefault("link", pages.get(e.get("activity"), "activities.html") + "#ev-" + e["id"])
     events.sort(key=lambda e: e["start"])
-    put("index.html", "EVENT-PILL", "\n".join(event(e, i) for i, e in enumerate(events)))
     today = datetime.date.today()
+    soon = [e for e in events if d(e.get("end") or e["start"]) >= today]   # past ones never come back
+    put("index.html", "EVENT-PILL", "\n".join(event(e, i) for i, e in enumerate(soon)))
     live = [e["name"] for e in events if d(e.get("end") or e["start"]) >= today]
     print("  events  %d in file, upcoming: %s" % (len(events), ", ".join(live) or "none (pill hidden)"))
     for e in events:

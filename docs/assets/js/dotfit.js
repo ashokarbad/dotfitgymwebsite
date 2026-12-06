@@ -74,6 +74,14 @@ const DOTFIT = {
       ['Consultation fee', 'Available slots', 'What to bring'], ['My goal: ']),
     activities: waMsg("I'd like to join *Dotfit activities* (DPL, treks, challenges).",
       ['Upcoming dates', 'Who can join', 'How to register']),
+    dpl: waMsg("I'd like to play in the *Dotfit Premier League (DPL)*.",
+      ['When the next season starts', 'Sport and team format', 'How to register']),
+    trekking: waMsg("I'd like to join the next *Dotfit weekend trek*.",
+      ['Date and destination', 'Difficulty level', "Cost and what's included"]),
+    'fitness-challenges': waMsg("I'd like to join the next *Dotfit fitness challenge*.",
+      ['Which challenge is starting next', 'Start date and duration', 'Entry fee and how to join']),
+    'community-events': waMsg("I'd like to know about upcoming *Dotfit community events*.",
+      ['Upcoming events and dates', 'Who can join', 'How to register']),
     transformations: waMsg("I saw the member transformations on your website and I'd like to *start my own*.",
       ['Which program would suit me', 'Membership options', 'How to get started'], ['My goal: ']),
     team: waMsg("I'd like to *train with a Dotfit trainer*.",
@@ -337,6 +345,65 @@ const DOTFIT = {
     });
   });
 
+
+  /* ── Activity pages: upcoming vs past by Pune date, countdowns ──
+     Cards are built into "Upcoming" or "Past" by tools/build_activities.py;
+     on every visit an upcoming event whose end date has passed moves to
+     "Past events" (newest first), so the pages never go stale. */
+  const evUp = $('[data-ev-up]'), evPast = $('[data-ev-past]');
+  if (evUp && evPast) {
+    const ymdP = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const dn = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+    const t0 = dn(ymdP);
+    $$('.ev', evUp).forEach(ev => {
+      const a = dn(ev.dataset.start) - t0, z = dn(ev.dataset.end) - t0;
+      if (z < 0) { evPast.prepend(ev); return; }
+      const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
+      $$('[data-event-count]', ev).forEach(el => { el.textContent = label; });
+    });
+    $$('.ev', evPast).forEach(ev => ev.classList.add('is-past'));
+    const upE = $('[data-ev-up-empty]'), pastE = $('[data-ev-past-empty]');
+    if (upE) upE.hidden = !!$('.ev', evUp);
+    if (pastE) pastE.hidden = !!$('.ev', evPast);
+    // sub-nav: highlight the section in view
+    const sub = $$('.asub a');
+    if (sub.length && 'IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+        sub.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+      sub.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) io2.observe(sec); });
+    }
+  }
+
+  /* ── Photo lightbox: any [data-lb] link; same data-lb value = one gallery ── */
+  if ($('[data-lb]')) {
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<div class="lb__stage"><img class="lb__img" alt=""></div><div class="lb__bar"><span class="lb__n"></span><span class="lb__cap"></span></div>' +
+      '<button type="button" class="lb__x" aria-label="Close">×</button><button type="button" class="lb__prev" aria-label="Previous photo">‹</button>' +
+      '<button type="button" class="lb__next" aria-label="Next photo">›</button>';
+    document.body.appendChild(lb);
+    const img = $('.lb__img', lb), num = $('.lb__n', lb), cap = $('.lb__cap', lb);
+    let set = [], i = 0, back = null;
+    const show = k => { i = (k + set.length) % set.length; const a = set[i];
+      img.src = a.getAttribute('href'); img.alt = a.dataset.cap || ''; cap.textContent = a.dataset.cap || '';
+      num.textContent = (i + 1) + ' / ' + set.length;
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+      $('.lb__prev', lb).hidden = $('.lb__next', lb).hidden = set.length < 2; };
+    const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; if (back) back.focus(); };
+    document.addEventListener('click', e => { const a = e.target.closest('[data-lb]'); if (!a) return;
+      e.preventDefault(); back = a; set = $$('[data-lb="' + a.dataset.lb + '"]'); show(set.indexOf(a));
+      lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $('.lb__x', lb).focus(); });
+    $('.lb__x', lb).addEventListener('click', close);
+    $('.lb__prev', lb).addEventListener('click', () => show(i - 1));
+    $('.lb__next', lb).addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) close(); });
+    document.addEventListener('keydown', e => { if (lb.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1); });
+    let x0 = null;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 45) show(i + (dx < 0 ? 1 : -1)); });
+  }
 
   /* ── Hero "Upcoming" event pill (index.html, content/events.json) ──
      Shows the next event that hasn't finished (Pune date) with a live

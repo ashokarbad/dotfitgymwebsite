@@ -1,18 +1,22 @@
 {
   "_readme": [
-    "Upcoming events for the 'Upcoming' pill in the home page hero.",
-    "Edit this file, then run: python3 tools/build_events.py",
+    "Events for the activity pages (dpl.html, trekking.html, fitness-challenges.html,",
+    "community-events.html) and the 'Upcoming' pill in the home page hero.",
+    "Edit this file, then run: python3 tools/build_activities.py (it also rebuilds the pill).",
     "",
-    "The hero shows only the NEXT event that hasn't finished yet (Pune date).",
-    "Once an event's end date has passed it hides itself; with no upcoming",
-    "event the pill disappears and the hero looks as it always does.",
+    "activity: dpl | trekking | challenges | community (ids in content/activities.json).",
+    "start / end: YYYY-MM-DD (end optional for one-day events). time, venue: optional.",
+    "Upcoming vs past is decided by date (Pune), on every page load: when an event's",
+    "end date passes it moves from 'Upcoming' to 'Past events' by itself, and the hero",
+    "pill moves on to the next event. No rebuild needed.",
     "",
-    "start / end: YYYY-MM-DD (end is optional, for one-day events).",
-    "time: optional, e.g. '7:00 AM'. venue: optional.",
-    "short: the name used in the pill (keep it short for phones).",
-    "facts: up to 4 short tags shown in the details panel.",
-    "sample: true marks a placeholder - the panel says details are not",
-    "confirmed yet. Delete the line once the event is real."
+    "short: name used in the hero pill. facts: up to 4 short tags.",
+    "summary / highlights: shown once the event is past (results, winners, numbers).",
+    "photos: a folder, e.g. \"images/activities/dpl/season-2\" - every .jpg/.jpeg/.png",
+    "in it becomes the gallery, in file-name order. Or a list of",
+    "{\"src\": \"images/...jpg\", \"alt\": \"...\"} for captions.",
+    "sample: true marks a placeholder - shown with a 'Sample' label. Delete the",
+    "line (or the whole entry) once you have the real details."
   ],
   "events": [
     {
@@ -26,8 +30,95 @@
       "time": "7:00 AM",
       "venue": "",
       "about": "The members' own team league, where training turns into playing. Pick a team, play the fixtures, chase the trophy.",
-      "facts": ["Team competition", "Open to Dotfit members"],
-      "link": "activities.html#activities"
+      "facts": [
+        "Team competition",
+        "Open to Dotfit members"
+      ],
+      "activity": "dpl"
+    },
+    {
+      "id": "sunrise-trek-jan",
+      "activity": "trekking",
+      "sample": true,
+      "name": "Sunrise trek",
+      "short": "Sunrise trek",
+      "tag": "Weekend trek",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "time": "5:30 AM",
+      "venue": "",
+      "about": "An early start, a sunrise from the top and breakfast together on the way back.",
+      "facts": [
+        "Easy to moderate",
+        "Trainer-led",
+        "All fitness levels"
+      ]
+    },
+    {
+      "id": "new-year-transformation",
+      "activity": "challenges",
+      "sample": true,
+      "name": "New Year transformation challenge",
+      "short": "Transformation challenge",
+      "tag": "Fitness challenge",
+      "start": "2027-01-05",
+      "end": "2027-02-28",
+      "time": "",
+      "venue": "",
+      "about": "Eight weeks, a recorded starting point and a trainer keeping you to the target.",
+      "facts": [
+        "8 weeks",
+        "Start and end check-ins",
+        "Nutritionist support"
+      ]
+    },
+    {
+      "id": "dpl-season-2",
+      "activity": "dpl",
+      "sample": true,
+      "name": "DPL Season 2",
+      "tag": "Dotfit Premier League",
+      "start": "2026-03-14",
+      "end": "2026-04-12",
+      "summary": "Sample entry. Add the season's story, the final result and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/dpl/season-2"
+    },
+    {
+      "id": "monsoon-trek-2026",
+      "activity": "trekking",
+      "sample": true,
+      "name": "Monsoon trek",
+      "tag": "Weekend trek",
+      "start": "2026-07-19",
+      "end": "2026-07-19",
+      "summary": "Sample entry. Add where the group went, how it went and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/trekking/monsoon-2026"
+    },
+    {
+      "id": "consistency-challenge-2026",
+      "activity": "challenges",
+      "sample": true,
+      "name": "30-day consistency challenge",
+      "tag": "Fitness challenge",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "summary": "Sample entry. Add how many members took part, the results and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/challenges/consistency-2026"
+    },
+    {
+      "id": "fitness-camp-2026",
+      "activity": "community",
+      "sample": true,
+      "name": "Outdoor fitness camp",
+      "tag": "Community event",
+      "start": "2026-10-11",
+      "end": "2026-10-11",
+      "summary": "Sample entry. Add what happened on the day and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/community/fitness-camp-2026"
     }
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "_readme": [
+    "One dedicated page per activity. Edit, then run: python3 tools/build_activities.py",
+    "Events (upcoming and past, with photos) live in content/events.json - each",
+    "event names its activity with \"activity\": \"dpl\" (the id below).",
+    "",
+    "Every answer below is written to be true without knowing specifics",
+    "(fees, sport, distances). Replace them with the real details when you have them.",
+    "img: the CSS image variable used for the page header (see dotfit.css)."
+  ],
+  "activities": [
+    {
+      "id": "dpl",
+      "page": "dpl.html",
+      "name": "DPL — Dotfit Premier League",
+      "short": "DPL",
+      "eyebrow": "Dotfit Premier League",
+      "title": "Train together.<br>Play to win.",
+      "lede": "The members' own team league. Training turns into playing: teams, fixtures and a trophy at the end of the season.",
+      "meta": "DPL, the Dotfit Premier League: the team league for Dotfit Fitness members in Baner, Pune. Upcoming season dates, how it works, past seasons and photos.",
+      "img": "--img-dpl",
+      "facts": ["Team competition", "Open to Dotfit members", "A full season of fixtures", "Trophies and bragging rights"],
+      "how": [
+        ["Register", "Tell us you're in on WhatsApp. Registration opens before each season and is announced here."],
+        ["Get a team", "Players are put into teams, so every side has a mix of experience and fitness."],
+        ["Play the season", "Fixtures through the season. Your training on the floor shows up on match day."],
+        ["Finals and trophies", "The season ends with the finals, the trophy and the photos to prove it."]
+      ],
+      "who": "Dotfit members of every fitness level. Built for every member, not just the fittest few.",
+      "bring": ["Sports shoes", "A water bottle", "Your team kit, if your team has one"],
+      "faq": [
+        ["Do I need to be a Dotfit member?", "DPL is run for Dotfit members. If you're not a member yet, book a trial session first, and ask us on WhatsApp about joining in time for the next season."],
+        ["Which sport is played?", "The sport and format are announced with each season. Ask on WhatsApp to hear about the next one first."],
+        ["I'm not very sporty. Can I still play?", "Yes. Teams are mixed on purpose, and the league is about playing together, not only winning."],
+        ["Is there an entry fee?", "Any fee is announced with the season details, before registration opens."]
+      ],
+      "wa_intro": "I'd like to play in the *Dotfit Premier League (DPL)*.",
+      "wa_asks": ["When the next season starts", "Sport and team format", "How to register"]
+    },
+    {
+      "id": "trekking",
+      "page": "trekking.html",
+      "name": "Weekend treks",
+      "short": "Treks",
+      "eyebrow": "Weekend treks",
+      "title": "Out of the gym.<br>Up the hill.",
+      "lede": "Trainer-led treks in the hills around Pune. The clearest test of the work you do indoors, and the fastest way to get to know the people you train with.",
+      "meta": "Trainer-led weekend treks with Dotfit Fitness, Baner, Pune. Upcoming trek dates, difficulty, what to bring, past treks and photos.",
+      "img": "--img-trek",
+      "facts": ["Open to all fitness levels", "Trainer-led groups", "Preparation guidance", "Community-first, not competitive"],
+      "how": [
+        ["Pick the trek", "Each trek is announced with its date, place and difficulty."],
+        ["Get ready", "Your trainer shares what to work on in the weeks before, so the climb feels good."],
+        ["Trek together", "Trainers lead the group at a pace the group can manage."],
+        ["Share the day", "Photos go up here and on Instagram with #stayfitwithdotfit."]
+      ],
+      "who": "Members of all fitness levels. Each trek's difficulty is listed, so you can pick the ones that suit you.",
+      "bring": ["Trekking or sports shoes with good grip", "At least 2 litres of water", "Light snacks", "A cap, sunscreen or rain jacket for the season", "A small backpack"],
+      "faq": [
+        ["How hard are the treks?", "Each trek is listed with its difficulty. Trainers lead the group and keep the pace manageable."],
+        ["How do we get there?", "The meeting point and travel plan are shared with each trek's details."],
+        ["Can friends who aren't members come?", "It depends on the trek. Ask us on WhatsApp."],
+        ["What does it cost?", "Each trek's cost, and what it covers, is announced with the date."]
+      ],
+      "wa_intro": "I'd like to join the next *Dotfit weekend trek*.",
+      "wa_asks": ["Date and destination", "Difficulty level", "Cost and what's included", "How to register"]
+    },
+    {
+      "id": "challenges",
+      "page": "fitness-challenges.html",
+      "name": "Fitness challenges",
+      "short": "Challenges",
+      "eyebrow": "Fitness challenges",
+      "title": "A deadline does what<br>motivation can't.",
+      "lede": "A fixed period, a defined target and a trainer keeping you to it. Weight loss, strength, transformation and consistency challenges through the year.",
+      "meta": "Fitness challenges at Dotfit Fitness, Baner, Pune: weight loss, strength, transformation and consistency challenges. Upcoming dates, how it works, past results and photos.",
+      "img": "--img-challenge",
+      "facts": ["Weight loss challenge", "Strength challenge", "Transformation challenge", "Consistency challenge"],
+      "how": [
+        ["Choose a challenge", "Each challenge has a start date, a fixed length and a clear target."],
+        ["Record the start", "Your starting point is recorded: weight, measurements or lifts, depending on the challenge."],
+        ["Train to the target", "A trainer keeps you on track through the challenge."],
+        ["Final check-in", "Results are measured the same way at the end, so the progress is real."]
+      ],
+      "who": "Dotfit members who want a clear goal and a date to hit it by.",
+      "bring": ["A goal you want to reach", "Consistency: the challenge does the rest"],
+      "faq": [
+        ["Do I need to be a member?", "Challenges are run for Dotfit members. Book a trial session if you're not a member yet."],
+        ["How long does a challenge last?", "Each challenge has a fixed length, announced with its start date."],
+        ["Is there help with diet?", "Yes. Dotfit's in-house nutritionist can plan your food alongside the challenge. Ask when you register."],
+        ["Are there prizes?", "Any prizes are announced with each challenge."]
+      ],
+      "wa_intro": "I'd like to join the next *Dotfit fitness challenge*.",
+      "wa_asks": ["Which challenge is starting next", "Start date and duration", "Entry fee and how to join"]
+    },
+    {
+      "id": "community",
+      "page": "community-events.html",
+      "name": "Community events",
+      "short": "Community",
+      "eyebrow": "Community events",
+      "title": "The social side<br>of training.",
+      "lede": "Outdoor sessions, fitness camps, workshops and celebrations through the year. The people who enjoy it are the ones who stay.",
+      "meta": "Community events at Dotfit Fitness, Baner, Pune: outdoor sessions, fitness camps, workshops and celebrations. Upcoming events, past events and photos.",
+      "img": "--img-community",
+      "facts": ["Outdoor training sessions", "Fitness camps", "Special workshops", "Celebrations and get-togethers"],
+      "how": [
+        ["See what's on", "Events are announced here and on WhatsApp."],
+        ["Register", "Tell us you're coming, so we can plan for everyone."],
+        ["Show up", "Bring your energy, and your friends if the event is open to them."],
+        ["Share it", "Photos go up here and on Instagram with #stayfitwithdotfit."]
+      ],
+      "who": "Dotfit members. Some events are open to friends and family. Each event says who can join.",
+      "bring": ["Whatever the event asks for. It's listed with each event."],
+      "faq": [
+        ["Who can come?", "Most events are for members. Some are open to friends and family, and each event says so."],
+        ["Do events cost extra?", "Each event says whether there's a fee."],
+        ["How do I hear about events first?", "Ask us on WhatsApp to be told when the next one is announced."]
+      ],
+      "wa_intro": "I'd like to know about upcoming *Dotfit community events*.",
+      "wa_asks": ["Upcoming events and dates", "Who can join", "How to register"]
+    }
+  ]
+}

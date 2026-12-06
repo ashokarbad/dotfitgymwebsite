@@ -7,9 +7,6 @@ Redirect 301 /corporate-wellness.html /services.html#corporate
 Redirect 301 /sports-wear.html /nutrition.html#wear
 Redirect 301 /gallery.html /transformations.html
 Redirect 301 /activity.html /activities.html
-Redirect 301 /dpl.html /activities.html
-Redirect 301 /trekking.html /activities.html
-Redirect 301 /fitness-challenges.html /activities.html
 Redirect 301 /join.html /membership.html#trial
 Redirect 301 /shop.html /nutrition.html#shop
 <IfModule mod_expires.c>

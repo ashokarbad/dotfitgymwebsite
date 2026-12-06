@@ -1,0 +1,1 @@
+Put photos for this event here (.jpg/.png). Run python3 tools/build_activities.py after adding them.
