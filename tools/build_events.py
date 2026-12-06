@@ -34,13 +34,15 @@ def day(x, weekday=True, month=True, year=False):
                     + ([str(x.year)] if year else []))
 
 def when(e):
+    """Sat 5th Dec 2026 for past events; upcoming ones drop the year (Sun 20th Dec)."""
     a, z = d(e["start"]), d(e.get("end") or e["start"])
+    yr = z < datetime.date.today()
     if a == z:
-        s = day(a, year=True)
+        s = day(a, year=yr)
     elif a.month == z.month:
-        s = "%s – %s" % (day(a, month=False), day(z, year=True))
+        s = "%s – %s" % (day(a, month=False), day(z, year=yr))
     else:
-        s = "%s – %s" % (day(a, year=a.year != z.year), day(z, year=True))
+        s = "%s – %s" % (day(a, year=yr and a.year != z.year), day(z, year=yr))
     return s + (" · " + e["time"] if e.get("time") else "")
 
 def event(e, i):

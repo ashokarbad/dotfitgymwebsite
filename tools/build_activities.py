@@ -42,10 +42,13 @@ def photos(ev):
              "alt": "%s, photo %d" % (ev["name"], i + 1)} for i, f in enumerate(sorted(names.values()))]
 
 def date_block(ev):
+    """20th / DEC. Past events also show the year (they span seasons);
+    upcoming ones don't need it."""
     a = d(ev["start"])
     n = build_events.nth(a.day)
-    return ('<div class="ev__date" aria-hidden="true"><b>%s<sup>%s</sup></b><span>%s</span><small>%s</small></div>'
-            % (n[:-2], n[-2:], a.strftime("%b"), a.strftime("%Y")))
+    past = d(ev.get("end") or ev["start"]) < TODAY
+    return ('<div class="ev__date" aria-hidden="true"><b>%s<sup>%s</sup></b><span>%s</span>%s</div>'
+            % (n[:-2], n[-2:], a.strftime("%b"), "<small>%s</small>" % a.strftime("%Y") if past else ""))
 
 def gallery(ev, gid):
     ph = photos(ev)
