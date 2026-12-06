@@ -69,35 +69,24 @@
   "classes": [
     {
       "id": "yoga",
-      "name": "Yoga",
+      "name": "Iyengar Yoga",
       "category": "yoga",
       "level": "All levels",
       "batches": [
         {
           "label": "Morning Batch",
           "days": [
-            "mon",
-            "wed",
-            "fri"
-          ],
-          "start": "7:00 AM",
-          "end": "8:00 AM",
-          "time_of_day": "morning",
-          "instructor": "[Instructor Name]"
-        },
-        {
-          "label": "Evening Batch",
-          "days": [
             "tue",
             "thu",
             "sat"
           ],
-          "start": "6:30 PM",
-          "end": "7:30 PM",
-          "time_of_day": "evening",
+          "start": "10:00 AM",
+          "end": "11:00 AM",
+          "time_of_day": "morning",
           "instructor": "[Instructor Name]"
         }
-      ]
+      ],
+      "confirmed": true
     },
     {
       "id": "zumba",

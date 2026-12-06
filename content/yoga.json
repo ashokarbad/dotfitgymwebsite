@@ -1,0 +1,92 @@
+{
+  "_readme": [
+    "Yoga section on services.html (#yoga), from the Iyengar Yoga poster.",
+    "Edit this file, then run: python3 tools/build_programs.py",
+    "Confirmed from the poster: Iyengar Yoga, Tue/Thu/Sat 10-11 AM, Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
+    "DRAFT for you to check: included, for, faq wording. Instructor name: add it in instructor.",
+    "Same fields as personal-training.json, plus schedule (shown in a 'When' box)."
+  ],
+  "block": "YOGA",
+  "eyebrow": "Yoga",
+  "title": "Unwind. Align.<br>Thrive.",
+  "lede": "Iyengar Yoga at Dotfit: careful alignment, steady breath and poses built step by step, so every body can work at its own level. Your yogic journey starts now.",
+  "day_price": "2000",
+  "day_period": "for 1 month",
+  "day_text": "Three morning classes a week: Tuesday, Thursday and Saturday, 10 to 11 AM.",
+  "session_length": "60 minutes",
+  "instructor": "",
+  "card_tag": "Iyengar Yoga",
+  "card_points": [
+    "Tue, Thu, Sat · 10–11 AM",
+    "Or ₹4,500 for 3 months"
+  ],
+  "cta_label": "Join the yoga batch",
+  "call": "9527237213",
+  "image": {
+    "src": "images/yoga-iyengar.jpg",
+    "alt": "Iyengar Yoga at Dotfit Fitness: Tuesday, Thursday, Saturday, 10 AM to 11 AM. Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
+    "caption": "Iyengar Yoga batch"
+  },
+  "schedule": [
+    {
+      "label": "Iyengar Yoga",
+      "days": "Tuesday · Thursday · Saturday",
+      "time": "10:00 AM – 11:00 AM"
+    }
+  ],
+  "rates": [
+    {
+      "name": "1 month",
+      "price": "2000",
+      "period": "for 1 month",
+      "text": "Three mornings a week for a month."
+    },
+    {
+      "name": "3 months",
+      "price": "4500",
+      "period": "for 3 months",
+      "text": "Save ₹1,500 compared with paying month by month."
+    }
+  ],
+  "included": [
+    "Iyengar Yoga, with the focus on alignment",
+    "Three classes a week, Tuesday, Thursday and Saturday",
+    "Poses built up step by step for every level",
+    "Breathing and relaxation in every class",
+    "Posture, flexibility and balance",
+    "A calm hour in the middle of the morning"
+  ],
+  "steps": [],
+  "for": [
+    "Complete beginners",
+    "Stiff backs and shoulders",
+    "Better posture",
+    "Flexibility and balance",
+    "Calmer mind, better sleep",
+    "A rest-day session for lifters"
+  ],
+  "faq": [
+    [
+      "I have never done yoga. Can I join?",
+      "Yes. Iyengar Yoga builds each pose step by step, so beginners and experienced students work in the same class at their own level."
+    ],
+    [
+      "What should I bring?",
+      "Comfortable clothes you can stretch in, a towel and water. Bring your own mat if you have one, or ask us when you join."
+    ],
+    [
+      "Is yoga included in gym membership?",
+      "The yoga packages are priced on their own, as shown here. Ask us on WhatsApp about combining yoga with a gym membership."
+    ],
+    [
+      "Can I try a class first?",
+      "Yes. Book a trial session for the yoga class and come on a Tuesday, Thursday or Saturday at 10 AM."
+    ]
+  ],
+  "wa_intro": "I'd like to join the *Iyengar Yoga* batch (Tue, Thu, Sat, 10–11 AM).",
+  "wa_asks": [
+    "Start date",
+    "Package: 1 month (Rs 2,000) or 3 months (Rs 4,500)",
+    "What to bring"
+  ]
+}

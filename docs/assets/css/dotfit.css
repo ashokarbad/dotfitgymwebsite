@@ -2244,3 +2244,32 @@ a.acard__img{display:block;overflow:hidden}
 a.acard__img[href="trekking.html"],a.acard__img[href="trekking"]{background-position:center 40%}
 @media(prefers-reduced-motion:reduce){.ahero__bg{animation:none}}
 a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]{background-position:center 30%}
+
+/* Program sections: side column (price card + photo), When box, Yoga variant */
+.ptx--b{background:radial-gradient(900px 500px at 0% 0%,rgba(188,214,65,.14),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(188,214,65,.08),transparent 60%),#FAFBF5;
+  border-top:1px solid var(--line)}
+.ptx--b::before{-webkit-mask-image:radial-gradient(ellipse 55% 55% at 15% 5%,#000,transparent 70%);mask-image:radial-gradient(ellipse 55% 55% at 15% 5%,#000,transparent 70%)}
+.ptx__side{display:grid;gap:1.2rem;align-content:start}
+.ptx__side .ptx__card{position:relative;top:auto}
+.ptx__fig{margin:0;position:relative;border-radius:22px;overflow:hidden;background:#16170F;box-shadow:0 30px 60px -36px rgba(20,22,10,.6)}
+.ptx__fig img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ptx__fig:hover img{transform:scale(1.04)}
+.ptx__fig figcaption{position:absolute;left:.9rem;bottom:.9rem;padding:.35rem .75rem;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.06em;
+  color:#fff;background:rgba(13,14,9,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ptx__when{margin:1.6rem 0 .4rem;padding:1.2rem 1.3rem;border-radius:20px;background:#16170F;color:#fff;display:grid;gap:.55rem;
+  box-shadow:0 24px 50px -34px rgba(20,22,10,.8)}
+.ptx__wlabel{margin:0 0 .1rem;font-family:var(--f-display);font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.ptx__when p{margin:0;display:flex;align-items:center;gap:.6rem;font-size:1.02rem;font-weight:600}
+.ptx__when svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ptx__winstr{font-size:.86rem!important;font-weight:400!important;color:rgba(255,255,255,.7)}
+.ptx__trial svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:-2px;margin-right:.25rem}
+.ptx__rates--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.ptx__rates--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){
+  .ptx__side{display:contents}
+  .ptx__intro .ptx__when{order:2}
+  .ptx__fig{order:3;margin:.6rem 0 0}
+  .ptx__rates--2,.ptx__rates--3{grid-template-columns:1fr 1fr;max-width:none}
+}
+@media(max-width:600px){.ptx__rates--2,.ptx__rates--3{grid-template-columns:1fr}.ptx__fig img{max-height:420px}}
+#about .split__media{background-position:center 45%}
