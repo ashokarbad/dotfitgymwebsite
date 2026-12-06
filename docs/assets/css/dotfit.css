@@ -2361,3 +2361,5 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
   .faqx__chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem 1.2rem;padding:0 1rem .2rem}
   .faqx__chips::-webkit-scrollbar{display:none}
 }
+/* phones/tablets: keep the "How it works" steps under their heading */
+@media(max-width:980px){.ptx__intro .ptx__steps2{order:2}}
