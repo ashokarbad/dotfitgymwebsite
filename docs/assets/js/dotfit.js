@@ -117,6 +117,22 @@ const DOTFIT = {
   });
   $$('[data-tel]').forEach(el => { el.href = 'tel:' + DOTFIT.phone; });
 
+  /* ── "Book a trial" from anywhere: tell the booking form what was clicked ──
+     Links to membership#trial without ?class / ?try get ?try=<nearest section
+     ids> (e.g. zumba,group or nutrition), plus nutrition on the Nutrition page.
+     The form picks the matching option, or a gym trial. */
+  if (!/membership$/.test(page)) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href');
+    if (!/^membership(\.html)?#trial$/.test(href)) return;
+    const ids = a.dataset.try ? [a.dataset.try] : [];
+    for (let n = a; n && ids.length < 4; n = n.parentElement) if (n.id && n.id !== 'main') ids.push(n.id);
+    // the menu, footer and closing call-to-action are general: a gym trial
+    if (a.closest('header, footer, .cta, .wafab')) ids.length = 0, ids.push('gym');
+    else if (page === 'nutrition') ids.push('nutrition');
+    if (ids.length) a.setAttribute('href', href.replace('#trial', '?try=' + encodeURIComponent(ids.join(',')) + '#trial'));
+  }, true);
+
   /* ── Scroll reveal ── */
   if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -635,12 +651,29 @@ const DOTFIT = {
         (labels[o.s] ? '<small>' + labels[o.s] + '</small>' : '') + '</button>').join('');
     };
 
-    // Arriving from the timetable's "Book" link: membership.html?class=yoga#trial
-    const want = new URLSearchParams(location.search).get('class');
-    if (want) {
-      const opt = $('#t-type option[data-class="' + CSS.escape(want) + '"]');
-      if (opt) { opt.selected = true; renderDays(); }
-    }
+    // Preselect what the visitor came for. ?class=zumba / ?try=pt|nutrition|gym
+    // or a list of section ids from the page they clicked on (?try=zumba,group).
+    // Anything unknown falls back to a gym trial, so the dropdown is never empty.
+    const ALIAS = { 'personal-training': 'pt', personal: 'pt', 'one-on-one': 'pt', online: 'pt',
+                    nutrition: 'nutrition', 'nutrition-shop': 'nutrition', shop: 'nutrition' };
+    const choose = list => {
+      const sel = $('#t-type');
+      for (const raw of list) {
+        const k = ALIAS[raw] || raw; if (!k) continue;
+        const opt = $('option[data-class="' + CSS.escape(k) + '"], option[data-try="' + CSS.escape(k) + '"]', sel);
+        if (opt) { opt.selected = true; renderDays(); return true; }
+      }
+      return false;
+    };
+    const qs = new URLSearchParams(location.search);
+    const wanted = [qs.get('class'), ...(qs.get('try') || '').split(',')].filter(Boolean);
+    if (!choose(wanted)) choose(['gym']);
+    // in-page "Book a trial" links on this page (#trial) use their section too
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href="#trial"]'); if (!a) return;
+      const ids = []; for (let n = a; n && ids.length < 4; n = n.parentElement) if (n.id && n.id !== 'trial' && n.id !== 'main') ids.push(n.id);
+      if (!choose(a.dataset.try ? [a.dataset.try] : ids) && !$('#t-type').value) choose(['gym']);
+    });
 
     dayBox.addEventListener('click', e => {
       const b = e.target.closest('[data-day]'); if (!b) return;

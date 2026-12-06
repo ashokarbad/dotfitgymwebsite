@@ -182,7 +182,10 @@ def main():
         for dkey in slots: slots[dkey].sort()
         cls_cfg[c["id"]] = {"name": c["name"], "slots": slots, "labels": labels}
     opts = '<option value="" selected disabled>Select one</option>'
-    opts += '<optgroup label="At the gym">' + "".join("<option>%s</option>" % esc(x) for x in t.get("types", [])) + '</optgroup>'
+    def try_key(x):   # ?try=gym|pt|nutrition preselects these (see dotfit.js)
+        x = x.lower()
+        return "pt" if "personal" in x else "nutrition" if "nutrition" in x else "gym"
+    opts += '<optgroup label="At the gym">' + "".join('<option data-try="%s">%s</option>' % (try_key(x), esc(x)) for x in t.get("types", [])) + '</optgroup>'
     if classes:
         opts += '<optgroup label="Group classes">' + "".join(
             '<option data-class="%s">%s class</option>' % (esc(c["id"]), esc(c["name"])) for c in classes) + '</optgroup>'
