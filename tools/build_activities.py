@@ -65,10 +65,26 @@ def gallery(ev, gid):
                 % ("".join('<span class="gal__ph">%s</span>' % CAM for _ in range(5)), esc(ev.get("photos") or "images/activities/…")))
     return '<p class="gal__soon">%s Photos coming soon.</p>' % CAM
 
+FACT_ICONS = [  # first keyword match wins
+    (("cricket",), build_events.ICONS["cricket"]),
+    (("team",), '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 14h1a4 4 0 0 1 4 4v2"/>'),
+    (("₹", "entry", "fee"), '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="1.5 2"/>'),
+    (("member", "open"), '<path d="M12 3 4 6.5V12c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6.5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
+    (("week", "day", "trainer", "level", "trek", "challenge"), '<path d="m5 12.5 4.2 4.2L19 7"/>'),
+]
+
+def fact_icon(f):
+    low = f.lower()
+    for keys, path in FACT_ICONS:
+        if any(k in low for k in keys):
+            return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % path
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>'
+
 def event_card(ev, act):
     end = ev.get("end") or ev["start"]
     sample = '<span class="ev__sample">Sample</span>' if ev.get("sample") else ""
-    facts = "".join("<li>%s</li>" % esc(f) for f in ev.get("facts", [])[:4])
+    facts = "".join('<li class="%s" style="--k:%d">%s<span>%s</span></li>' % (
+        "is-key" if "₹" in f or "entry" in f.lower() else "", k, fact_icon(f), esc(f)) for k, f in enumerate(ev.get("facts", [])[:4]))
     venue = '<span>%s</span>' % esc(ev["venue"]) if ev.get("venue") else ""
     msg = wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"])
     hl = "".join("<li>%s</li>" % esc(h) for h in ev.get("highlights", []))
