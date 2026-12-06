@@ -16,10 +16,19 @@ before and after). Missing photos fall back to the brand dot pattern.
 import json, os
 from _blocks import CONTENT, esc, put
 
+DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+
+def _bg(src):
+    """Photo + dot pattern, or just the pattern when the photo isn't there yet
+    (so browsers don't request missing files)."""
+    if src and os.path.isfile(os.path.join(DOCS, src)):
+        return "url('%s'),var(--dots)" % esc(src)
+    return "var(--dots)"
+
 def card(t):
     pane = lambda src, label, cls: (
-        '<div class="tx__pane%s" style="background-image:url(\'%s\'),var(--dots)" role="img" aria-label="%s, %s">'
-        '<span>%s</span></div>' % (cls, esc(src), esc(t.get("name", "Member")), label.lower(), label))
+        '<div class="tx__pane%s" style="background-image:%s" role="img" aria-label="%s, %s">'
+        '<span>%s</span></div>' % (cls, _bg(src), esc(t.get("name", "Member")), label.lower(), label))
     meta = " · ".join(x for x in (t.get("duration", ""), t.get("program", "")) if x)
     return (
         '<article class="tx rv">%s<div class="tx__pair">%s%s</div><div class="tx__body">'

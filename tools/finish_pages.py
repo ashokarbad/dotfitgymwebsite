@@ -10,8 +10,11 @@ build script (tools/_blocks.py registers it), or by hand:
    Canonical and og:url tags and sitemap.xml get the clean form too.
 2. Versioned CSS/JS links (dotfit.css?v=<hash>), so phones load the new
    file after a change instead of an old saved copy.
+3. Footer "Last updated <date> · <code>" label: the code is a fingerprint of
+   the whole site (pages, CSS/JS, images), so it changes with every change
+   and shows which version is live. The date only moves when the code does.
 Safe to re-run."""
-import glob, hashlib, os, re
+import datetime, glob, hashlib, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 ASSETS = ["assets/css/dotfit.css", "assets/js/dotfit.js"]
@@ -42,6 +45,7 @@ def main():
             with open(page, "w", encoding="utf-8") as fh:
                 fh.write(new)
             changed += 1
+    changed += stamp_version()
     sm = os.path.join(ROOT, "sitemap.xml")
     if os.path.exists(sm):
         with open(sm, encoding="utf-8") as fh:
@@ -51,6 +55,49 @@ def main():
             with open(sm, "w", encoding="utf-8") as fh:
                 fh.write(y)
     print("  finish  clean URLs + %s  (%d pages updated)" % ("  ".join("%s?v=%s" % (os.path.basename(a), v) for a, v in vers.items()), changed))
+
+STAMP = re.compile(r'<span class="foot__ver"[^>]*>[^<]*</span>')
+
+def stamp_version():
+    """Write the footer 'Last updated' label on every page (see 3. above)."""
+    pages = sorted(glob.glob(os.path.join(ROOT, "*.html")))
+    texts = {}
+    for page in pages:
+        with open(page, encoding="utf-8") as fh:
+            texts[page] = fh.read()
+    h = hashlib.sha1()
+    for page in pages:
+        h.update(STAMP.sub("", texts[page]).encode("utf-8"))
+    for dirpath, _, files in sorted(os.walk(ROOT)):
+        for f in sorted(files):
+            if f.endswith(".html"):
+                continue
+            fp = os.path.join(dirpath, f)
+            h.update(os.path.relpath(fp, ROOT).encode())
+            with open(fp, "rb") as fh:
+                h.update(hashlib.sha1(fh.read()).digest())
+    code = h.hexdigest()[:7]
+    old = next((m.group(1) for t in texts.values() for m in [re.search(r'data-ver="([0-9a-f]+)" data-date="([^"]+)"', t)] if m), None)
+    date = None
+    if old == code:
+        m = next(re.search(r'data-ver="%s" data-date="([^"]+)"' % code, t) for t in texts.values() if 'data-ver="%s"' % code in t)
+        date = m.group(1)
+    if not date:
+        date = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    d = datetime.date.fromisoformat(date)
+    label = '<span class="foot__ver" data-ver="%s" data-date="%s">Last updated %d %s %d · %s</span>' % (
+        code, date, d.day, d.strftime("%b"), d.year, code)
+    n = 0
+    for page, html in texts.items():
+        if STAMP.search(html):
+            new = STAMP.sub(label, html, count=1)
+        else:
+            new = re.sub(r'(<div class="foot__base">\s*<span>[^<]*</span>)', lambda m: m.group(1) + "\n      " + label, html, count=1)
+        if new != html:
+            with open(page, "w", encoding="utf-8") as fh:
+                fh.write(new)
+            n += 1
+    return n
 
 if __name__ == "__main__":
     main()

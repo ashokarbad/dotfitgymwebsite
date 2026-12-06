@@ -64,7 +64,8 @@ def gallery(ev, gid):
         return '<div class="gal" data-gallery="%s"><p class="gal__count">%s %d photo%s</p><div class="gal__grid">%s</div>%s</div>' % (gid, CAM, len(ph), "" if len(ph) == 1 else "s", tiles, hidden)
     if ev.get("sample"):
         return ('<div class="gal gal--empty"><div class="gal__grid">%s</div>'
-                '<p class="gal__hint">Photo gallery: put this event\'s photos in <code>docs/%s</code> and rebuild.</p></div>'
+                '<!-- Photo gallery: put this event\'s photos in docs/%s and rebuild. -->'
+                '<p class="gal__hint">Photos coming soon.</p></div>'
                 % ("".join('<span class="gal__ph">%s</span>' % CAM for _ in range(5)), esc(ev.get("photos") or "images/activities/…")))
     return '<p class="gal__soon">%s Photos coming soon.</p>' % CAM
 
@@ -171,7 +172,7 @@ def page_main(act, events, acts):
     msg = wa_attr(wa_msg(act["wa_intro"], asks=act["wa_asks"]))
     wa_btn = '<a class="btn btn--ghost" href="#" data-wa data-wa-msg="%s">%s Ask on WhatsApp</a>' % (msg, WA)
     facts = "".join("<li>%s</li>" % esc(f) for f in act["facts"])
-    how = "".join('<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t))
+    how = "".join('<li><b>%02d</b><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(h), esc(t))
                   for i, (h, t) in enumerate(act["how"]))
     bring = "".join("<li>%s</li>" % esc(b) for b in act.get("bring", []))
     gets = "".join("<li>%s</li>" % esc(b) for b in act.get("get", []))
@@ -208,7 +209,7 @@ def page_main(act, events, acts):
 <section class="band evs ahow" id="how">
   <div class="shell ahow__grid">
     <div class="ahow__up" id="upcoming" data-ev-up-sec%(up_hidden)s>
-      <p class="eyebrow rv">Upcoming</p>
+      <h2 class="eyebrow rv">Upcoming</h2>
       <div class="evlist" data-ev-up>%(up)s</div>
     </div>
     <div class="ahow__steps">

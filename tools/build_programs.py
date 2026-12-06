@@ -58,7 +58,7 @@ def section(d):
         esc(t.get("role", "")))) if t.get("photo") else ""
     call = ('<a class="ptx__trial" href="tel:+91%s">%s Call %s %s</a>' % (esc(d["call"]), PHONE, esc(d["call"][:5]), esc(d["call"][5:]))) if d.get("call") else ""
     steps = ('<h3 class="ptx__h rv">How it works</h3><ol class="ptx__steps2 rv">%s</ol>' % "".join(
-        '<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
+        '<li><b>%02d</b><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
     rates = "".join('<li><span class="ptx__rn">%s</span><span class="ptx__rp">%s</span></li>' % (
         esc(r["name"]),
         ('%s <small>%s</small>' % (inr(r["price"]), esc(r.get("period", "")))) if str(r.get("price", "")).strip() else '<em>Ask for price</em>')

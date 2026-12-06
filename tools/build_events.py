@@ -50,7 +50,7 @@ def event(e, i):
     a = d(e["start"])
     return (
         '<div class="evp" data-event data-start="%(start)s" data-end="%(end)s" hidden>'
-        '<a class="evp__pill" href="%(link)s" aria-label="Upcoming: %(name)s, %(when)s. See details">'
+        '<a class="evp__pill" href="%(link)s">'
         '<span class="evp__dot" aria-hidden="true"></span>'
         '<span class="evp__up">Upcoming</span>'
         '%(icon)s<b class="evp__name">%(short)s</b>'

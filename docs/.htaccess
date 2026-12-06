@@ -1,26 +1,46 @@
+# Dotfit Fitness - Apache (GoDaddy cPanel) rules.
+# Edit this file in git only: File Manager edits are overwritten on the next deploy.
+
 ErrorDocument 404 /404.html
 Options -MultiViews
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Leave SSL certificate checks alone (AutoSSL / Let's Encrypt renewals)
+RewriteRule ^\.well-known/(acme-challenge|pki-validation)/ - [L]
+
+# One official address: https, no www - in a single 301 hop.
+# Uses whichever domain the request came in on, so it needs no edit when the
+# domain is chosen. (Local test servers on localhost are left alone.)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,NE,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,NE,L]
+
 # Pages that were merged or removed in the restructure
-RewriteRule ^about(\.html)?$ /#about [R=301,NE,L]
-RewriteRule ^training(\.html)?$ /services#strength [R=301,NE,L]
-RewriteRule ^group-fitness(\.html)?$ /services#group [R=301,NE,L]
-RewriteRule ^sports-performance(\.html)?$ /services#personal-training [R=301,NE,L]
-RewriteRule ^corporate-wellness(\.html)?$ /services#corporate [R=301,NE,L]
-RewriteRule ^sports-wear(\.html)?$ /nutrition#shop [R=301,NE,L]
-RewriteRule ^gallery(\.html)?$ /services#transformations [R=301,NE,L]
-RewriteRule ^transformations(\.html)?$ /services#transformations [R=301,NE,L]
-RewriteRule ^activity(\.html)?$ /activities [R=301,L]
-RewriteRule ^join(\.html)?$ /membership#trial [R=301,NE,L]
-RewriteRule ^shop(\.html)?$ /nutrition#shop [R=301,NE,L]
+# (targets are absolute https, so each redirect is a single hop)
+RewriteRule ^about(\.html)?$ https://%{HTTP_HOST}/#about [R=301,NE,L]
+RewriteRule ^training(\.html)?$ https://%{HTTP_HOST}/services [R=301,L]
+RewriteRule ^group-fitness(\.html)?$ https://%{HTTP_HOST}/services#group [R=301,NE,L]
+RewriteRule ^sports-performance(\.html)?$ https://%{HTTP_HOST}/services#personal-training [R=301,NE,L]
+RewriteRule ^corporate-wellness(\.html)?$ https://%{HTTP_HOST}/services#corporate [R=301,NE,L]
+RewriteRule ^sports-wear(\.html)?$ https://%{HTTP_HOST}/nutrition#shop [R=301,NE,L]
+RewriteRule ^gallery(\.html)?$ https://%{HTTP_HOST}/services#transformations [R=301,NE,L]
+RewriteRule ^transformations(\.html)?$ https://%{HTTP_HOST}/services#transformations [R=301,NE,L]
+RewriteRule ^activity(\.html)?$ https://%{HTTP_HOST}/activities [R=301,L]
+RewriteRule ^join(\.html)?$ https://%{HTTP_HOST}/membership#trial [R=301,NE,L]
+RewriteRule ^shop(\.html)?$ https://%{HTTP_HOST}/nutrition#shop [R=301,NE,L]
 
 # Clean URLs: /index and /index.html -> /, /page.html -> /page
-RewriteRule ^index(\.html)?$ / [R=301,L]
+# (THE_REQUEST = what the browser asked for, so the home page's own
+#  internal index.html lookup never loops)
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[?\s] [NC]
+RewriteRule ^index(\.html)?$ https://%{HTTP_HOST}/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
-RewriteRule ^ /%1 [R=301,NE,L]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,NE,L]
 
 # /page serves page.html
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -29,10 +49,62 @@ RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
+# Never serve the deploy tool's record files or other dot-files
+# (.well-known is a folder, so certificate checks are unaffected)
+<FilesMatch "^\.(ftp-deploy-sync-state|htdeploy-state)\.json$|^\.(git|env|DS_Store)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Correct content types
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Gzip for text files
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/ld+json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml image/x-icon
+  </IfModule>
+</IfModule>
+
+# Browser caching: HTML is always re-checked; CSS/JS carry ?v=hash in their
+# links, so a week is safe; images a month.
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
-  ExpiresByType text/css "access plus 1 week"
-  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType text/plain "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/xml "access plus 1 day"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # HSTS: browsers stick to https for a year. Sent only over https.
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  # A Content-Security-Policy is not set: the pages use inline styles and
+  # JSON-LD, so a strict CSP would need its own testing pass first.
 </IfModule>
