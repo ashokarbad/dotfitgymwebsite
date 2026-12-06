@@ -1829,6 +1829,7 @@ html,body{background:var(--paper)}
   border-bottom:1px solid var(--line)}
 .asub__in{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding:.55rem 0}
 .asub__in::-webkit-scrollbar{display:none}
+.asub a[hidden]{display:none}
 .asub a{flex:none;padding:.5rem .95rem;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--ink-2);text-decoration:none;transition:background .25s,color .25s}
 .asub a:hover{background:rgba(188,214,65,.18)}
 .asub a.is-on{background:#16170F;color:var(--lime)}

@@ -25,14 +25,21 @@ def icon(name, cls="ico"):
 def d(s):
     return datetime.date.fromisoformat(s)
 
+def nth(n):
+    return "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+
+def day(x, weekday=True, month=True):
+    """Sat 5th Dec"""
+    return " ".join(([x.strftime("%a")] if weekday else []) + [nth(x.day)] + ([x.strftime("%b")] if month else []))
+
 def when(e):
     a, z = d(e["start"]), d(e.get("end") or e["start"])
     if a == z:
-        s = a.strftime("%a %-d %b")
+        s = day(a)
     elif a.month == z.month:
-        s = "%s – %s" % (a.strftime("%a %-d"), z.strftime("%a %-d %b"))
+        s = "%s – %s" % (day(a, month=False), day(z))
     else:
-        s = "%s – %s" % (a.strftime("%a %-d %b"), z.strftime("%a %-d %b"))
+        s = "%s – %s" % (day(a), day(z))
     return s + (" · " + e["time"] if e.get("time") else "")
 
 def event(e, i):
@@ -48,7 +55,7 @@ def event(e, i):
         '<span class="evp__count" data-event-count></span>%(arrow)s</a>'
         '</div>' % dict(
             start=esc(e["start"]), end=esc(e.get("end") or e["start"]),
-            short=esc(e.get("short") or e["name"]), date=esc(a.strftime("%-d %b")), arrow=ARROW,
+            short=esc(e.get("short") or e["name"]), date=esc(day(a, weekday=False)), arrow=ARROW,
             name=esc(e["name"]), when=esc(when(e)), icon=icon(e.get("_icon"), "evp__ico"),
             link=esc(e.get("link") or "activities.html")))
 

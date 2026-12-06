@@ -362,8 +362,12 @@ const DOTFIT = {
       $$('[data-event-count]', ev).forEach(el => { el.textContent = label; });
     });
     $$('.ev', evPast).forEach(ev => ev.classList.add('is-past'));
-    const upE = $('[data-ev-up-empty]'), pastE = $('[data-ev-past-empty]');
-    if (upE) upE.hidden = !!$('.ev', evUp);
+    // nothing upcoming: hide the Upcoming section and its menu link, point the header button at Past
+    const anyUp = !!$('.ev', evUp);
+    $$('[data-ev-up-sec],[data-ev-up-link]').forEach(el => { el.hidden = !anyUp; });
+    const nb = $('[data-ev-next-btn]');
+    if (nb) { nb.href = anyUp ? '#upcoming' : '#past'; nb.textContent = anyUp ? "See what's next" : 'See past events'; }
+    const pastE = $('[data-ev-past-empty]');
     if (pastE) pastE.hidden = !!$('.ev', evPast);
     // sub-nav: highlight the section in view
     const sub = $$('.asub a');

@@ -113,22 +113,18 @@ def page_main(act, events, acts):
     <h1 class="display">%(title)s</h1>
     <p class="lede" style="margin-top:1.25rem">%(lede)s</p>
     <ul class="ahero__facts">%(facts)s</ul>
-    <div class="btnrow" style="margin-top:1.8rem"><a class="btn btn--primary" href="#upcoming">See what's next</a>%(wa_btn)s</div>
+    <div class="btnrow" style="margin-top:1.8rem"><a class="btn btn--primary" href="%(next_href)s" data-ev-next-btn>%(next_txt)s</a>%(wa_btn)s</div>
   </div>
 </section>
 
 <nav class="asub" aria-label="On this page"><div class="shell asub__in">
-  <a href="#upcoming">Upcoming</a><a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
+  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a><a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
 </div></nav>
 
-<section class="band evs" id="upcoming">
+<section class="band evs" id="upcoming" data-ev-up-sec%(up_hidden)s>
   <div class="shell">
     <div class="head rv"><p class="eyebrow">Upcoming</p><h2 class="display">What's next.</h2></div>
     <div class="evlist" data-ev-up>%(up)s</div>
-    <div class="ev-empty rv" data-ev-up-empty%(up_hidden)s>
-      <p><b>No date announced yet.</b> Ask us on WhatsApp and we'll tell you as soon as the next one is fixed.</p>
-      %(wa_btn)s
-    </div>
   </div>
 </section>
 
@@ -179,7 +175,8 @@ def page_main(act, events, acts):
 </section>
 ''' % dict(img=esc(act["img"]), short=esc(act["short"]), eyebrow=esc(act["eyebrow"]), title=act["title"],
            lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn, ico=ico,
-           up="\n".join(event_card(e, act) for e in up), up_hidden=" hidden" if up else "",
+           up="\n".join(event_card(e, act) for e in up), up_hidden="" if up else " hidden",
+           next_href="#upcoming" if up else "#past", next_txt="See what's next" if up else "See past events",
            how=how, who=esc(act["who"]), bring=bring,
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
            short_l1={"dpl": "season", "trekking": "trek", "challenges": "challenge", "community": "event"}.get(act["id"], "event"),
