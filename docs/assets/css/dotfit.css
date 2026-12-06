@@ -2386,3 +2386,26 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
   .ptx__teacher img{width:100%;height:auto;aspect-ratio:4/5;max-width:320px}
   .ptx__teacher figcaption{max-width:none}
 }
+
+/* Program sections v5: balanced columns */
+.ptx__duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:start;margin-top:1.4rem}
+.ptx__duo .ptx__teacher{position:sticky;top:calc(var(--navh,64px) + 1.5rem)}
+.ptx__duo .ptx__teacher img{width:210px;height:262px}
+.ptx__teacher figcaption{color:var(--muted)}
+.ptx__teacher figcaption b{color:var(--ink)}
+.ptx__duo .ptx__when{margin:0 0 .2rem;padding:1rem 1.15rem}
+.ptx__duo .ptx__h{margin-top:1.3rem}
+.ptx__duo .ptx__inc{grid-template-columns:1fr}
+.ptx__side>.ptx__when{margin:0}
+.ptx__side{gap:1rem}
+@media(max-width:980px){
+  .ptx__side>.ptx__when{order:1}
+  .ptx__duo{order:2;grid-template-columns:1fr;gap:1.2rem}
+  .ptx__duo .ptx__teacher{position:static}
+  .ptx__duo .ptx__teacher img{width:100%;height:auto;aspect-ratio:4/5;max-width:320px}
+}
+.ptx__side .ptx__card{position:relative;top:auto}
+.ptx__wide .head{max-width:760px;margin-bottom:1.6rem}
+.ptx__wide+.ptx__top .ptx__duo{margin-top:0}
+.ptx__duo .ptx__teacher{position:static}
+@media(max-width:980px){.ptx__wide .head{margin-bottom:.4rem}}

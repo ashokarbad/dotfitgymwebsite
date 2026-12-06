@@ -50,12 +50,12 @@ def section(d):
             sched = [{"label": cls["name"] if len(cls["batches"]) == 1 else "%s · %s" % (cls["name"], b["label"].replace(" Batch", "")),
                       "days": " · ".join(DAYS[x] for x in b["days"]), "time": "%s – %s" % (b["start"], b["end"])} for b in cls["batches"]]
     t = d.get("teacher") or {}
-    teacher = ('<figure class="ptx__teacher"><img src="%s" alt="%s" loading="lazy" decoding="async"><figcaption>%s%s</figcaption></figure>' % (
+    rows = "".join('<div class="ptx__wrow"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p></div>' % (
+        esc(x["label"]), CAL, esc(x["days"]), CLOCK, esc(x["time"])) for x in sched)
+    when = '<div class="ptx__when rv">%s</div>' % rows if sched else ""
+    teacher = ('<figure class="ptx__teacher rv"><img src="%s" alt="%s" loading="lazy" decoding="async"><figcaption>%s%s</figcaption></figure>' % (
         esc(t["photo"]), esc(t.get("name") or t.get("role", "Teacher")), '<b>%s</b>' % esc(t["name"]) if t.get("name") else "",
         esc(t.get("role", "")))) if t.get("photo") else ""
-    when = ('<div class="ptx__when%s rv">%s<div class="ptx__wbody">%s</div></div>' % (" ptx__when--t" if teacher else "", teacher, "".join(
-        '<div class="ptx__wrow"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p></div>' % (
-            esc(x["label"]), CAL, esc(x["days"]), CLOCK, esc(x["time"])) for x in sched))) if sched else ""
     call = ('<a class="ptx__trial" href="tel:+91%s">%s Call %s %s</a>' % (esc(d["call"]), PHONE, esc(d["call"][:5]), esc(d["call"][5:]))) if d.get("call") else ""
     steps = ('<h3 class="ptx__h rv">How it works</h3><ol class="ptx__steps2 rv">%s</ol>' % "".join(
         '<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
@@ -63,14 +63,20 @@ def section(d):
         esc(r["name"]),
         ('%s <small>%s</small>' % (inr(r["price"]), esc(r.get("period", "")))) if str(r.get("price", "")).strip() else '<em>Ask for price</em>')
         for r in d["rates"])
-    return """<div class="ptx__top%(flip)s">
-  <div class="ptx__intro">
-    <div class="head rv"><p class="eyebrow">%(eyebrow)s</p><h2 class="display">%(title)s</h2><p class="lede">%(lede)s</p></div>
-    %(when)s
-    <h3 class="ptx__h rv">What's included</h3>
+    details = """<h3 class="ptx__h rv">What's included</h3>
     <ul class="ptx__inc">%(inc)s</ul>
     <h3 class="ptx__h rv">Who it's for</h3>
-    <ul class="ptx__for rv">%(for)s</ul>
+    <ul class="ptx__for rv">%(for)s</ul>"""
+    head = '<div class="head rv"><p class="eyebrow">%(eyebrow)s</p><h2 class="display">%(title)s</h2><p class="lede">%(lede)s</p></div>'
+    if teacher:   # heading across the top; then price card | photo beside timings, included, who it's for
+        before, info = '<div class="ptx__wide">' + head + '</div>', ""
+        info = '<div class="ptx__duo">%s<div class="ptx__duo-body">%s%s</div></div>' % (teacher, when, details)
+        side_extra = ""
+    else:         # heading in the information column; timings under the price card
+        before, info, side_extra = "", head + details, when
+    return (before + """<div class="ptx__top%(flip)s">
+  <div class="ptx__intro">
+    """ + info + """
     %(steps)s
     %(fig)s
   </div>
@@ -85,10 +91,11 @@ def section(d):
     <a class="btn btn--primary ptx__cta" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s %(cta)s</a>
     %(call)s<a class="ptx__trial" href="membership.html#trial">Or book a trial session first →</a>
   </aside>
+  """ + side_extra + """
   </div>
-</div>""" % {
+</div>""") % {
         "flip": " ptx__top--flip" if d.get("flip") else "",
-        "eyebrow": esc(d["eyebrow"]), "title": d["title"], "lede": esc(d["lede"]), "when": when,
+        "eyebrow": esc(d["eyebrow"]), "title": d["title"], "lede": esc(d["lede"]),
         "inc": "".join('<li class="rv">%s<span>%s</span></li>' % (TICK, rs(x)) for x in d["included"]),
         "for": "".join("<li>%s</li>" % esc(x) for x in d["for"]), "steps": steps, "fig": fig,
         "tag": esc(d.get("card_tag") or d["eyebrow"]),
