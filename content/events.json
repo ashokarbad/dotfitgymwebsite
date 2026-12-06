@@ -20,18 +20,19 @@
   ],
   "events": [
     {
-      "id": "dpl-season-3",
+      "id": "dpl-season-14",
       "sample": true,
-      "name": "DPL Season 3",
-      "short": "DPL Season 3",
-      "tag": "Dotfit Premier League",
+      "name": "DPL Season 14",
+      "short": "DPL Season 14",
+      "tag": "Dotfit Premier League · Cricket",
       "start": "2026-12-20",
       "end": "2026-12-20",
       "time": "7:00 AM",
       "venue": "",
-      "about": "The members' own team league, where training turns into playing. Pick a team, play the fixtures, chase the trophy.",
+      "about": "Season 14 of Dotfit's cricket league: 10 teams of members, a season of fixtures and the trophy at the end.",
       "facts": [
-        "Team competition",
+        "Cricket",
+        "10 teams",
         "Open to Dotfit members"
       ],
       "activity": "dpl"
@@ -73,16 +74,16 @@
       ]
     },
     {
-      "id": "dpl-season-2",
+      "id": "dpl-season-13",
       "activity": "dpl",
       "sample": true,
-      "name": "DPL Season 2",
-      "tag": "Dotfit Premier League",
+      "name": "DPL Season 13",
+      "tag": "Dotfit Premier League · Cricket",
       "start": "2026-03-14",
       "end": "2026-04-12",
-      "summary": "Sample entry. Add the season's story, the final result and the photos here.",
+      "summary": "Sample entry. Add Season 13's champions, the final result and the photos here.",
       "highlights": [],
-      "photos": "images/activities/dpl/season-2"
+      "photos": "images/activities/dpl/season-13"
     },
     {
       "id": "monsoon-trek-2026",

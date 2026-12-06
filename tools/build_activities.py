@@ -21,6 +21,7 @@ WA = build_events.WA
 CAM = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>')
 d = build_events.d
 when = build_events.when
+icon = build_events.icon
 TODAY = datetime.date.today()
 
 def photos(ev):
@@ -73,7 +74,7 @@ def event_card(ev, act):
     return (
         '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(date)s'
         '<div class="ev__body">'
-        '<p class="ev__tag">%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
+        '<p class="ev__tag">%(icon)s%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
         '<h3 class="ev__title">%(name)s</h3>'
         '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
         # shown while upcoming
@@ -83,7 +84,7 @@ def event_card(ev, act):
         '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
         '</div></article>' % dict(
             id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
-            sample=sample, name=esc(ev["name"]), when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
+            sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]), when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
             facts=facts, msg=wa_attr(msg), wa=WA, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
@@ -100,14 +101,15 @@ def page_main(act, events, acts):
     faq = "".join('<details class="faq__item rv"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in act["faq"])
     others = "".join(
         '<a class="aother rv" href="%s" style="background-image:linear-gradient(180deg,rgba(11,12,8,.15),rgba(11,12,8,.85)),var(%s),var(--dots)">'
-        '<span class="aother__eb">%s</span><b>%s</b><span class="aother__go">Explore %s</span></a>'
-        % (esc(o["page"]), esc(o["img"]), esc(o["eyebrow"]), esc(o["name"]), ARROW)
+        '<span class="aother__eb">%s%s</span><b>%s</b><span class="aother__go">Explore %s</span></a>'
+        % (esc(o["page"]), esc(o["img"]), icon(o.get("icon"), "aother__ico"), esc(o["eyebrow"]), esc(o["name"]), ARROW)
         for o in acts if o["id"] != act["id"])
+    ico = icon(act.get("icon"), "ahero__ico")
     return '''
 <section class="phero phero--act" style="--ah-img:var(%(img)s)">
   <div class="shell phero__in">
     <p class="crumb"><a href="index.html">Home</a> · <a href="activities.html">Activities</a> · %(short)s</p>
-    <p class="eyebrow">%(eyebrow)s</p>
+    <p class="eyebrow ahero__eb">%(ico)s%(eyebrow)s</p>
     <h1 class="display">%(title)s</h1>
     <p class="lede" style="margin-top:1.25rem">%(lede)s</p>
     <ul class="ahero__facts">%(facts)s</ul>
@@ -176,7 +178,7 @@ def page_main(act, events, acts):
   </div>
 </section>
 ''' % dict(img=esc(act["img"]), short=esc(act["short"]), eyebrow=esc(act["eyebrow"]), title=act["title"],
-           lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn,
+           lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn, ico=ico,
            up="\n".join(event_card(e, act) for e in up), up_hidden=" hidden" if up else "",
            how=how, who=esc(act["who"]), bring=bring,
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
