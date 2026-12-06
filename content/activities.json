@@ -84,12 +84,12 @@
     {
       "id": "trekking",
       "page": "trekking.html",
-      "name": "Monsoon treks",
+      "name": "Winter treks",
       "short": "Treks",
-      "eyebrow": "Monsoon treks",
+      "eyebrow": "Winter treks",
       "title": "Out of the gym.<br>Up the hill.",
       "lede": "Trainer-led treks in the hills around Pune. The clearest test of the work you do indoors, and the fastest way to get to know the people you train with.",
-      "meta": "Trainer-led monsoon treks with Dotfit Fitness, Baner, Pune. Upcoming trek dates, difficulty, what to bring, past treks and photos.",
+      "meta": "Trainer-led winter treks with Dotfit Fitness, Baner, Pune. Upcoming trek dates, difficulty, what to bring, past treks and photos.",
       "img": "--img-trek",
       "facts": [
         "Open to all fitness levels",
@@ -120,7 +120,7 @@
         "Trekking or sports shoes with good grip",
         "At least 2 litres of water",
         "Light snacks",
-        "A cap, sunscreen or rain jacket for the season",
+        "A warm layer for the early start, plus a cap and sunscreen",
         "A small backpack"
       ],
       "faq": [
@@ -141,7 +141,7 @@
           "Each trek's cost, and what it covers, is announced with the date."
         ]
       ],
-      "wa_intro": "I'd like to join the next *Dotfit monsoon trek*.",
+      "wa_intro": "I'd like to join the next *Dotfit winter trek*.",
       "wa_asks": [
         "Date and destination",
         "Difficulty level",
