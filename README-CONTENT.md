@@ -11,6 +11,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Team | `content/team.json` | `python3 tools/build_team.py` | `team.html`, preview on `index.html` |
 | Google reviews | `content/reviews.json` | `python3 tools/build_reviews.py` | "What our members say" on `index.html` |
 | Protein shop products | `content/products.json` + images in `docs/images/products/` | `python3 tools/build_products.py` | shelf on `nutrition.html#shop`, mini shelf on `index.html` |
+| Facilities (water, washrooms, changing rooms, showers) | `content/facilities.json` | `python3 tools/build_facilities.py` | under "Come and see the floor" on `index.html` and `contact.html` |
 | Licences & certifications | `content/licences.json` | `python3 tools/build_licences.py` | "Licensed & certified" on `nutrition.html` |
 
 After changing `docs/assets/css/dotfit.css` or `docs/assets/js/dotfit.js`, run
