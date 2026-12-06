@@ -1988,3 +1988,13 @@ a.acard__img{display:block;overflow:hidden}
 .ev__date b sup{font-size:.42em;vertical-align:top;position:relative;top:.15em;margin-left:.05em;letter-spacing:0}
 .ev__local{display:block;margin-top:.3rem;font-family:var(--f-body,inherit);font-weight:700;font-size:.82em;text-transform:none;letter-spacing:0;color:var(--lime-ink)}
 .evlist[data-ev-up] .ev:first-child .ev__local{color:var(--lime)}
+
+/* Timetable cards: today = lime outline (no top strip), badge under the title,
+   and a packed (masonry) grid so short cards don't leave holes */
+.ttc::before{display:none}
+.ttc.is-today{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 22px 44px -28px rgba(92,109,20,.55);
+  background:linear-gradient(180deg,rgba(188,214,65,.10),#fff 38%)}
+.ttc__top{padding-right:0}
+.ttc__today{position:static;margin:.3rem 0 0 .55rem;vertical-align:middle;padding:.22rem .55rem;font-size:.56rem}
+.ttgrid.is-packed{grid-auto-rows:6px;row-gap:0;align-items:start}
+.ttgrid.is-packed>.ttc{margin-bottom:1.15rem}

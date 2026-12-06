@@ -426,6 +426,18 @@ const DOTFIT = {
     }
   }
 
+  /* ── Packed timetable grid: each card spans as many 6px rows as it is
+     tall, so cards of different heights sit snugly in left-to-right order
+     instead of leaving holes under the short ones. ── */
+  $$('.ttgrid').forEach(grid => {
+    if (!('ResizeObserver' in window)) return;
+    grid.classList.add('is-packed');
+    const fit = card => { const h = card.offsetHeight;   // layout height, ignores hover/fade transforms
+      card.style.gridRowEnd = h ? 'span ' + Math.ceil((h + parseFloat(getComputedStyle(card).marginBottom)) / 6) : ''; };
+    const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+    $$('.ttc', grid).forEach(c => { fit(c); ro.observe(c); });
+  });
+
   /* ── Weekly timetable (classes.html, and the preview on index.html) ──
      Day / batch / class filters combine (AND). Today (Pune time) is marked
      on the day strip and in every card; today's batches get a live chip.
