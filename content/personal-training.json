@@ -6,9 +6,9 @@
     "Confirmed: the day rate (300 per day).",
     "Everything else is a DRAFT for you to check and complete:",
     "  - rates: an empty \"price\" shows 'Ask for price'. Delete a rate you don't offer.",
-    "  - included / steps / for / faq: edit the wording to match how Dotfit actually runs PT.",
     "  - session_length: e.g. \"60 minutes\". Leave empty to hide it.",
-    "Prices are plain numbers: \"300\" shows as Rs 300 with the rupee sign."
+    "Prices are plain numbers: \"300\" shows as Rs 300 with the rupee sign.",
+    "flip: true puts the price card on the left and the information on the right."
   ],
   "block": "PERSONAL-TRAINING",
   "eyebrow": "Personal training",
@@ -16,7 +16,7 @@
   "lede": "One-on-one coaching on the gym floor: a plan written around your goal, every session supervised, and progress you can actually see.",
   "day_price": "300",
   "day_period": "per day",
-  "day_text": "One personal training session with your trainer, on the days you train. Pay for the days you come.",
+  "day_text": "One session with your personal trainer, on the days you train.",
   "session_length": "",
   "card_tag": "Personal training",
   "card_points": [
@@ -24,12 +24,6 @@
     "Plan and progress tracked"
   ],
   "cta_label": "Book personal training",
-  "image": {
-    "src": "images/pt-platform.jpg",
-    "alt": "The lifting platform at Dotfit Fitness, Baner, with 'Stay fit with dotfit' on the floor",
-    "caption": "The lifting platform at Dotfit",
-    "shape": "wide"
-  },
   "rates": [
     {
       "name": "Day rate",
@@ -90,28 +84,11 @@
     "Busy schedules",
     "Staying active as you age"
   ],
-  "faq": [
-    [
-      "What does Rs 300 per day include?",
-      "One personal training session with your trainer on that day: your plan, supervision through the session and your progress noted."
-    ],
-    [
-      "Do I also need a gym membership?",
-      "Personal training is booked alongside a Dotfit membership. Ask us on WhatsApp if you only want personal training."
-    ],
-    [
-      "Can I choose my trainer?",
-      "Tell us your goal and the time you prefer to train, and we will match you with a trainer. You can also ask for someone specific."
-    ],
-    [
-      "I have never been to a gym. Is that OK?",
-      "Yes. That is where personal training helps most: you learn the right way from the first session."
-    ]
-  ],
   "wa_intro": "I'd like to start *personal training* at Dotfit (Rs 300 per day).",
   "wa_asks": [
     "Trainer availability",
     "Timings that suit me",
     "How to get started"
-  ]
+  ],
+  "flip": false
 }

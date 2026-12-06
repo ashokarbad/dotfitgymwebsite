@@ -5,8 +5,9 @@
     content/yoga.json               -> DOTFIT:YOGA               (#yoga)
 
     python3 tools/build_programs.py
-Each file: heading, price card, optional photo and 'When' box, what's included,
-who it's for, optional steps, rates and FAQs. Safe to re-run."""
+Each section is one row: information (heading, optional 'When' box, what's
+included, who it's for, optional steps and photo) beside a price card holding
+the main price, every rate and the buttons. "flip": true swaps the sides. Safe to re-run."""
 import json, os
 from _blocks import CONTENT, esc, put, wa_msg, wa_attr
 
@@ -30,9 +31,6 @@ def rs(t):  # 'Rs 300' in content -> ₹300 on the page
 
 def section(d):
     msg = wa_attr(wa_msg(d["wa_intro"], asks=d["wa_asks"], details=["My goal: "] if d["block"] == "PERSONAL-TRAINING" else ()))
-    rate = lambda r: ('<div class="ptx__rate rv"><p class="ptx__rname">%s</p><p class="ptx__rprice">%s%s</p><p class="ptx__rtext">%s</p></div>' % (
-        esc(r["name"]), inr(r["price"]) if str(r.get("price", "")).strip() else '<span class="ptx__ask">Ask for price</span>',
-        ' <small>%s</small>' % esc(r["period"]) if r.get("period") and str(r.get("price", "")).strip() else "", rs(r.get("text", ""))))
     pts = list(d.get("card_points", []))
     if d.get("session_length"): pts.append("%s session" % d["session_length"])
     img = d.get("image")
@@ -42,9 +40,13 @@ def section(d):
         esc(s["label"]), CAL, esc(s["days"]), CLOCK, esc(s["time"]),
         '<p class="ptx__winstr">with <b>%s</b></p>' % esc(d["instructor"]) if d.get("instructor") else "") for s in d.get("schedule", []))
     call = ('<a class="ptx__trial" href="tel:+91%s">%s Call %s %s</a>' % (esc(d["call"]), PHONE, esc(d["call"][:5]), esc(d["call"][5:]))) if d.get("call") else ""
-    steps = ('<div class="ptx__steps rv"><span class="ptx__line" aria-hidden="true"><i></i></span>%s</div>' % "".join(
-        '<div class="ptx__step"><span class="ptx__n">%02d</span><h4>%s</h4><p>%s</p></div>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
-    return '''<div class="ptx__top">
+    steps = ('<h3 class="ptx__h rv">How it works</h3><ol class="ptx__steps2 rv">%s</ol>' % "".join(
+        '<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
+    rates = "".join('<li><span class="ptx__rn">%s</span><span class="ptx__rp">%s</span></li>' % (
+        esc(r["name"]),
+        ('%s <small>%s</small>' % (inr(r["price"]), esc(r.get("period", "")))) if str(r.get("price", "")).strip() else '<em>Ask for price</em>')
+        for r in d["rates"])
+    return """<div class="ptx__top%(flip)s">
   <div class="ptx__intro">
     <div class="head rv"><p class="eyebrow">%(eyebrow)s</p><h2 class="display">%(title)s</h2><p class="lede">%(lede)s</p></div>
     %(when)s
@@ -52,33 +54,29 @@ def section(d):
     <ul class="ptx__inc">%(inc)s</ul>
     <h3 class="ptx__h rv">Who it's for</h3>
     <ul class="ptx__for rv">%(for)s</ul>
+    %(steps)s
     %(fig)s
   </div>
   <div class="ptx__side">
-  <aside class="ptx__card rv" aria-label="%(tag)s price">
+  <aside class="ptx__card rv" aria-label="%(tag)s prices">
     <span class="ptx__glow" aria-hidden="true"></span>
     <p class="ptx__tag">%(tag)s</p>
-    <p class="ptx__price"><span class="ptx__cur">₹</span><b>%(dayfmt)s</b></p>
-    <p class="ptx__per">%(period)s</p>
+    <p class="ptx__price"><span class="ptx__cur">₹</span><b>%(dayfmt)s</b><span class="ptx__per">%(period)s</span></p>
     <p class="ptx__txt">%(daytext)s</p>
     <ul class="ptx__mini">%(pts)s</ul>
+    <div class="ptx__rlist"><p class="ptx__rlh">Rates</p><ul>%(rates)s</ul></div>
     <a class="btn btn--primary ptx__cta" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s %(cta)s</a>
     %(call)s<a class="ptx__trial" href="membership.html#trial">Or book a trial session first →</a>
   </aside>
   </div>
-</div>
-%(steps)s
-<h3 class="ptx__h ptx__h--rates rv">Rates</h3>
-<div class="ptx__rates ptx__rates--%(nrates)d">%(rates)s</div>
-<div class="ptx__faq faq__list">%(faq)s</div>''' % {
+</div>""" % {
+        "flip": " ptx__top--flip" if d.get("flip") else "",
         "eyebrow": esc(d["eyebrow"]), "title": d["title"], "lede": esc(d["lede"]), "when": when,
         "inc": "".join('<li class="rv">%s<span>%s</span></li>' % (TICK, rs(x)) for x in d["included"]),
-        "for": "".join("<li>%s</li>" % esc(x) for x in d["for"]),
+        "for": "".join("<li>%s</li>" % esc(x) for x in d["for"]), "steps": steps, "fig": fig,
         "tag": esc(d.get("card_tag") or d["eyebrow"]), "dayfmt": inr(d["day_price"]).lstrip("₹"), "period": esc(d["day_period"]),
-        "daytext": rs(d["day_text"]), "pts": "".join("<li>%s</li>" % rs(x) for x in pts),
-        "msg": msg, "wa": WA, "cta": esc(d.get("cta_label", "Book on WhatsApp")), "call": call, "fig": fig, "steps": steps,
-        "nrates": len(d["rates"]), "rates": "".join(rate(r) for r in d["rates"]),
-        "faq": "".join('<details class="faq__item rv"><summary>%s</summary><p>%s</p></details>' % (rs(q), rs(a)) for q, a in d["faq"])}
+        "daytext": rs(d["day_text"]), "pts": "".join("<li>%s</li>" % rs(x) for x in pts), "rates": rates,
+        "msg": msg, "wa": WA, "cta": esc(d.get("cta_label", "Book on WhatsApp")), "call": call}
 
 def main():
     for f in FILES:
