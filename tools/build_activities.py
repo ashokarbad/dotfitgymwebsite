@@ -108,7 +108,8 @@ def page_main(act, events, acts):
         for o in acts if o["id"] != act["id"])
     ico = icon(act.get("icon"), "ahero__ico")
     return '''
-<section class="phero phero--act" style="--ah-img:var(%(img)s)">
+<section class="phero phero--act">
+  <div class="ahero__bg" style="background-image:var(%(img)s)" aria-hidden="true"></div>
   <div class="shell phero__in">
     <p class="crumb"><a href="index.html">Home</a> · <a href="activities.html">Activities</a> · %(short)s</p>
     <p class="eyebrow ahero__eb">%(ico)s%(eyebrow)s</p>

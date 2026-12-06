@@ -2235,3 +2235,11 @@ a.acard__img{display:block;overflow:hidden}
 }
 .gal__grid:has(> .gal__tile:only-child),.gal__grid:has(> .gal__tile:first-child:nth-last-child(2)){align-items:start}
 .gal__grid:has(> .gal__tile:first-child:nth-last-child(2)) .gal__tile{background:none}
+/* Activity page header photo: set inline on .ahero__bg (so its URL resolves
+   from the page, like the Activities cards), with the dark wash on top */
+.ahero__bg{position:absolute;inset:0;z-index:-3;background:#16170F center 55%/cover no-repeat;animation:ahZoom 14s ease-out both}
+.phero--act::after{animation:none;
+  background:linear-gradient(90deg,rgba(11,12,8,.94) 0%,rgba(11,12,8,.72) 45%,rgba(11,12,8,.35) 100%),
+             linear-gradient(0deg,rgba(11,12,8,.9),transparent 45%)}
+a.acard__img[href="trekking.html"],a.acard__img[href="trekking"]{background-position:center 40%}
+@media(prefers-reduced-motion:reduce){.ahero__bg{animation:none}}
