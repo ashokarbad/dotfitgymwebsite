@@ -117,7 +117,7 @@ def preview_bar(total):
         '<div class="tt-bar tt-bar--mini rv">'
         '<div class="tt-mini"><span class="tt-mini__day" data-tt-today>Today</span>'
         '<span class="tt-mini__count" data-tt-count>%d classes every week, morning and evening</span></div>'
-        '<a class="btn btn--primary btn--sm" href="classes.html">Full timetable <span aria-hidden="true">→</span></a>'
+        '<a class="btn btn--primary btn--sm" href="classes.html#timetable">Full timetable <span aria-hidden="true">→</span></a>'
         '</div>' % total)
 
 
