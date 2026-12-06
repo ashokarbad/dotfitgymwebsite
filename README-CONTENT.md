@@ -13,6 +13,10 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Protein shop products | `content/products.json` + images in `docs/images/products/` | `python3 tools/build_products.py` | shelf on `nutrition.html#shop`, mini shelf on `index.html` |
 | Licences & certifications | `content/licences.json` | `python3 tools/build_licences.py` | "Licensed & certified" on `nutrition.html` |
 
+After changing `docs/assets/css/dotfit.css` or `docs/assets/js/dotfit.js`, run
+`python3 tools/stamp_assets.py`. It puts a version on the CSS/JS links in every page,
+so phones load the new file instead of an old saved copy.
+
 Generated parts sit between `<!-- DOTFIT:NAME BEGIN -->` and `<!-- DOTFIT:NAME END -->`
 markers. Anything outside the markers is safe to edit by hand.
 
