@@ -2409,3 +2409,21 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .ptx__wide+.ptx__top .ptx__duo{margin-top:0}
 .ptx__duo .ptx__teacher{position:static}
 @media(max-width:980px){.ptx__wide .head{margin-bottom:.4rem}}
+
+/* Team page: five people per row on desktop */
+#teamGrid.tmgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+#teamGrid .tm{border-radius:22px}
+#teamGrid .tm__body{padding:0 1rem 1.1rem;margin-top:-1.2rem}
+#teamGrid .tm__name{font-size:1rem}
+#teamGrid .tm__bio{font-size:.8rem;line-height:1.5}
+#teamGrid .tm__tags li{font-size:.66rem;padding:.22rem .55rem}
+#teamGrid .tm__cta{font-size:.7rem;padding-top:.9rem}
+#teamGrid .tm__group{left:.7rem;top:.7rem;font-size:.58rem;padding:.25rem .55rem}
+#teamGrid .tm__ico{right:.7rem;top:.7rem;width:32px;height:32px;border-radius:10px}
+#teamGrid .tm__ico svg{width:16px;height:16px}
+@media(max-width:1180px){#teamGrid.tmgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:960px){#teamGrid.tmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#teamGrid.tmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  #teamGrid .tm__media{aspect-ratio:4/5}#teamGrid .tm__bio{display:none}#teamGrid .tm__tags{display:none}}
+@media(max-width:700px){#teamGrid .tm__ico{display:none}#teamGrid .tm__group{font-size:.54rem;letter-spacing:.08em}
+  #teamGrid .tm__cta{font-size:.62rem;letter-spacing:.04em}#teamGrid .tm__name{font-size:.92rem}}
