@@ -1,0 +1,33 @@
+{
+  "_readme": [
+    "Upcoming events for the 'Upcoming' pill in the home page hero.",
+    "Edit this file, then run: python3 tools/build_events.py",
+    "",
+    "The hero shows only the NEXT event that hasn't finished yet (Pune date).",
+    "Once an event's end date has passed it hides itself; with no upcoming",
+    "event the pill disappears and the hero looks as it always does.",
+    "",
+    "start / end: YYYY-MM-DD (end is optional, for one-day events).",
+    "time: optional, e.g. '7:00 AM'. venue: optional.",
+    "short: the name used in the pill (keep it short for phones).",
+    "facts: up to 4 short tags shown in the details panel.",
+    "sample: true marks a placeholder - the panel says details are not",
+    "confirmed yet. Delete the line once the event is real."
+  ],
+  "events": [
+    {
+      "id": "dpl-season-3",
+      "sample": true,
+      "name": "DPL Season 3",
+      "short": "DPL Season 3",
+      "tag": "Dotfit Premier League",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "time": "7:00 AM",
+      "venue": "",
+      "about": "The members' own team league, where training turns into playing. Pick a team, play the fixtures, chase the trophy.",
+      "facts": ["Team competition", "Open to Dotfit members"],
+      "link": "activities.html#activities"
+    }
+  ]
+}
