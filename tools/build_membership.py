@@ -153,7 +153,8 @@ def main():
     offers = offers_html(d, plans, "#trial")
     put("membership.html", "PLANS", plans_html + ("\n" + offers if offers else "") + addons + fine)
 
-    put("index.html", "PLANS-PREVIEW", grid(plans, "membership.html#trial", offers=d.get("offers", [])) + ("\n" + offers if offers else ""))
+    # Home shows the plans only; the upgrade offer lives on membership.html
+    put("index.html", "PLANS-PREVIEW", grid(plans, "membership.html#trial"))
 
     t = d["trial"]
     put("membership.html", "TRIAL-HEAD",
