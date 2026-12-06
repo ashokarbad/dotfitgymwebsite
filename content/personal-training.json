@@ -13,16 +13,13 @@
   "block": "PERSONAL-TRAINING",
   "eyebrow": "Personal training",
   "title": "Your trainer.<br>Your plan.",
-  "lede": "One-on-one coaching on the gym floor: a plan written around your goal, every session supervised, and progress you can actually see.",
+  "lede": "One-on-one coaching on the gym floor, with a plan written around your goal.",
   "day_price": "300",
   "day_period": "per day",
   "day_text": "One session with your personal trainer, on the days you train.",
   "session_length": "",
   "card_tag": "Personal training",
-  "card_points": [
-    "1-on-1 with your trainer",
-    "Plan and progress tracked"
-  ],
+  "card_points": [],
   "cta_label": "Book personal training",
   "rates": [
     {
@@ -51,38 +48,17 @@
     }
   ],
   "included": [
-    "A first assessment: goal, history, current strength",
-    "A training plan written for you",
+    "A first assessment and a plan written for you",
     "Every session supervised by your trainer",
-    "Form and technique corrected as you lift",
-    "Progress tracked: weights, measurements, photos",
-    "Basic food guidance, with the in-house nutritionist on hand"
+    "Form corrected as you lift",
+    "Progress tracked: weights and measurements"
   ],
-  "steps": [
-    [
-      "Tell us your goal",
-      "Weight loss, strength, a sport, or simply getting started. Share it on WhatsApp or at the front desk."
-    ],
-    [
-      "Meet your trainer",
-      "A first session to check where you are starting from and agree on the plan."
-    ],
-    [
-      "Train together",
-      "Your trainer runs each session, adjusts the plan and keeps you honest."
-    ],
-    [
-      "See the progress",
-      "Regular check-ins on lifts and measurements, so you know it is working."
-    ]
-  ],
+  "steps": [],
   "for": [
     "First time in a gym",
     "Weight loss",
     "Strength and muscle",
-    "Getting back after a break",
-    "Busy schedules",
-    "Staying active as you age"
+    "Getting back after a break"
   ],
   "wa_intro": "I'd like to start *personal training* at Dotfit (Rs 300 per day).",
   "wa_asks": [

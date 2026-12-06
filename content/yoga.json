@@ -3,37 +3,23 @@
     "Yoga section on services.html (#yoga), from the Iyengar Yoga poster.",
     "Edit this file, then run: python3 tools/build_programs.py",
     "Confirmed from the poster: Iyengar Yoga, Tue/Thu/Sat 10-11 AM, Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
-    "Same fields as personal-training.json, plus schedule (shown in a 'When' box).",
-    "flip: true puts the price card on the left and the information on the right."
+    "flip: true puts the price card on the left and the information on the right.",
+    "class_id: the timetable class (content/classes.json) whose days and times are shown, so both always match.",
+    "teacher: photo, name (leave empty until confirmed) and role, shown in the timings box."
   ],
   "block": "YOGA",
   "eyebrow": "Yoga",
   "title": "Unwind. Align.<br>Thrive.",
-  "lede": "Iyengar Yoga at Dotfit: careful alignment, steady breath and poses built step by step, so every body can work at its own level. Your yogic journey starts now.",
+  "lede": "Iyengar Yoga at Dotfit: careful alignment and steady breath, with every pose built step by step for your level.",
   "day_price": "2000",
   "day_period": "for 1 month",
   "day_text": "Three morning classes a week, Tuesday, Thursday and Saturday.",
-  "session_length": "60 minutes",
+  "session_length": "",
   "instructor": "",
   "card_tag": "Iyengar Yoga",
-  "card_points": [
-    "Tue, Thu, Sat · 10–11 AM"
-  ],
+  "card_points": [],
   "cta_label": "Join the yoga batch",
   "call": "9527237213",
-  "image": {
-    "src": "images/yoga-iyengar.jpg",
-    "alt": "Iyengar Yoga at Dotfit Fitness: Tuesday, Thursday, Saturday, 10 AM to 11 AM. Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
-    "caption": "Iyengar Yoga batch",
-    "shape": "square"
-  },
-  "schedule": [
-    {
-      "label": "Iyengar Yoga",
-      "days": "Tuesday · Thursday · Saturday",
-      "time": "10:00 AM – 11:00 AM"
-    }
-  ],
   "rates": [
     {
       "name": "1 month",
@@ -49,21 +35,17 @@
     }
   ],
   "included": [
-    "Iyengar Yoga, with the focus on alignment",
-    "Three classes a week, Tuesday, Thursday and Saturday",
-    "Poses built up step by step for every level",
-    "Breathing and relaxation in every class",
-    "Posture, flexibility and balance",
-    "A calm hour in the middle of the morning"
+    "Iyengar Yoga, focused on alignment",
+    "Three classes a week",
+    "Breathing and relaxation",
+    "Posture, flexibility and balance"
   ],
   "steps": [],
   "for": [
     "Complete beginners",
     "Stiff backs and shoulders",
-    "Better posture",
-    "Flexibility and balance",
     "Calmer mind, better sleep",
-    "A rest-day session for lifters"
+    "Rest days for lifters"
   ],
   "wa_intro": "I'd like to join the *Iyengar Yoga* batch (Tue, Thu, Sat, 10–11 AM).",
   "wa_asks": [
@@ -71,5 +53,11 @@
     "Package: 1 month (Rs 2,000) or 3 months (Rs 4,500)",
     "What to bring"
   ],
-  "flip": true
+  "flip": true,
+  "class_id": "yoga",
+  "teacher": {
+    "photo": "images/yoga-teacher.jpg",
+    "name": "",
+    "role": "Your Iyengar Yoga teacher"
+  }
 }

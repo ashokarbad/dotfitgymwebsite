@@ -3,6 +3,7 @@
 
     content/personal-training.json  -> DOTFIT:PERSONAL-TRAINING  (#personal-training)
     content/yoga.json               -> DOTFIT:YOGA               (#yoga)
+    content/bollywood.json          -> DOTFIT:BOLLYWOOD          (#bollywood)
 
     python3 tools/build_programs.py
 Each section is one row: information (heading, optional 'When' box, what's
@@ -11,7 +12,13 @@ the main price, every rate and the buttons. "flip": true swaps the sides. Safe t
 import json, os
 from _blocks import CONTENT, esc, put, wa_msg, wa_attr
 
-FILES = ["personal-training.json", "yoga.json"]
+DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
+
+def load(f):
+    with open(os.path.join(CONTENT, f), encoding="utf-8") as fh:
+        return json.load(fh)
+
+FILES = ["personal-training.json", "yoga.json", "bollywood.json"]
 WA = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2'
       'a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>')
 TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>'
@@ -36,9 +43,19 @@ def section(d):
     img = d.get("image")
     fig = ('<figure class="ptx__fig ptx__fig--%s rv"><img src="%s" alt="%s" loading="lazy" decoding="async">%s</figure>' % (
         esc(img.get("shape", "wide")), esc(img["src"]), esc(img["alt"]), '<figcaption>%s</figcaption>' % esc(img["caption"]) if img.get("caption") else "")) if img else ""
-    when = "".join('<div class="ptx__when rv"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p>%s</div>' % (
-        esc(s["label"]), CAL, esc(s["days"]), CLOCK, esc(s["time"]),
-        '<p class="ptx__winstr">with <b>%s</b></p>' % esc(d["instructor"]) if d.get("instructor") else "") for s in d.get("schedule", []))
+    sched = list(d.get("schedule", []))
+    if d.get("class_id"):
+        cls = next((c for c in load("classes.json")["classes"] if c["id"] == d["class_id"]), None)
+        if cls:
+            sched = [{"label": cls["name"] if len(cls["batches"]) == 1 else "%s · %s" % (cls["name"], b["label"].replace(" Batch", "")),
+                      "days": " · ".join(DAYS[x] for x in b["days"]), "time": "%s – %s" % (b["start"], b["end"])} for b in cls["batches"]]
+    t = d.get("teacher") or {}
+    teacher = ('<figure class="ptx__teacher"><img src="%s" alt="%s" loading="lazy" decoding="async"><figcaption>%s%s</figcaption></figure>' % (
+        esc(t["photo"]), esc(t.get("name") or t.get("role", "Teacher")), '<b>%s</b>' % esc(t["name"]) if t.get("name") else "",
+        esc(t.get("role", "")))) if t.get("photo") else ""
+    when = ('<div class="ptx__when%s rv">%s<div class="ptx__wbody">%s</div></div>' % (" ptx__when--t" if teacher else "", teacher, "".join(
+        '<div class="ptx__wrow"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p></div>' % (
+            esc(x["label"]), CAL, esc(x["days"]), CLOCK, esc(x["time"])) for x in sched))) if sched else ""
     call = ('<a class="ptx__trial" href="tel:+91%s">%s Call %s %s</a>' % (esc(d["call"]), PHONE, esc(d["call"][:5]), esc(d["call"][5:]))) if d.get("call") else ""
     steps = ('<h3 class="ptx__h rv">How it works</h3><ol class="ptx__steps2 rv">%s</ol>' % "".join(
         '<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t)) for i, (h, t) in enumerate(d["steps"]))) if d.get("steps") else ""
@@ -61,9 +78,9 @@ def section(d):
   <aside class="ptx__card rv" aria-label="%(tag)s prices">
     <span class="ptx__glow" aria-hidden="true"></span>
     <p class="ptx__tag">%(tag)s</p>
-    <p class="ptx__price"><span class="ptx__cur">₹</span><b>%(dayfmt)s</b><span class="ptx__per">%(period)s</span></p>
+    %(price)s
     <p class="ptx__txt">%(daytext)s</p>
-    <ul class="ptx__mini">%(pts)s</ul>
+    %(pts)s
     <div class="ptx__rlist"><p class="ptx__rlh">Rates</p><ul>%(rates)s</ul></div>
     <a class="btn btn--primary ptx__cta" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s %(cta)s</a>
     %(call)s<a class="ptx__trial" href="membership.html#trial">Or book a trial session first →</a>
@@ -74,8 +91,11 @@ def section(d):
         "eyebrow": esc(d["eyebrow"]), "title": d["title"], "lede": esc(d["lede"]), "when": when,
         "inc": "".join('<li class="rv">%s<span>%s</span></li>' % (TICK, rs(x)) for x in d["included"]),
         "for": "".join("<li>%s</li>" % esc(x) for x in d["for"]), "steps": steps, "fig": fig,
-        "tag": esc(d.get("card_tag") or d["eyebrow"]), "dayfmt": inr(d["day_price"]).lstrip("₹"), "period": esc(d["day_period"]),
-        "daytext": rs(d["day_text"]), "pts": "".join("<li>%s</li>" % rs(x) for x in pts), "rates": rates,
+        "tag": esc(d.get("card_tag") or d["eyebrow"]),
+        "daytext": rs(d["day_text"]), "rates": rates,
+        "pts": '<ul class="ptx__mini">%s</ul>' % "".join("<li>%s</li>" % rs(x) for x in pts) if pts else "",
+        "price": ('<p class="ptx__price"><span class="ptx__cur">₹</span><b>%s</b><span class="ptx__per">%s</span></p>' % (inr(d["day_price"]).lstrip("₹"), esc(d["day_period"])))
+                 if str(d.get("day_price", "")).strip() else '<p class="ptx__price ptx__price--ask"><b>Ask for price</b></p>',
         "msg": msg, "wa": WA, "cta": esc(d.get("cta_label", "Book on WhatsApp")), "call": call}
 
 def main():
@@ -83,7 +103,7 @@ def main():
         with open(os.path.join(CONTENT, f), encoding="utf-8") as fh:
             d = json.load(fh)
         put("services.html", d["block"], section(d))
-        print("  %-24s %s %s, %d rates (%d without a price)" % (f, inr(d["day_price"]), d["day_period"], len(d["rates"]),
+        print("  %-24s %s %s, %d rates (%d without a price)" % (f, inr(d["day_price"]) or "no price", d["day_period"], len(d["rates"]),
               sum(1 for r in d["rates"] if not str(r.get("price", "")).strip())))
 
 if __name__ == "__main__":

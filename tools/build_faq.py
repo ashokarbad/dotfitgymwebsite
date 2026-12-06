@@ -28,7 +28,10 @@ def tokens():
     addon = {a["name"].lower(): a for a in mem["addons"]}
     rate = lambda a: "%s %s" % (inr(a["price"]), a["period"]) if a else ""
     online = next((r for r in pt["rates"] if "online" in r["name"].lower()), None)
-    sched = yoga["schedule"][0]
+    DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
+    yc = next(c for c in cls["classes"] if c["id"] == yoga.get("class_id", "yoga"))
+    yb = yc["batches"][0]
+    sched = {"days": ", ".join(DAYS[x] for x in yb["days"]), "time": "%s – %s" % (yb["start"], yb["end"])}
     yr = yoga["rates"]
     dpl = next((e for e in load("events.json")["events"] if e.get("activity") == "dpl" and e["name"].lower().startswith("dpl season")), None)
     prods = load("products.json")["products"]
@@ -41,7 +44,7 @@ def tokens():
         "day_pass": rate(addon.get("day pass")),
         "pt_day": "%s %s" % (inr(pt["day_price"]), pt["day_period"]),
         "pt_online": rate(online),
-        "yoga": "Iyengar Yoga runs %s, %s. It's %s" % (sched["days"].replace(" · ", ", "), sched["time"].replace(":00", ""),
+        "yoga": "%s runs %s, %s. It's %s" % (yc["name"], sched["days"], sched["time"].replace(":00", ""),
                  " or ".join("%s %s" % (inr(r["price"]), r["period"]) for r in yr)),
         "classes": listing(c["name"] for c in cls["classes"]),
         "facilities": listing((f["name"] if i == 0 else f["name"].lower()) + (" (%s)" % f["note"].lower() if f.get("note") else "")

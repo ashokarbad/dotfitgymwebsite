@@ -5,7 +5,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 
 | What | Edit | Then run | Updates |
 |---|---|---|---|
-| Personal training (₹300/day) and Iyengar Yoga (₹2,000/month): one row: information + a price card with every rate and the buttons; optional timings, steps and photo; "flip" swaps the sides | `content/personal-training.json`, `content/yoga.json` | `python3 tools/build_programs.py` | `services.html` #personal-training and #yoga. Add another program by adding a JSON file to `FILES` in the script and a DOTFIT block on the page |
+| Personal training, Iyengar Yoga and Bollywood dance sections | `content/personal-training.json`, `content/yoga.json`, `content/bollywood.json` | `python3 tools/build_programs.py` | `services.html` #personal-training, #yoga, #bollywood: one row of information beside a price card with every rate and the buttons. `class_id` pulls days and times from the timetable; `teacher` adds a photo; `flip` swaps the sides; an empty price shows "Ask for price" |
 | Membership plans, add-ons, trial slots | `content/membership.json` | `python3 tools/build_membership.py` | `membership.html`, plan preview on `index.html` |
 | Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | Transformations section on `services.html#transformations`, preview on `index.html` |
 | Class timetable | `content/classes.json` | `python3 tools/build_classes.py` | `classes.html`, preview on `index.html` |
