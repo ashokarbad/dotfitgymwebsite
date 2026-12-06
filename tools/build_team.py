@@ -6,8 +6,8 @@
     python3 tools/build_team.py
 
 Placeholder names ("[Trainer Name]") are never shown: the card uses the role
-as its title until a real name is filled in. Missing photos show the role's
-icon artwork instead of a broken image. Safe to re-run."""
+as its title until a real name is filled in. Until a photo exists the card
+shows a portrait placeholder (silhouette), never a broken image. Safe to re-run."""
 import json, os
 from _blocks import CONTENT, SITE, esc, put, wa_msg, wa_attr
 
@@ -22,6 +22,16 @@ ICONS = {
     "clipboard": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
     "headset": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/>',
 }
+# Portrait placeholder shown until the trainer's photo is added
+def silhouette(uid):
+    """Each card gets its own gradient id: a shared one would vanish
+    everywhere once the card that defines it is filtered out."""
+    return ('<svg class="tm__sil" viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet">'
+            '<defs><linearGradient id="tmSil-%s" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#5A5F40"/><stop offset="1" stop-color="#2E3121"/></linearGradient></defs>'
+            '<circle cx="100" cy="92" r="40" fill="url(#tmSil-%s)"/>'
+            '<path d="M18 250c0-62 37-100 82-100s82 38 82 100z" fill="url(#tmSil-%s)"/></svg>' % (uid, uid, uid))
+
 GROUPS = [("coaching", "Coaches"), ("classes", "Class instructors"), ("nutrition", "Nutrition"), ("support", "Floor & support")]
 GROUP_LABEL = dict(GROUPS)
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -55,14 +65,16 @@ def card(m, i, compact=False):
     return (
         '<article class="tm rv%s" data-group="%s" style="--i:%d">'
         '<div class="tm__media">'
-        '<div class="tm__art" aria-hidden="true"><span class="tm__ring"></span><svg viewBox="0 0 24 24">%s</svg></div>%s'
+        '<div class="tm__art" aria-hidden="true">%s</div>%s'
+        '<span class="tm__ico" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
         '<span class="tm__group">%s</span></div>'
         '<div class="tm__body">'
         '%s<h3 class="tm__name">%s</h3>'
         '<p class="tm__bio">%s</p>%s'
         '<a class="tm__cta" href="#" data-wa data-wa-msg="%s">%s %s</a>'
         '</div></article>' % (
-            " has-photo" if has_photo else "", esc(m.get("group", "")), i % 3, ICONS.get(m.get("icon"), ICONS["dumbbell"]), img,
+            " has-photo" if has_photo else "", esc(m.get("group", "")), i % 3, silhouette(("p-" if compact else "") + esc(m["id"])), img,
+            ICONS.get(m.get("icon"), ICONS["dumbbell"]),
             esc(GROUP_LABEL.get(m.get("group"), "")),
             '<p class="tm__role">%s</p>' % esc(m["role"]) if name else "", esc(title),
             esc(m.get("bio", "")), '<ul class="tm__tags">%s</ul>' % tags if tags else "",
