@@ -269,7 +269,7 @@ def page_main(act, events, acts):
            faq=faq, others=others, teams=teams_section(act), teams_link='<a href="#teams">Teams</a>' if act["id"] == "dpl" else "")
 
 def set_meta(html, page, title, desc):
-    url = "https://dotfitfitness.in/" + page
+    url = "https://dotfit.in/" + page
     html = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(title), html, count=1, flags=re.S)
     html = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc(desc), html, count=1)
     html = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + esc(desc), html, count=1)

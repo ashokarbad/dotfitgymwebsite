@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dotfitfitness.in/sitemap.xml
+Sitemap: https://dotfit.in/sitemap.xml

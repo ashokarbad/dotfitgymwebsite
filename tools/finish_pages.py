@@ -18,7 +18,7 @@ import datetime, glob, hashlib, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 ASSETS = ["assets/css/dotfit.css", "assets/js/dotfit.js"]
-SITE_URL = "https://dotfitfitness.in/"
+SITE_URL = "https://dotfit.in/"
 
 # href="dpl.html", href="membership.html?class=x#trial", href="index.html#about"
 REL = re.compile(r'(href=")(?!https?:|//|mailto:|tel:|#)([A-Za-z0-9_-]+)\.html(?=["?#])')
