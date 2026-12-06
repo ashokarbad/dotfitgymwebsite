@@ -921,6 +921,7 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
     --img-yoga:image-set(url('images/yoga.webp') type('image/webp'),url('images/yoga.jpg') type('image/jpeg'));
     --img-zumba:image-set(url('images/zumba.webp') type('image/webp'),url('images/zumba.jpg') type('image/jpeg'));
     --img-cycling:image-set(url('images/cycling.webp') type('image/webp'),url('images/cycling.jpg') type('image/jpeg'));
+    --img-corporate:image-set(url('images/corporate.webp') type('image/webp'),url('images/corporate.jpg') type('image/jpeg'));
   }
   @media(max-width:700px){
     :root{--img-hero:image-set(url('images/hero-720.webp') type('image/webp'),url('images/hero-720.jpg') type('image/jpeg'))}
