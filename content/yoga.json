@@ -25,7 +25,8 @@
   "image": {
     "src": "images/yoga-iyengar.jpg",
     "alt": "Iyengar Yoga at Dotfit Fitness: Tuesday, Thursday, Saturday, 10 AM to 11 AM. Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
-    "caption": "Iyengar Yoga batch"
+    "caption": "Iyengar Yoga batch",
+    "shape": "square"
   },
   "schedule": [
     {

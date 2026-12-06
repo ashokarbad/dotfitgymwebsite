@@ -36,8 +36,8 @@ def section(d):
     pts = list(d.get("card_points", []))
     if d.get("session_length"): pts.append("%s session" % d["session_length"])
     img = d.get("image")
-    fig = ('<figure class="ptx__fig rv"><img src="%s" alt="%s" loading="lazy" decoding="async">%s</figure>' % (
-        esc(img["src"]), esc(img["alt"]), '<figcaption>%s</figcaption>' % esc(img["caption"]) if img.get("caption") else "")) if img else ""
+    fig = ('<figure class="ptx__fig ptx__fig--%s rv"><img src="%s" alt="%s" loading="lazy" decoding="async">%s</figure>' % (
+        esc(img.get("shape", "wide")), esc(img["src"]), esc(img["alt"]), '<figcaption>%s</figcaption>' % esc(img["caption"]) if img.get("caption") else "")) if img else ""
     when = "".join('<div class="ptx__when rv"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p>%s</div>' % (
         esc(s["label"]), CAL, esc(s["days"]), CLOCK, esc(s["time"]),
         '<p class="ptx__winstr">with <b>%s</b></p>' % esc(d["instructor"]) if d.get("instructor") else "") for s in d.get("schedule", []))
@@ -52,6 +52,7 @@ def section(d):
     <ul class="ptx__inc">%(inc)s</ul>
     <h3 class="ptx__h rv">Who it's for</h3>
     <ul class="ptx__for rv">%(for)s</ul>
+    %(fig)s
   </div>
   <div class="ptx__side">
   <aside class="ptx__card rv" aria-label="%(tag)s price">
@@ -64,7 +65,6 @@ def section(d):
     <a class="btn btn--primary ptx__cta" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s %(cta)s</a>
     %(call)s<a class="ptx__trial" href="membership.html#trial">Or book a trial session first →</a>
   </aside>
-  %(fig)s
   </div>
 </div>
 %(steps)s

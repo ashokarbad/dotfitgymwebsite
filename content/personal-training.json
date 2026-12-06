@@ -27,7 +27,8 @@
   "image": {
     "src": "images/pt-platform.jpg",
     "alt": "The lifting platform at Dotfit Fitness, Baner, with 'Stay fit with dotfit' on the floor",
-    "caption": "The lifting platform at Dotfit"
+    "caption": "The lifting platform at Dotfit",
+    "shape": "wide"
   },
   "rates": [
     {

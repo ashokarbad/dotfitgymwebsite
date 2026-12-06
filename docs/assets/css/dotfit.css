@@ -2273,3 +2273,25 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 }
 @media(max-width:600px){.ptx__rates--2,.ptx__rates--3{grid-template-columns:1fr}.ptx__fig img{max-height:420px}}
 #about .split__media{background-position:center 45%}
+
+/* Program sections v2: photo in the left column, compact sticky price card,
+   Yoga rates on one background */
+.ptx__side .ptx__card{position:sticky;top:calc(var(--navh,64px) + 1.5rem)}
+.ptx__card{padding:1.5rem 1.5rem 1.4rem}
+.ptx__tag{margin-bottom:.7rem}
+.ptx__price b{font-size:clamp(3rem,5.2vw,3.9rem)}
+.ptx__cur{font-size:1.5rem;margin-top:.25rem}
+.ptx__per{margin:.35rem 0 .7rem}
+.ptx__txt{margin-bottom:.8rem;font-size:.9rem}
+.ptx__mini{margin-bottom:1.1rem;padding-top:.8rem;gap:.35rem}
+.ptx__trial{margin-top:.7rem}
+.ptx__intro .ptx__fig{margin-top:1.8rem}
+.ptx__fig--wide img{aspect-ratio:16/9;max-height:none;object-position:center 72%}
+.ptx__fig--square{max-width:440px}
+.ptx__fig--square img{aspect-ratio:1/1;max-height:none}
+.ptx--b .ptx__rate:first-child{background:#fff;border-color:var(--line);color:inherit}
+.ptx--b .ptx__rate:first-child .ptx__rname{color:var(--lime-ink)}
+.ptx--b .ptx__rate:first-child .ptx__rprice{color:var(--ink)}
+.ptx--b .ptx__rate:first-child .ptx__rprice small,.ptx--b .ptx__rate:first-child .ptx__rtext{color:var(--muted)}
+@media(max-width:980px){.ptx__side .ptx__card{position:relative;top:auto}.ptx__fig{order:2}}
+.ptx__fig--wide img{aspect-ratio:4/3;object-position:center 60%}
