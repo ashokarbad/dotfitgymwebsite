@@ -107,7 +107,7 @@ def event_card(ev, act):
     msg = wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"])
     hl = "".join("<li>%s</li>" % esc(h) for h in ev.get("highlights", []))
     return (
-        '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(date)s'
+        '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(wm)s%(date)s'
         '<div class="ev__body">'
         '<p class="ev__tag">%(icon)s%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
         '<h3 class="ev__title">%(name)s%(local)s</h3>'
@@ -118,7 +118,8 @@ def event_card(ev, act):
         # shown once past
         '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
         '</div></article>' % dict(
-            id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
+            id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev),
+            wm=('<svg class="ev__wm" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % build_events.ICONS[act["icon"]]) if act.get("icon") in build_events.ICONS else "", tag=esc(ev.get("tag") or act["short"]),
             sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]),
             local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about='<p class="ev__about">%s</p>' % esc(ev["about"]) if ev.get("about") else "",
             facts=facts, msg=wa_attr(msg), wa=WA, directions=directions, summary=esc(ev.get("summary", "")),
