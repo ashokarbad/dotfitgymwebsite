@@ -6,9 +6,9 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | What | Edit | Then run | Updates |
 |---|---|---|---|
 | Membership plans, add-ons, trial slots | `content/membership.json` | `python3 tools/build_membership.py` | `membership.html`, plan preview on `index.html` |
-| Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | `transformations.html`, preview on `index.html` |
+| Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | Transformations section on `services.html#transformations`, preview on `index.html` |
 | Class timetable | `content/classes.json` | `python3 tools/build_classes.py` | `classes.html`, preview on `index.html` |
-| Team | `content/team.json` | `python3 tools/build_team.py` | `team.html`, preview on `index.html` |
+| Team | `content/team.json` | `python3 tools/build_team.py` | `team.html` (role filters), featured 4 on `index.html`. Placeholder names are hidden and the role is shown instead; missing photos show the role icon |
 | Google reviews | `content/reviews.json` | `python3 tools/build_reviews.py` | "What our members say" on `index.html` |
 | Protein shop products | `content/products.json` + images in `docs/images/products/` | `python3 tools/build_products.py` | shelf on `nutrition.html#shop`, mini shelf on `index.html` |
 | Activity pages: DPL, treks, challenges, community events | `content/activities.json` | `python3 tools/build_activities.py` | `dpl.html`, `trekking.html`, `fitness-challenges.html`, `community-events.html` (generated whole from `activities.html`'s head, menu and footer) |
