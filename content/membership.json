@@ -67,9 +67,9 @@
     },
     {
       "name": "Personal training",
-      "price": "8000",
-      "period": "per month",
-      "text": "One trainer, one plan — added to any membership."
+      "price": "300",
+      "period": "per day",
+      "text": "Your own trainer and plan, on the days you train."
     },
     {
       "name": "Nutrition consultation",

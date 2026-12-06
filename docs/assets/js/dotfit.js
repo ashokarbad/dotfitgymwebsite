@@ -446,6 +446,12 @@ const DOTFIT = {
     }
   }
 
+  /* ── Personal training price card: spotlight follows the cursor ── */
+  if (matchMedia('(hover:hover)').matches) $$('.ptx__card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
   /* ── Team (team.html, home preview): role filters + cursor spotlight ── */
   const tmGrid = $('#teamGrid');
   if (tmGrid) {

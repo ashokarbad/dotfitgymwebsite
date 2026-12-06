@@ -5,6 +5,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 
 | What | Edit | Then run | Updates |
 |---|---|---|---|
+| Personal training (₹300/day, rates, included, steps, FAQs) | `content/personal-training.json` | `python3 tools/build_personal_training.py` | top of `services.html` (#personal-training). Draft wording and empty prices are listed in the file's notes |
 | Membership plans, add-ons, trial slots | `content/membership.json` | `python3 tools/build_membership.py` | `membership.html`, plan preview on `index.html` |
 | Transformations (before/after) | `content/transformations.json` + photos in `docs/images/transformations/` | `python3 tools/build_transformations.py` | Transformations section on `services.html#transformations`, preview on `index.html` |
 | Class timetable | `content/classes.json` | `python3 tools/build_classes.py` | `classes.html`, preview on `index.html` |

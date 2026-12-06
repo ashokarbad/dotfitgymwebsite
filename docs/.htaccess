@@ -8,7 +8,7 @@ RewriteEngine On
 RewriteRule ^about(\.html)?$ /#about [R=301,NE,L]
 RewriteRule ^training(\.html)?$ /services#strength [R=301,NE,L]
 RewriteRule ^group-fitness(\.html)?$ /services#group [R=301,NE,L]
-RewriteRule ^sports-performance(\.html)?$ /services#performance [R=301,NE,L]
+RewriteRule ^sports-performance(\.html)?$ /services#personal-training [R=301,NE,L]
 RewriteRule ^corporate-wellness(\.html)?$ /services#corporate [R=301,NE,L]
 RewriteRule ^sports-wear(\.html)?$ /nutrition#wear [R=301,NE,L]
 RewriteRule ^gallery(\.html)?$ /services#transformations [R=301,NE,L]
