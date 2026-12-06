@@ -22,6 +22,25 @@ const DOTFIT = {
   const $  = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Filter switch without flicker: the grid fades out, the shown/hidden
+     cards are swapped while it is invisible, then it fades back in with the
+     cards rising one after another. Rapid clicks: only the last one runs. */
+  const swapGrid = (grid, change) => {
+    if (reduced) { change(); return; }
+    const tok = grid._tok = (grid._tok || 0) + 1;
+    grid.classList.add('is-swapping');
+    setTimeout(() => {
+      if (grid._tok !== tok) return;
+      change();
+      let k = 0;
+      [...grid.children].forEach(c => { if (c.hidden) return;
+        c.classList.remove('sw-in'); void c.offsetWidth;
+        c.style.animationDelay = Math.min(k++, 8) * 45 + 'ms'; c.classList.add('sw-in'); });
+      grid.classList.remove('is-swapping');
+      setTimeout(() => { if (grid._tok === tok) [...grid.children].forEach(c => { c.classList.remove('sw-in'); c.style.animationDelay = ''; }); }, 1000);
+    }, 180);
+  };
   const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
   /* ── Sticky nav shadow ── */
@@ -436,14 +455,7 @@ const DOTFIT = {
       const b = e.target.closest('[data-team]'); if (!b) return;
       $$('[data-team]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       const g = b.dataset.team;
-      cards.forEach(c => {
-        const show = g === 'all' || c.dataset.group === g;
-        if (show && c.hidden) { c.hidden = false; c.classList.remove('tm-out');
-          if (!reduced) { c.classList.add('tm-in'); setTimeout(() => c.classList.remove('tm-in'), 520); } }
-        else if (!show && !c.hidden) {
-          if (reduced) c.hidden = true;
-          else { c.classList.add('tm-out'); setTimeout(() => { if (c.classList.contains('tm-out')) c.hidden = true; }, 230); } }
-      });
+      swapGrid(tmGrid, () => cards.forEach(c => { c.hidden = !(g === 'all' || c.dataset.group === g); }));
     });
   }
   if (matchMedia('(hover:hover)').matches) $$('.tm').forEach(c => c.addEventListener('pointermove', e => {
@@ -514,7 +526,7 @@ const DOTFIT = {
     const moveInd = () => { const b = $('[aria-pressed="true"]', seg); if (!b || !ind) return;
       ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)'; };
 
-    const apply = () => {
+    const render = () => {
       let any = false;
       cards.forEach(card => {
         const catOk = st.cat === 'all' || card.dataset.cat === st.cat;
@@ -524,18 +536,12 @@ const DOTFIT = {
                            && (st.time === 'all' || b.dataset.batch === st.time);
           b.hidden = !ok; if (ok) has = true;
         });
+        card.hidden = !has;
         any = any || has;
-        if (has && card.hidden) {                       // fade back in
-          card.hidden = false; card.classList.remove('tt-out');
-          if (!reduced) { card.classList.add('tt-in'); setTimeout(() => card.classList.remove('tt-in'), 520); }
-        } else if (!has && !card.hidden) {              // fade out, then hide
-          if (reduced) card.hidden = true;
-          else { card.classList.add('tt-out'); setTimeout(() => { if (card.classList.contains('tt-out')) card.hidden = true; }, 220); }
-        } else if (has) card.classList.remove('tt-out');
       });
       if (empty) empty.hidden = any;
-      moveInd();
     };
+    const apply = instant => { moveInd(); if (instant) render(); else swapGrid(ttGrid, render); };
     const wire = (id, key, attr) => { const box = document.getElementById(id); if (!box) return;
       box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
         $$('[data-' + attr + ']', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -549,7 +555,7 @@ const DOTFIT = {
       st.cat = st.day = st.time = 'all'; apply(); });
     addEventListener('resize', moveInd, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
-    apply();
+    apply(true);
   }
 
   /* ── Trial slot booking (membership.html) ──

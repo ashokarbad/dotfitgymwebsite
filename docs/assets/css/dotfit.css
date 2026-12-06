@@ -2087,3 +2087,8 @@ a.acard__img{display:block;overflow:hidden}
 .tm:not(.has-photo) .tm__media::after{background:linear-gradient(180deg,rgba(18,19,9,0) 72%,#121309 100%)}
 .tm:not(.has-photo) .tm__body{margin-top:0;padding-top:1.1rem}
 .tm__sil{width:72%;filter:drop-shadow(0 -2px 0 rgba(188,214,65,.22)) drop-shadow(0 0 26px rgba(188,214,65,.16))}
+
+/* Filter switch (team + timetable): fade out, swap, rise back in */
+.ttgrid,.tmgrid{transition:opacity .18s ease,transform .18s ease}
+.ttgrid.is-swapping,.tmgrid.is-swapping{opacity:0;transform:translateY(8px)}
+.ttc.sw-in,.tm.sw-in{animation:ttIn .55s cubic-bezier(.16,1,.3,1) both}
