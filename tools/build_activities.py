@@ -136,9 +136,12 @@ def page_main(act, events, acts):
     msg = wa_attr(wa_msg(act["wa_intro"], asks=act["wa_asks"]))
     wa_btn = '<a class="btn btn--ghost" href="#" data-wa data-wa-msg="%s">%s Ask on WhatsApp</a>' % (msg, WA)
     facts = "".join("<li>%s</li>" % esc(f) for f in act["facts"])
-    how = "".join('<div class="tile rv"><span class="tile__n">%02d</span><h3>%s</h3><p>%s</p></div>' % (i + 1, esc(h), esc(t))
+    how = "".join('<li><b>%02d</b><div><h4>%s</h4><p>%s</p></div></li>' % (i + 1, esc(h), esc(t))
                   for i, (h, t) in enumerate(act["how"]))
-    bring = "".join("<li>%s</li>" % esc(b) for b in act["bring"])
+    bring = "".join("<li>%s</li>" % esc(b) for b in act.get("bring", []))
+    gets = "".join("<li>%s</li>" % esc(b) for b in act.get("get", []))
+    extra = ('<div class="awho__col awho__col--get rv"><h3>What you get</h3><ul class="ticks">%s</ul></div>' % gets if gets else "") + \
+            ('<div class="awho__col rv"><h3>What to bring</h3><ul class="ticks">%s</ul></div>' % bring if bring else "")
     faq = "".join('<details class="faq__item rv"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in act["faq"])
     others = "".join(
         '<a class="aother rv" href="%s" style="background-image:linear-gradient(180deg,rgba(11,12,8,.15),rgba(11,12,8,.85)),var(%s),var(--dots)">'
@@ -160,28 +163,27 @@ def page_main(act, events, acts):
 </section>
 
 <nav class="asub" aria-label="On this page"><div class="shell asub__in">
-  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a>%(teams_link)s<a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
+  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a><a href="#how">How it works</a>%(teams_link)s<a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
 </div></nav>
 
-<section class="band evs" id="upcoming" data-ev-up-sec%(up_hidden)s>
-  <div class="shell">
-    <div class="head rv"><p class="eyebrow">Upcoming</p><h2 class="display">What's next.</h2></div>
-    <div class="evlist" data-ev-up>%(up)s</div>
+<section class="band evs ahow" id="how">
+  <div class="shell ahow__grid">
+    <div class="ahow__up" id="upcoming" data-ev-up-sec%(up_hidden)s>
+      <p class="eyebrow rv">Upcoming</p>
+      <div class="evlist" data-ev-up>%(up)s</div>
+    </div>
+    <div class="ahow__steps">
+      <div class="head rv"><p class="eyebrow">How it works</p><h2 class="display">From sign-up<br>to the finish.</h2></div>
+      <ol class="ahow__list rv">%(how)s</ol>
+    </div>
+  </div>
+  <div class="shell awho">
+    <div class="awho__col rv"><h3>Who can join</h3><p>%(who)s</p></div>
+    %(extra)s
   </div>
 </section>
 
 %(teams)s
-<section class="band band--mist" id="how">
-  <div class="shell">
-    <div class="head rv"><p class="eyebrow">How it works</p><h2 class="display">From sign-up<br>to the finish.</h2></div>
-    <div class="tiles">%(how)s</div>
-    <div class="awho">
-      <div class="awho__col rv"><h3>Who can join</h3><p>%(who)s</p></div>
-      <div class="awho__col rv"><h3>What to bring</h3><ul class="ticks">%(bring)s</ul></div>
-    </div>
-  </div>
-</section>
-
 <section class="band evs" id="past">
   <div class="shell">
     <div class="head rv"><p class="eyebrow">Past events</p><h2 class="display">The story so far.</h2>
@@ -220,7 +222,7 @@ def page_main(act, events, acts):
            lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn, ico=ico,
            up="\n".join(event_card(e, act) for e in up), up_hidden="" if up else " hidden",
            next_href="#upcoming" if up else "#past", next_txt="See what's next" if up else "See past events",
-           how=how, who=esc(act["who"]), bring=bring,
+           how=how, who=esc(act["who"]), extra=extra,
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
            short_l1={"dpl": "season", "trekking": "trek", "challenges": "challenge", "community": "event"}.get(act["id"], "event"),
            past="\n".join(event_card(e, act).replace('class="ev rv"', 'class="ev rv is-past"', 1) for e in past), past_hidden=" hidden" if past else "",

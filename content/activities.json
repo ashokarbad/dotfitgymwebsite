@@ -7,7 +7,8 @@
     "Every answer below is written to be true without knowing specifics",
     "(fees, sport, distances). Replace them with the real details when you have them.",
     "img: the CSS image variable used for the page header (see dotfit.css).",
-    "icon: cricket | trek | trophy | people (SVG icons in tools/build_events.py)."
+    "icon: cricket | trek | trophy | people (SVG icons in tools/build_events.py).",
+    "get: optional 'What you get' list (shown instead of 'What to bring' when bring is empty)."
   ],
   "activities": [
     {
@@ -45,11 +46,13 @@
         ]
       ],
       "who": "Dotfit members, whether you play cricket every weekend or haven't held a bat in years. Built for every member, not just the fittest few.",
-      "bring": [
-        "Cricket shoes or sports shoes",
-        "A water bottle",
-        "Your team kit, if your team has one"
+      "get": [
+        "A T-shirt with your team logo",
+        "Snacks on match days",
+        "Lunch",
+        "Trophies for the winners"
       ],
+      "bring": [],
       "faq": [
         [
           "Do I need to be a Dotfit member?",

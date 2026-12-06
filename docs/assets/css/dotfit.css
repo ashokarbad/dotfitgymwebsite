@@ -2458,3 +2458,24 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 @media(max-width:1000px){.dteams__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.dteams__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.dteams__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.dteam__logo{width:76px;height:76px}.dteam__logo svg{width:48px;height:54px}}
+
+/* Activity pages: Upcoming card beside "How it works"; who / what you get below */
+.ahow__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,3.5rem);align-items:start}
+.ahow__grid:has(> .ahow__up[hidden]){grid-template-columns:1fr}
+.ahow__up[hidden]{display:none}
+.ahow__up .eyebrow{margin-bottom:1rem}
+.ahow__up{scroll-margin-top:calc(var(--navh,64px) + 70px)}
+.ahow__steps .head{margin-bottom:1.2rem}
+.ahow__list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.ahow__grid:has(> .ahow__up[hidden]) .ahow__list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ahow__list li{display:flex;gap:.85rem;align-items:flex-start}
+.ahow__list b{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#16170F;color:var(--lime);
+  font-family:var(--f-display);font-size:.76rem;font-weight:800}
+.ahow__list h4{margin:.2rem 0 .25rem;font-family:var(--f-display);font-weight:800;font-size:.92rem;text-transform:uppercase;letter-spacing:.02em}
+.ahow__list p{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.ahow .awho{margin-top:clamp(2rem,4vw,3rem)}
+.awho__col--get{background:linear-gradient(165deg,#1E2014,#0F100A);border-color:transparent;color:#fff}
+.awho__col--get h3{color:var(--lime)}
+.awho__col--get .ticks li{color:rgba(255,255,255,.88)}
+@media(max-width:980px){.ahow__grid{grid-template-columns:1fr}.ahow__grid:has(> .ahow__up[hidden]) .ahow__list{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ahow__grid:has(> .ahow__up[hidden]) .ahow__list{grid-template-columns:1fr}}
