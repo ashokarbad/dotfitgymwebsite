@@ -213,7 +213,7 @@ def page_main(act, events, acts):
 </section>
 
 <nav class="asub" aria-label="On this page"><div class="shell asub__in">
-  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a><a href="#how">How it works</a>%(teams_link)s<a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
+  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a><a href="#how" data-ev-how-link%(how_hidden)s>How it works</a>%(teams_link)s<a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
 </div></nav>
 
 <section class="band evs ahow" id="how">
@@ -270,7 +270,7 @@ def page_main(act, events, acts):
 </section>
 ''' % dict(img=esc(act["img"]), short=esc(act["short"]), eyebrow=esc(act["eyebrow"]), title=act["title"],
            lede=esc(act["lede"]), facts=facts, wa_btn=wa_btn, ico=ico,
-           up="\n".join(event_card(e, act) for e in up), up_hidden="" if up else " hidden",
+           up="\n".join(event_card(e, act) for e in up), up_hidden="" if up else " hidden", how_hidden=" hidden" if up else "",
            next_href="#upcoming" if up else "#past", next_txt="See what's next" if up else "See past events",
            how=how, who=esc(act["who"]), extra=extra,
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),

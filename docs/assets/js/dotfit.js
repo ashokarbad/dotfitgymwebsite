@@ -405,16 +405,20 @@ const DOTFIT = {
     // nothing upcoming: hide the Upcoming section and its menu link, point the header button at Past
     const anyUp = !!$('.ev', evUp);
     $$('[data-ev-up-sec],[data-ev-up-link]').forEach(el => { el.hidden = !anyUp; });
+    // "Upcoming" and "How it works" are the same section: the sub-menu shows one of them
+    $$('[data-ev-how-link]').forEach(el => { el.hidden = anyUp; });
     const nb = $('[data-ev-next-btn]');
     if (nb) { nb.href = anyUp ? '#upcoming' : '#past'; nb.textContent = anyUp ? "See what's next" : 'See past events'; }
     const pastE = $('[data-ev-past-empty]');
     if (pastE) pastE.hidden = !!$('.ev', evPast);
     // sub-nav: highlight the section in view
-    const sub = $$('.asub a');
+    // (only the visible links; #upcoming sits inside #how, so watch #how for whichever of the two is shown)
+    const sub = $$('.asub a').filter(a => !a.hidden);
     if (sub.length && 'IntersectionObserver' in window) {
+      const secOf = a => document.querySelector(a.getAttribute('href') === '#upcoming' ? '#how' : a.getAttribute('href'));
       const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
-        sub.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-      sub.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) io2.observe(sec); });
+        sub.forEach(a => a.classList.toggle('is-on', secOf(a) === e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
+      sub.forEach(a => { const sec = secOf(a); if (sec) io2.observe(sec); });
     }
   }
 
