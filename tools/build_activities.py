@@ -13,7 +13,7 @@ Upcoming/past is re-checked by dotfit.js on every visit (Pune date), so an
 event moves to "Past events" by itself once it's over.
 Also rebuilds the hero pill on index.html (build_events.py). Safe to re-run."""
 import datetime, glob, json, os, re
-from _blocks import CONTENT, SITE, esc, wa_msg, wa_attr
+from _blocks import CONTENT, SITE, esc, wa_msg, wa_attr, _finish_later
 import build_events
 
 ARROW = build_events.ARROW
@@ -196,6 +196,7 @@ def set_meta(html, page, title, desc):
     return html
 
 def main():
+    _finish_later()
     with open(os.path.join(CONTENT, "activities.json"), encoding="utf-8") as fh:
         acts = json.load(fh)["activities"]
     with open(os.path.join(CONTENT, "events.json"), encoding="utf-8") as fh:

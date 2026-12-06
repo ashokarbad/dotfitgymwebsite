@@ -167,3 +167,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import finish_pages; finish_pages.main()   # clean URLs + versioned CSS/JS

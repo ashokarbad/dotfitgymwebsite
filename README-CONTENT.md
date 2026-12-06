@@ -16,9 +16,18 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Facilities (water, washrooms, changing rooms, showers) | `content/facilities.json` | `python3 tools/build_facilities.py` | under "Come and see the floor" on `index.html` and `contact.html` |
 | Licences & certifications | `content/licences.json` | `python3 tools/build_licences.py` | "Licensed & certified" on `nutrition.html` |
 
-After changing `docs/assets/css/dotfit.css` or `docs/assets/js/dotfit.js`, run
-`python3 tools/stamp_assets.py`. It puts a version on the CSS/JS links in every page,
-so phones load the new file instead of an old saved copy.
+Every build script finishes with `tools/finish_pages.py`, which does two things to all pages:
+
+- **Clean URLs.** Links point to `dpl`, `membership#trial` and `./` instead of `dpl.html`,
+  `membership.html#trial` and `index.html`. GitHub Pages serves `dpl.html` for `/dpl` by
+  itself; on GoDaddy/Apache, `docs/.htaccess` does the same and 301-redirects old `.html`
+  addresses to the clean ones. Keep writing `page.html` in HTML and build scripts; the
+  finish step converts the links. (Opening the files straight from disk, with
+  `file://`, won't follow these links. Use a local server that maps `/page` to `page.html`.)
+- **Versioned CSS/JS links** (`dotfit.css?v=…`), so phones load a changed file instead of an
+  old saved copy.
+
+After editing `dotfit.css`, `dotfit.js` or any page by hand, run `python3 tools/finish_pages.py`.
 
 Generated parts sit between `<!-- DOTFIT:NAME BEGIN -->` and `<!-- DOTFIT:NAME END -->`
 markers. Anything outside the markers is safe to edit by hand.

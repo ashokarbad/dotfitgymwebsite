@@ -1,5 +1,5 @@
 """Shared helpers for the Dotfit build scripts: fenced block replacement."""
-import os, re
+import atexit, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "docs")
@@ -9,8 +9,20 @@ def esc(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace('"', "&quot;"))
 
+_finish_registered = False
+
+def _finish_later():
+    """After any build script writes pages, tidy them once on exit:
+    clean URLs and versioned CSS/JS links (tools/finish_pages.py)."""
+    global _finish_registered
+    if not _finish_registered:
+        _finish_registered = True
+        import finish_pages
+        atexit.register(finish_pages.main)
+
 def put(page, name, body):
     """Replace <!-- DOTFIT:name BEGIN --> ... END in docs/page. Returns True if found."""
+    _finish_later()
     path = os.path.join(SITE, page)
     with open(path, encoding="utf-8") as fh:
         html = fh.read()
