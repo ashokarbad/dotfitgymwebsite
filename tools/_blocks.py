@@ -12,13 +12,17 @@ def esc(s):
 _finish_registered = False
 
 def _finish_later():
-    """After any build script writes pages, tidy them once on exit:
-    clean URLs and versioned CSS/JS links (tools/finish_pages.py)."""
+    """After any build script writes pages, on exit: refresh the FAQ
+    (tools/build_faq.py), then tidy every page (tools/finish_pages.py)."""
     global _finish_registered
     if not _finish_registered:
         _finish_registered = True
         import finish_pages
         atexit.register(finish_pages.main)
+        # the contact-page FAQ quotes prices, timings and names from the other
+        # content files: refresh it after any build (atexit runs this first)
+        import build_faq
+        atexit.register(build_faq.main)
 
 def put(page, name, body):
     """Replace <!-- DOTFIT:name BEGIN --> ... END in docs/page. Returns True if found."""

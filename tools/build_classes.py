@@ -166,4 +166,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import build_faq; build_faq.main()          # FAQ quotes class names
     import finish_pages; finish_pages.main()   # clean URLs + versioned CSS/JS

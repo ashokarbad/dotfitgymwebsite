@@ -14,6 +14,7 @@ you never hand-edit repeated markup. Edit the JSON, run the script, commit.
 | Protein shop products | `content/products.json` + images in `docs/images/products/` | `python3 tools/build_products.py` | shelf on `nutrition.html#shop`, mini shelf on `index.html` |
 | Activity pages: DPL, treks, challenges, community events | `content/activities.json` | `python3 tools/build_activities.py` | `dpl.html`, `trekking.html`, `fitness-challenges.html`, `community-events.html` (generated whole from `activities.html`'s head, menu and footer) |
 | Events, upcoming and past, with photo galleries | `content/events.json` + photos in `docs/images/activities/<activity>/<event>/` | `python3 tools/build_activities.py` | the activity pages, and the "Upcoming" pill in the hero on `index.html`. Events move from Upcoming to Past by themselves once their date passes |
+| Site-wide FAQs (Contact page) | `content/faq.json` | `python3 tools/build_faq.py` (also runs after every other build) | `contact.html#faq`. Prices, timings, class names and facilities are filled in from the other content files |
 | Facilities (water, washrooms, changing rooms, showers) | `content/facilities.json` | `python3 tools/build_facilities.py` | under "Come and see the floor" on `index.html` and `contact.html` |
 | Licences & certifications | `content/licences.json` | `python3 tools/build_licences.py` | "Licensed & certified" on `nutrition.html` |
 

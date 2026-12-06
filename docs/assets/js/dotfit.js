@@ -446,6 +446,18 @@ const DOTFIT = {
     }
   }
 
+  /* ── FAQ topics (contact.html): show one topic or all ── */
+  const faqList = $('#faqList');
+  if (faqList) {
+    const box = $('.faqx__chips');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-faq]'); if (!b) return;
+      $$('[data-faq]', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const t = b.dataset.faq;
+      swapGrid(faqList, () => $$('.faqx__group', faqList).forEach(g => { g.hidden = !(t === 'all' || g.dataset.topic === t); }));
+    });
+  }
+
   /* ── Personal training price card: spotlight follows the cursor ── */
   if (matchMedia('(hover:hover)').matches) $$('.ptx__card').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
