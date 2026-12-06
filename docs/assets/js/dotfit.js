@@ -735,4 +735,18 @@ const DOTFIT = {
       wrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     });
   }
+  // Activity page header photo: fade it in (and start the slow zoom) only once
+  // the image has loaded, so it never pops in halfway through the animation.
+  $$('.ahero__bg[data-wait]').forEach(bg => {
+    const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(bg).backgroundImage);
+    const show = () => requestAnimationFrame(() => bg.removeAttribute('data-wait'));
+    if (!m) return show();
+    const img = new Image();
+    let done = false;
+    const go = () => { if (!done) { done = true; show(); } };
+    img.onload = img.onerror = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(go);
+    img.src = m[1];
+    setTimeout(go, 4000);
+  });
+
 })();

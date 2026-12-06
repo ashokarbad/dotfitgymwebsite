@@ -2572,3 +2572,9 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .plan__amt{display:inline-block;transform-origin:left bottom}
 .plx--light .plan__was s{color:rgba(255,255,255,.5)}
 @media(prefers-reduced-motion:reduce){.plan__was s::after,.plan__was span{transition:none}.plan.is-dropped .plan__amt{animation:none}}
+
+/* Activity header photo: hidden until loaded, then fades in and starts the
+   slow zoom together (no mid-animation pop). JS removes [data-wait]. */
+.ahero__bg{transition:opacity .9s ease;will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ahero__bg[data-wait]{opacity:0;animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ahero__bg{transition:none}}

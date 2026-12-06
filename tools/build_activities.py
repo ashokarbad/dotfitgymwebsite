@@ -189,7 +189,8 @@ def page_main(act, events, acts):
     ico = icon(act.get("icon"), "ahero__ico")
     return '''
 <section class="phero phero--act">
-  <div class="ahero__bg" style="background-image:var(%(img)s)" aria-hidden="true"></div>
+  <div class="ahero__bg" style="background-image:var(%(img)s)" data-wait aria-hidden="true"></div>
+  <noscript><style>.ahero__bg[data-wait]{opacity:1;animation-play-state:running}</style></noscript>
   <div class="shell phero__in">
     <p class="crumb"><a href="index.html">Home</a> · <a href="activities.html">Activities</a> · %(short)s</p>
     <p class="eyebrow ahero__eb">%(ico)s%(eyebrow)s</p>
@@ -276,6 +277,16 @@ def set_meta(html, page, title, desc):
     html = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, html, count=1)
     return html
 
+def preload_hero(html, css, var):
+    """Fetch the header photo early (high priority) so it is ready to fade in."""
+    html = re.sub(r'\n<link rel="preload" as="image" [^>]*data-hero>', "", html)
+    m = re.search(r"%s:url\('([^']+)'\)" % re.escape(var), css)
+    if not m:
+        return html
+    return re.sub(r'(<link rel="stylesheet" href="assets/css/dotfit\.css[^"]*">)',
+                  lambda k: k.group(1) + '\n<link rel="preload" as="image" href="%s" fetchpriority="high" data-hero>' % m.group(1),
+                  html, count=1)
+
 def main():
     _finish_later()
     with open(os.path.join(CONTENT, "activities.json"), encoding="utf-8") as fh:
@@ -291,8 +302,11 @@ def main():
     head, rest = tpl.split('<main id="main">', 1)
     _, tail = rest.split("</main>", 1)
     tail = tail.replace('href="#activities"', 'href="activities.html"')
+    with open(os.path.join(SITE, "assets", "css", "dotfit.css"), encoding="utf-8") as fh:
+        css = fh.read()
     for a in acts:
         html = set_meta(head, a["page"], "%s | Dotfit Fitness, Baner, Pune" % a["name"], a["meta"])
+        html = preload_hero(html, css, a["img"])
         html += '<main id="main">\n' + page_main(a, events, acts) + "\n</main>" + tail
         with open(os.path.join(SITE, a["page"]), "w", encoding="utf-8") as fh:
             fh.write(html)
