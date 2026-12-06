@@ -407,7 +407,7 @@ const DOTFIT = {
 
   /* ── Hero "Upcoming" event pill (index.html, content/events.json) ──
      Shows the next event that hasn't finished (Pune date) with a live
-     countdown; past events hide themselves. Tap opens the details. */
+     countdown; past events hide themselves. Tapping it opens the event's page. */
   const evps = $$('[data-event]');
   if (evps.length) {
     const ymdPune = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
@@ -419,12 +419,6 @@ const DOTFIT = {
       const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
       $$('[data-event-count]', next).forEach(el => { el.textContent = label; });
       next.hidden = false;
-      const pill = $('.evp__pill', next), panel = $('.evp__panel', next);
-      const set = open => { pill.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
-      pill.addEventListener('click', () => set(panel.hidden));
-      $('.evp__close', next).addEventListener('click', () => { set(false); pill.focus(); });
-      document.addEventListener('click', e => { if (!panel.hidden && !next.contains(e.target)) set(false); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); pill.focus(); } });
     }
   }
 

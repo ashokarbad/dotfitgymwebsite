@@ -26,30 +26,20 @@ def when(e):
     return s + (" · " + e["time"] if e.get("time") else "")
 
 def event(e, i):
+    """The pill is a plain link straight to the event on its activity page."""
     a = d(e["start"])
-    facts = "".join('<li>%s</li>' % esc(f) for f in e.get("facts", [])[:4])
-    venue = '<p class="evp__venue">%s</p>' % esc(e["venue"]) if e.get("venue") else ""
-    sample = ('<p class="evp__sample">Sample event: dates and details to be confirmed.</p>' if e.get("sample") else "")
-    pid = "evp-" + esc(e["id"])
     return (
         '<div class="evp" data-event data-start="%(start)s" data-end="%(end)s" hidden>'
-        '<button type="button" class="evp__pill" aria-expanded="false" aria-controls="%(pid)s">'
+        '<a class="evp__pill" href="%(link)s" aria-label="Upcoming: %(name)s, %(when)s. See details">'
         '<span class="evp__dot" aria-hidden="true"></span>'
         '<span class="evp__up">Upcoming</span>'
         '<b class="evp__name">%(short)s</b>'
         '<span class="evp__date">%(date)s</span>'
-        '<span class="evp__count" data-event-count></span>%(arrow)s</button>'
-        '<div class="evp__panel" id="%(pid)s" role="region" aria-label="%(name)s" hidden>'
-        '<p class="evp__tag">%(tag)s</p><h2 class="evp__title">%(name)s</h2>'
-        '<p class="evp__when"><span>%(when)s</span><b data-event-count></b></p>%(venue)s'
-        '<p class="evp__about">%(about)s</p><ul class="evp__facts">%(facts)s</ul>%(sample)s'
-        '<div class="evp__btns"><a class="btn btn--primary btn--sm evp__go" href="%(link)s">View %(short)s %(arrow)s</a></div>'
-        '<button type="button" class="evp__close" aria-label="Close">×</button>'
-        '</div></div>' % dict(
-            start=esc(e["start"]), end=esc(e.get("end") or e["start"]), pid=pid,
+        '<span class="evp__count" data-event-count></span>%(arrow)s</a>'
+        '</div>' % dict(
+            start=esc(e["start"]), end=esc(e.get("end") or e["start"]),
             short=esc(e.get("short") or e["name"]), date=esc(a.strftime("%-d %b")), arrow=ARROW,
-            name=esc(e["name"]), tag=esc(e.get("tag", "")), when=esc(when(e)), venue=venue,
-            about=esc(e.get("about", "")), facts=facts, sample=sample,
+            name=esc(e["name"]), when=esc(when(e)),
             link=esc(e.get("link") or "activities.html")))
 
 def main():
@@ -57,7 +47,7 @@ def main():
         events = json.load(fh)["events"]
     with open(os.path.join(CONTENT, "activities.json"), encoding="utf-8") as fh:
         pages = {a["id"]: a["page"] for a in json.load(fh)["activities"]}
-    for e in events:   # "Full details" goes to the event's own activity page
+    for e in events:   # the pill links to the event on its own activity page
         e.setdefault("link", pages.get(e.get("activity"), "activities.html") + "#ev-" + e["id"])
     events.sort(key=lambda e: e["start"])
     today = datetime.date.today()
