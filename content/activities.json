@@ -79,12 +79,12 @@
     {
       "id": "trekking",
       "page": "trekking.html",
-      "name": "Weekend treks",
+      "name": "Monsoon treks",
       "short": "Treks",
-      "eyebrow": "Weekend treks",
+      "eyebrow": "Monsoon treks",
       "title": "Out of the gym.<br>Up the hill.",
       "lede": "Trainer-led treks in the hills around Pune. The clearest test of the work you do indoors, and the fastest way to get to know the people you train with.",
-      "meta": "Trainer-led weekend treks with Dotfit Fitness, Baner, Pune. Upcoming trek dates, difficulty, what to bring, past treks and photos.",
+      "meta": "Trainer-led monsoon treks with Dotfit Fitness, Baner, Pune. Upcoming trek dates, difficulty, what to bring, past treks and photos.",
       "img": "--img-trek",
       "facts": [
         "Open to all fitness levels",
@@ -136,7 +136,7 @@
           "Each trek's cost, and what it covers, is announced with the date."
         ]
       ],
-      "wa_intro": "I'd like to join the next *Dotfit weekend trek*.",
+      "wa_intro": "I'd like to join the next *Dotfit monsoon trek*.",
       "wa_asks": [
         "Date and destination",
         "Difficulty level",
