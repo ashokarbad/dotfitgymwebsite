@@ -3,16 +3,16 @@
     "Bollywood dance section on services.html (#bollywood).",
     "Edit this file, then run: python3 tools/build_programs.py",
     "Days and times come from the Bollywood class in content/classes.json (currently a SAMPLE: Mon/Wed/Fri 8-9 PM).",
-    "Prices are empty, so the card shows 'Ask for price'. Fill day_price and the rates when you have them.",
-    "Add teacher (photo, name, role) like yoga.json when you have the instructor's photo."
+    "Add teacher (photo, name, role) like yoga.json when you have the instructor's photo.",
+    "PRICES ARE PLACEHOLDERS (Rs 1,800 / Rs 4,800), set as a guide. Replace with the real fees."
   ],
   "block": "BOLLYWOOD",
   "flip": false,
   "eyebrow": "Bollywood dance",
   "title": "Dance it out,<br>Bollywood style.",
   "lede": "A high-energy dance workout to Bollywood hits: easy routines, a full-body sweat, and you'll leave smiling.",
-  "day_price": "",
-  "day_period": "per month",
+  "day_price": "1800",
+  "day_period": "for 1 month",
   "day_text": "Three evening classes a week. No dance experience needed.",
   "session_length": "",
   "card_tag": "Bollywood dance",
@@ -22,12 +22,12 @@
   "rates": [
     {
       "name": "1 month",
-      "price": "",
-      "period": "per month"
+      "price": "1800",
+      "period": "for 1 month"
     },
     {
       "name": "3 months",
-      "price": "",
+      "price": "4800",
       "period": "for 3 months"
     }
   ],

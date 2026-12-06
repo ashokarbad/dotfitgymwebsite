@@ -2376,3 +2376,13 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .ptx__teacher figcaption b{display:block;font-size:.85rem;color:#fff}
 .ptx__price--ask b{font-size:1.9rem!important;color:var(--lime)!important;letter-spacing:0}
 @media(max-width:420px){.ptx__when--t{grid-template-columns:1fr;justify-items:start}.ptx__teacher{justify-items:start;text-align:left}}
+/* bigger yoga teacher photo in the timings box */
+.ptx__when--t{grid-template-columns:auto 1fr;gap:1.6rem;padding:1.1rem 1.5rem 1.1rem 1.1rem}
+.ptx__teacher img{width:200px;height:250px;border-radius:18px}
+.ptx__teacher figcaption{max-width:200px;font-size:.8rem}
+@media(max-width:600px){
+  .ptx__when--t{grid-template-columns:1fr;justify-items:stretch;padding:1rem}
+  .ptx__teacher{justify-items:center;text-align:center}
+  .ptx__teacher img{width:100%;height:auto;aspect-ratio:4/5;max-width:320px}
+  .ptx__teacher figcaption{max-width:none}
+}
