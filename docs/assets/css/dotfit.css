@@ -2554,3 +2554,6 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 @media(max-width:700px){.evlist[data-ev-up] .ev:first-child{grid-template-columns:1fr;padding:1.4rem;gap:1.1rem}
   .evlist[data-ev-up] .ev:first-child .ev__date b{font-size:1.6rem}.evlist[data-ev-up] .ev:first-child .ev__btns{padding-top:1.3rem}
   .evlist[data-ev-up] .ev:first-child .ev__wm{width:180px;height:180px}}
+/* watermark only on the next upcoming card; never part of the card grid */
+.ev__wm{display:none}
+.evlist[data-ev-up] .ev:first-child .ev__wm{display:block;position:absolute}
