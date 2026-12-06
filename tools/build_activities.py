@@ -90,6 +90,45 @@ def event_card(ev, act):
             facts=facts, msg=wa_attr(msg), wa=WA, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
+SHIELD = ('<svg viewBox="0 0 64 72" aria-hidden="true"><path class="sh" d="M32 3 6 12v20c0 17 11 30 26 37 15-7 26-20 26-37V12z"/>'
+          '<path class="sh2" d="M32 10 13 17v15c0 13 8 23 19 29 11-6 19-16 19-29V17z"/>'
+          '<text x="32" y="44" text-anchor="middle">%s</text></svg>')
+
+def teams_section(act):
+    """'The 10 teams' block for the DPL page (content/dpl-teams.json)."""
+    if act["id"] != "dpl":
+        return ""
+    path = os.path.join(CONTENT, "dpl-teams.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        t = json.load(fh)
+    teams = t.get("teams", [])
+    if not teams:
+        return ""
+    cards = []
+    for i, tm in enumerate(teams):
+        name = (tm.get("name") or "").strip()
+        logo = (tm.get("logo") or "").strip()
+        has_logo = bool(logo) and os.path.exists(os.path.join(SITE, logo))
+        art = ('<img src="%s" alt="%s logo" loading="lazy" decoding="async">' % (esc(logo), esc(name or "Team %d" % (i + 1)))
+               if has_logo else SHIELD % (i + 1))
+        cards.append('<li class="dteam rv%s" style="--i:%d"><div class="dteam__logo">%s</div><p class="dteam__name">%s</p>%s</li>' % (
+            "" if name else " dteam--tbc", i % 5, art, esc(name or "Team %d" % (i + 1)),
+            '<p class="dteam__cap">Captain: %s</p>' % esc(tm["captain"]) if tm.get("captain") else ""))
+    pending = sum(1 for tm in teams if not (tm.get("name") or "").strip())
+    note = '<p class="dteams__note">Team names and logos for %s will be added soon.</p>' % esc(t.get("season", "this season")) if pending else ""
+    return '''
+<section class="band dteams" id="teams">
+  <div class="shell">
+    <div class="head rv"><p class="eyebrow">%(season)s</p><h2 class="display">The %(n)s teams.</h2>
+      <p class="lede">Every DPL side is made up of Dotfit members. Find your team, then come and play.</p></div>
+    <ul class="dteams__grid">%(cards)s</ul>
+    %(note)s
+  </div>
+</section>
+''' % {"season": esc(t.get("season", "")), "n": {10: "10"}.get(len(teams), str(len(teams))), "cards": "".join(cards), "note": note}
+
 def page_main(act, events, acts):
     mine = [e for e in events if e.get("activity") == act["id"]]
     up = sorted([e for e in mine if d(e.get("end") or e["start"]) >= TODAY], key=lambda e: e["start"])
@@ -121,7 +160,7 @@ def page_main(act, events, acts):
 </section>
 
 <nav class="asub" aria-label="On this page"><div class="shell asub__in">
-  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a><a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
+  <a href="#upcoming" data-ev-up-link%(up_hidden)s>Upcoming</a>%(teams_link)s<a href="#how">How it works</a><a href="#past">Past events &amp; photos</a><a href="#faq">FAQs</a>
 </div></nav>
 
 <section class="band evs" id="upcoming" data-ev-up-sec%(up_hidden)s>
@@ -131,6 +170,7 @@ def page_main(act, events, acts):
   </div>
 </section>
 
+%(teams)s
 <section class="band band--mist" id="how">
   <div class="shell">
     <div class="head rv"><p class="eyebrow">How it works</p><h2 class="display">From sign-up<br>to the finish.</h2></div>
@@ -184,7 +224,7 @@ def page_main(act, events, acts):
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
            short_l1={"dpl": "season", "trekking": "trek", "challenges": "challenge", "community": "event"}.get(act["id"], "event"),
            past="\n".join(event_card(e, act).replace('class="ev rv"', 'class="ev rv is-past"', 1) for e in past), past_hidden=" hidden" if past else "",
-           faq=faq, others=others)
+           faq=faq, others=others, teams=teams_section(act), teams_link='<a href="#teams">Teams</a>' if act["id"] == "dpl" else "")
 
 def set_meta(html, page, title, desc):
     url = "https://dotfitfitness.in/" + page
