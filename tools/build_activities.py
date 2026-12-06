@@ -110,14 +110,14 @@ def event_card(ev, act):
         '<h3 class="ev__title">%(name)s%(local)s</h3>'
         '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
         # shown while upcoming
-        '<div class="ev__up"><p class="ev__about">%(about)s</p><ul class="ev__facts">%(facts)s</ul>'
+        '<div class="ev__up">%(about)s<ul class="ev__facts">%(facts)s</ul>'
         '<div class="btnrow ev__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a>%(directions)s</div></div>'
         # shown once past
         '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
         '</div></article>' % dict(
             id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
             sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]),
-            local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
+            local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about='<p class="ev__about">%s</p>' % esc(ev["about"]) if ev.get("about") else "",
             facts=facts, msg=wa_attr(msg), wa=WA, directions=directions, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
