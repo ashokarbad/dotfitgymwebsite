@@ -2243,3 +2243,4 @@ a.acard__img{display:block;overflow:hidden}
              linear-gradient(0deg,rgba(11,12,8,.9),transparent 45%)}
 a.acard__img[href="trekking.html"],a.acard__img[href="trekking"]{background-position:center 40%}
 @media(prefers-reduced-motion:reduce){.ahero__bg{animation:none}}
+a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]{background-position:center 30%}
