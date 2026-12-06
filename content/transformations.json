@@ -1,39 +1,95 @@
 {
-  "_readme": "Edit this file, then run: python3 tools/build_transformations.py — it rewrites transformations.html and the preview on index.html. Put photos in docs/images/transformations/. Only entries with \"consent\": true are published: get the member's written OK before adding their photos or name. Entries with \"sample\": true show a SAMPLE badge — delete them once real stories are in.",
-
+  "_readme": "Edit this file, then run: python3 tools/build_transformations.py. It fills the Transformations section on services.html and the first 3 on index.html. Photos go in docs/images/transformations/ (before and after, same pose). Only entries with \"consent\": true are published: get the member's written OK before adding their photo or name. The 9 entries marked \"sample\": true are EXAMPLES, not real members: they show a SAMPLE badge. Replace each with a real member's result (and add \"quote\" if they give one), then delete \"sample\".",
   "items": [
     {
       "sample": true,
       "consent": true,
-      "name": "[Member name]",
-      "result": "−[X] kg",
-      "duration": "[X] weeks",
-      "program": "Personal training + nutrition",
-      "quote": "[One or two lines in the member's own words.]",
+      "name": "Dotfit member",
+      "result": "Lost 10 kg",
+      "duration": "4 months",
+      "program": "Personal training + diet plan",
       "before": "images/transformations/member-1-before.jpg",
       "after": "images/transformations/member-1-after.jpg"
     },
     {
       "sample": true,
       "consent": true,
-      "name": "[Member name]",
-      "result": "+[X] kg deadlift",
-      "duration": "[X] months",
-      "program": "Weight training",
-      "quote": "[One or two lines in the member's own words.]",
+      "name": "Dotfit member",
+      "result": "Deadlift up by 40 kg",
+      "duration": "6 months",
+      "program": "Strength training",
       "before": "images/transformations/member-2-before.jpg",
       "after": "images/transformations/member-2-after.jpg"
     },
     {
       "sample": true,
       "consent": true,
-      "name": "[Member name]",
-      "result": "−[X] cm waist",
-      "duration": "[X] weeks",
+      "name": "Dotfit member",
+      "result": "Waist down by 8 cm",
+      "duration": "3 months",
       "program": "HIIT + group classes",
-      "quote": "[One or two lines in the member's own words.]",
       "before": "images/transformations/member-3-before.jpg",
       "after": "images/transformations/member-3-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "Lost 15 kg",
+      "duration": "6 months",
+      "program": "Weight loss program",
+      "before": "images/transformations/member-4-before.jpg",
+      "after": "images/transformations/member-4-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "First pull-up",
+      "duration": "2 months",
+      "program": "Functional training",
+      "before": "images/transformations/member-5-before.jpg",
+      "after": "images/transformations/member-5-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "Lost 6 kg",
+      "duration": "3 months",
+      "program": "Zumba + diet plan",
+      "before": "images/transformations/member-6-before.jpg",
+      "after": "images/transformations/member-6-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "Gained 5 kg of muscle",
+      "duration": "5 months",
+      "program": "Strength training + nutrition",
+      "before": "images/transformations/member-7-before.jpg",
+      "after": "images/transformations/member-7-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "Ran 10 km non-stop",
+      "duration": "4 months",
+      "program": "Cycling + HIIT",
+      "before": "images/transformations/member-8-before.jpg",
+      "after": "images/transformations/member-8-after.jpg"
+    },
+    {
+      "sample": true,
+      "consent": true,
+      "name": "Dotfit member",
+      "result": "Lost 8 kg",
+      "duration": "3 months",
+      "program": "Bollywood dance + diet plan",
+      "before": "images/transformations/member-9-before.jpg",
+      "after": "images/transformations/member-9-after.jpg"
     }
   ]
 }
