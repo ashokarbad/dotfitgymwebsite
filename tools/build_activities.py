@@ -80,12 +80,27 @@ def fact_icon(f):
             return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % path
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>'
 
+def venue_map(up):
+    """Small Google map of the next upcoming event's venue (venue_embed)."""
+    ev = next((e for e in up if e.get("venue_embed")), None)
+    if not ev:
+        return ""
+    from urllib.parse import quote_plus
+    return ('<div class="ev-map rv"><div class="ev-map__head"><p><b>Venue</b> %s</p>%s</div>'
+            '<iframe title="Map: %s" src="https://www.google.com/maps?q=%s&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' % (
+        esc(ev["venue"]), '<a href="%s" target="_blank" rel="noopener">Open in Google Maps →</a>' % esc(ev["venue_map"]) if ev.get("venue_map") else "",
+        esc(ev["venue"]), quote_plus(ev["venue_embed"])))
+
 def event_card(ev, act):
     end = ev.get("end") or ev["start"]
     sample = '<span class="ev__sample">Sample</span>' if ev.get("sample") else ""
     facts = "".join('<li class="%s" style="--k:%d">%s<span>%s</span></li>' % (
         "is-key" if "₹" in f or "entry" in f.lower() else "", k, fact_icon(f), esc(f)) for k, f in enumerate(ev.get("facts", [])[:4]))
-    venue = '<span>%s</span>' % esc(ev["venue"]) if ev.get("venue") else ""
+    PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+    venue = ('<span class="ev__venue">%s%s</span>' % (PIN, ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(ev["venue_map"]), esc(ev["venue"])))
+             if ev.get("venue_map") else esc(ev["venue"]))) if ev.get("venue") else ""
+    directions = ('<a class="btn btn--ghost btn--sm ev__dir" href="%s" target="_blank" rel="noopener">%s Get directions</a>' % (esc(ev["venue_map"]), PIN)
+                  if ev.get("venue_map") else "")
     msg = wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"])
     hl = "".join("<li>%s</li>" % esc(h) for h in ev.get("highlights", []))
     return (
@@ -96,14 +111,14 @@ def event_card(ev, act):
         '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
         # shown while upcoming
         '<div class="ev__up"><p class="ev__about">%(about)s</p><ul class="ev__facts">%(facts)s</ul>'
-        '<div class="btnrow ev__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a></div></div>'
+        '<div class="btnrow ev__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a>%(directions)s</div></div>'
         # shown once past
         '<div class="ev__past"><p class="ev__about">%(summary)s</p>%(hl)s%(gal)s</div>'
         '</div></article>' % dict(
             id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev), tag=esc(ev.get("tag") or act["short"]),
             sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]),
             local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about=esc(ev.get("about", "")),
-            facts=facts, msg=wa_attr(msg), wa=WA, summary=esc(ev.get("summary", "")),
+            facts=facts, msg=wa_attr(msg), wa=WA, directions=directions, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
 SHIELD = ('<svg viewBox="0 0 64 72" aria-hidden="true"><path class="sh" d="M32 3 6 12v20c0 17 11 30 26 37 15-7 26-20 26-37V12z"/>'
@@ -190,6 +205,7 @@ def page_main(act, events, acts):
     <div class="ahow__up" id="upcoming" data-ev-up-sec%(up_hidden)s>
       <p class="eyebrow rv">Upcoming</p>
       <div class="evlist" data-ev-up>%(up)s</div>
+      %(venue_map)s
     </div>
     <div class="ahow__steps">
       <div class="head rv"><p class="eyebrow">How it works</p><h2 class="display">From sign-up<br>to the finish.</h2></div>
@@ -245,7 +261,7 @@ def page_main(act, events, acts):
            short_l={"dpl": "seasons", "trekking": "treks", "challenges": "challenges", "community": "events"}.get(act["id"], "events"),
            short_l1={"dpl": "season", "trekking": "trek", "challenges": "challenge", "community": "event"}.get(act["id"], "event"),
            past="\n".join(event_card(e, act).replace('class="ev rv"', 'class="ev rv is-past"', 1) for e in past), past_hidden=" hidden" if past else "",
-           faq=faq, others=others, teams=teams_section(act), teams_link='<a href="#teams">Teams</a>' if act["id"] == "dpl" else "")
+           faq=faq, others=others, teams=teams_section(act), venue_map=venue_map(up), teams_link='<a href="#teams">Teams</a>' if act["id"] == "dpl" else "")
 
 def set_meta(html, page, title, desc):
     url = "https://dotfitfitness.in/" + page

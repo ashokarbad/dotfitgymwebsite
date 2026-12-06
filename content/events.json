@@ -17,7 +17,8 @@
     "in it becomes the gallery, in file-name order. Or a list of",
     "{\"src\": \"images/...jpg\", \"alt\": \"...\"} for captions.",
     "sample: true marks a placeholder - shown with a 'Sample' label. Delete the",
-    "line (or the whole entry) once you have the real details."
+    "line (or the whole entry) once you have the real details.",
+    "venue_map: Google Maps link for the venue (adds Get directions). venue_embed: place name to show a small map under the card."
   ],
   "events": [
     {
@@ -29,7 +30,9 @@
       "start": "2026-12-20",
       "end": "2026-12-20",
       "time": "7:00 AM",
-      "venue": "",
+      "venue": "4 Lions Turf, Pimple Nilakh",
+      "venue_map": "https://www.google.com/maps/place/4+lions+turf+pimple+nilakh/data=!4m2!3m1!1s0x3bc2bfb10c7c8da9:0x70c342b68763bd4c",
+      "venue_embed": "4 Lions Turf, Pimple Nilakh, Pune",
       "about": "Season 14 of Dotfit's cricket league: 10 teams of members, a season of fixtures and the trophy at the end.",
       "facts": [
         "10 teams",
