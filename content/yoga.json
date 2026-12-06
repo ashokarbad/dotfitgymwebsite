@@ -1,0 +1,63 @@
+{
+  "_readme": [
+    "Yoga section on services.html (#yoga), from the Iyengar Yoga poster.",
+    "Edit this file, then run: python3 tools/build_programs.py",
+    "Confirmed from the poster: Iyengar Yoga, Tue/Thu/Sat 10-11 AM, Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
+    "flip: true puts the price card on the left and the information on the right.",
+    "class_id: the timetable class (content/classes.json) whose days and times are shown, so both always match.",
+    "teacher: photo, name (leave empty until confirmed) and role, shown in the timings box."
+  ],
+  "block": "YOGA",
+  "eyebrow": "Yoga",
+  "title": "Unwind. Align.<br>Thrive.",
+  "lede": "Iyengar Yoga at Dotfit: careful alignment and steady breath, with every pose built step by step for your level.",
+  "day_price": "2000",
+  "day_period": "for 1 month",
+  "day_text": "Three morning classes a week, Tuesday, Thursday and Saturday.",
+  "session_length": "",
+  "instructor": "",
+  "card_tag": "Iyengar Yoga",
+  "card_points": [],
+  "cta_label": "Join the yoga batch",
+  "call": "9527237213",
+  "rates": [
+    {
+      "name": "1 month",
+      "price": "2000",
+      "period": "for 1 month",
+      "text": "Three mornings a week for a month."
+    },
+    {
+      "name": "3 months",
+      "price": "4500",
+      "period": "for 3 months",
+      "text": "Save ₹1,500 compared with paying month by month."
+    }
+  ],
+  "included": [
+    "Iyengar Yoga, focused on alignment",
+    "Three classes a week",
+    "Breathing and relaxation",
+    "Posture, flexibility and balance"
+  ],
+  "steps": [],
+  "for": [
+    "Complete beginners",
+    "Stiff backs and shoulders",
+    "Calmer mind, better sleep",
+    "Rest days for lifters"
+  ],
+  "wa_intro": "I'd like to join the *Iyengar Yoga* batch (Tue, Thu, Sat, 10–11 AM).",
+  "wa_asks": [
+    "Start date",
+    "Package: 1 month (Rs 2,000) or 3 months (Rs 4,500)",
+    "What to bring"
+  ],
+  "flip": true,
+  "class_id": "yoga",
+  "teacher": {
+    "photo": "images/yoga-teacher.jpg",
+    "name": "",
+    "role": "Your Iyengar Yoga teacher"
+  }
+}

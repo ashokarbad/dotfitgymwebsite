@@ -1,0 +1,70 @@
+{
+  "_readme": [
+    "Personal training section at the top of services.html (#personal-training).",
+    "Edit this file, then run: python3 tools/build_programs.py",
+    "",
+    "Confirmed: the day rate (300 per day).",
+    "Everything else is a DRAFT for you to check and complete:",
+    "  - rates: an empty \"price\" shows 'Ask for price'. Delete a rate you don't offer.",
+    "  - session_length: e.g. \"60 minutes\". Leave empty to hide it.",
+    "Prices are plain numbers: \"300\" shows as Rs 300 with the rupee sign.",
+    "flip: true puts the price card on the left and the information on the right."
+  ],
+  "block": "PERSONAL-TRAINING",
+  "eyebrow": "Personal training",
+  "title": "Your trainer.<br>Your plan.",
+  "lede": "One-on-one coaching on the gym floor, with a plan written around your goal.",
+  "day_price": "300",
+  "day_period": "per day",
+  "day_text": "One session with your personal trainer, on the days you train.",
+  "session_length": "",
+  "card_tag": "Personal training",
+  "card_points": [],
+  "cta_label": "Book personal training",
+  "rates": [
+    {
+      "name": "Day rate",
+      "price": "300",
+      "period": "per day",
+      "text": "Train with your personal trainer, one day at a time."
+    },
+    {
+      "name": "Monthly",
+      "price": "",
+      "period": "per month",
+      "text": "The same trainer through the month, on a fixed schedule."
+    },
+    {
+      "name": "Session pack",
+      "price": "",
+      "period": "",
+      "text": "A set number of sessions to use at your own pace."
+    },
+    {
+      "name": "Online personal training",
+      "price": "5000",
+      "period": "per month",
+      "text": "Your program, check-ins and tracking, wherever you are."
+    }
+  ],
+  "included": [
+    "A first assessment and a plan written for you",
+    "Every session supervised by your trainer",
+    "Form corrected as you lift",
+    "Progress tracked: weights and measurements"
+  ],
+  "steps": [],
+  "for": [
+    "First time in a gym",
+    "Weight loss",
+    "Strength and muscle",
+    "Getting back after a break"
+  ],
+  "wa_intro": "I'd like to start *personal training* at Dotfit (Rs 300 per day).",
+  "wa_asks": [
+    "Trainer availability",
+    "Timings that suit me",
+    "How to get started"
+  ],
+  "flip": false
+}

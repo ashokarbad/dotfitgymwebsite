@@ -1,0 +1,132 @@
+{
+  "_readme": [
+    "Events for the activity pages (dpl.html, trekking.html, fitness-challenges.html,",
+    "community-events.html) and the 'Upcoming' pill in the home page hero.",
+    "Edit this file, then run: python3 tools/build_activities.py (it also rebuilds the pill).",
+    "",
+    "activity: dpl | trekking | challenges | community (ids in content/activities.json).",
+    "start / end: YYYY-MM-DD (end optional for one-day events). time, venue: optional.",
+    "Upcoming vs past is decided by date (Pune), on every page load: when an event's",
+    "end date passes it moves from 'Upcoming' to 'Past events' by itself, and the hero",
+    "pill moves on to the next event. No rebuild needed.",
+    "",
+    "name_local: optional second line under the name, e.g. the Marathi name.",
+    "short: name used in the hero pill. facts: up to 4 short tags.",
+    "summary / highlights: shown once the event is past (results, winners, numbers).",
+    "photos: a folder, e.g. \"images/activities/dpl/season-2\" - every .jpg/.jpeg/.png",
+    "in it becomes the gallery, in file-name order. Or a list of",
+    "{\"src\": \"images/...jpg\", \"alt\": \"...\"} for captions.",
+    "sample: true marks a placeholder - shown with a 'Sample' label. Delete the",
+    "line (or the whole entry) once you have the real details.",
+    "venue_map: Google Maps link for the venue (adds Get directions). venue_embed: place name to show a small map under the card."
+  ],
+  "events": [
+    {
+      "id": "dpl-season-14",
+      "name": "DPL Season 14",
+      "short": "DPL Season 14",
+      "tag": "Dotfit Premier League · Cricket",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "time": "7:00 AM",
+      "venue": "4 Lions Turf, Pimple Nilakh",
+      "venue_map": "https://www.google.com/maps/place/4+lions+turf+pimple+nilakh/data=!4m2!3m1!1s0x3bc2bfb10c7c8da9:0x70c342b68763bd4c",
+      "venue_embed": "4 Lions Turf, Pimple Nilakh, Pune",
+      "about": "",
+      "facts": [
+        "10 teams",
+        "Entry ₹1,200",
+        "Open to Dotfit members"
+      ],
+      "activity": "dpl"
+    },
+    {
+      "id": "new-year-transformation",
+      "activity": "challenges",
+      "sample": true,
+      "name": "New Year transformation challenge",
+      "short": "Transformation challenge",
+      "tag": "Fitness challenge",
+      "start": "2027-01-05",
+      "end": "2027-02-28",
+      "time": "",
+      "venue": "",
+      "about": "Eight weeks, a recorded starting point and a trainer keeping you to the target.",
+      "facts": [
+        "8 weeks",
+        "Start and end check-ins",
+        "Nutritionist support"
+      ]
+    },
+    {
+      "id": "dpl-season-13",
+      "activity": "dpl",
+      "sample": true,
+      "name": "DPL Season 13",
+      "tag": "Dotfit Premier League · Cricket",
+      "start": "2026-03-14",
+      "end": "2026-04-12",
+      "summary": "Sample entry. Add Season 13's champions, the final result and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/dpl/season-13"
+    },
+    {
+      "id": "consistency-challenge-2026",
+      "activity": "challenges",
+      "sample": true,
+      "name": "30-day consistency challenge",
+      "tag": "Fitness challenge",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "summary": "Sample entry. Add how many members took part, the results and the photos here.",
+      "highlights": [],
+      "photos": "images/activities/challenges/consistency-2026"
+    },
+    {
+      "id": "harishchandragad-2026-12",
+      "activity": "trekking",
+      "name": "Harishchandra gad",
+      "name_local": "हरिश्चंद्र गड 🚩",
+      "short": "Harishchandra gad trek",
+      "tag": "Winter trek",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "summary": "The Dotfit trek group made it to the top of Harishchandra gad. The trek poster and a photo from the summit below.",
+      "highlights": [
+        "Harishchandra gad, Sahyadri"
+      ],
+      "photos": [
+        {
+          "src": "images/activities/trekking/harishchandragad-2026-12/00-poster.jpg",
+          "alt": "Dotfit Fitness Winter Trek poster: Harishchandra Gad, 5th December"
+        },
+        {
+          "src": "images/activities/trekking/harishchandragad-2026-12/01.jpg",
+          "alt": "The Dotfit trek group at the top of Harishchandra gad, with the saffron flag"
+        }
+      ]
+    },
+    {
+      "id": "fitness-ki-dandiya-2026",
+      "activity": "community",
+      "name": "Fitness Ki Dandiya",
+      "short": "Fitness Ki Dandiya",
+      "tag": "Community event",
+      "start": "2026-10-15",
+      "end": "2026-10-15",
+      "time": "7 PM – 10 PM",
+      "venue": "Sports Orbit Turf, Kolte Patil, Ingawale Nagar, near 24k Glitterati, Pimple Nilakh, Pimpri-Chinchwad 411027",
+      "summary": "Dotfit Fitness presented Fitness Ki Dandiya: an evening of dandiya, dance and fitness at Sports Orbit Turf, Pimple Nilakh.",
+      "highlights": [
+        "Dance · Fitness · Fun",
+        "Entry ₹99"
+      ],
+      "photos": [
+        {
+          "src": "images/activities/community/fitness-ki-dandiya-2026/01.jpg",
+          "alt": "Fitness Ki Dandiya poster: Dotfit Fitness presents, Dance, Fitness, Fun. 15 October, Thursday, 7 PM to 10 PM at Sports Orbit Turf, Pimple Nilakh. Entry ₹99"
+        }
+      ]
+    }
+  ]
+}

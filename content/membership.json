@@ -1,0 +1,182 @@
+{
+  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically. Offers: each entry in \"offers\" points at a plan by id; the totals, per-month rate and comparison with the Annual plan are calculated from the plan prices. Delete an entry to take the offer off the site.",
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "was": "3000",
+      "price": "2000",
+      "period": "per month",
+      "tagline": "Start without a long commitment.",
+      "features": [
+        "Full gym floor access",
+        "Trainer-guided starting plan",
+        "Locker and changing room"
+      ],
+      "highlight": "",
+      "months": 1
+    },
+    {
+      "id": "quarterly",
+      "name": "Quarterly",
+      "was": "7500",
+      "price": "5000",
+      "period": "for 3 months",
+      "tagline": "Long enough to see real change.",
+      "features": [
+        "Everything in Monthly",
+        "Progress check-in with a trainer",
+        "Group classes"
+      ],
+      "highlight": "",
+      "months": 3
+    },
+    {
+      "id": "half-yearly",
+      "name": "Half-yearly",
+      "was": "10500",
+      "price": "7000",
+      "period": "for 6 months",
+      "tagline": "For people building a habit.",
+      "features": [
+        "Everything in Quarterly",
+        "Nutrition consultation",
+        "Membership freeze option"
+      ],
+      "highlight": "",
+      "months": 6
+    },
+    {
+      "id": "annual",
+      "name": "Annual",
+      "was": "15000",
+      "price": "10000",
+      "period": "for 12 months",
+      "tagline": "Your full year, at the lowest rate.",
+      "features": [
+        "Everything in Half-yearly",
+        "Priority batch booking",
+        "Member events: DPL, treks, challenges"
+      ],
+      "highlight": "Best value",
+      "months": 12
+    }
+  ],
+  "addons": [
+    {
+      "name": "Day pass",
+      "price": "500",
+      "period": "per day",
+      "text": "Visiting Baner or trying the floor once — full gym access for the day."
+    },
+    {
+      "name": "Personal training",
+      "price": "300",
+      "period": "per day",
+      "text": "Your own trainer and plan, on the days you train."
+    },
+    {
+      "name": "Nutrition consultation",
+      "price": "1000",
+      "period": "per consult",
+      "text": "Sit down with our nutritionist for a plan built around your kitchen."
+    },
+    {
+      "name": "Online personal training",
+      "price": "5000",
+      "period": "per month",
+      "text": "Your program, check-ins and tracking, wherever you are."
+    }
+  ],
+  "fine_print": "Standard rates, shown as a guide. Prices, inclusions and current offers are confirmed at the front desk when you join.",
+  "trial": {
+    "title": "Book your trial",
+    "note": "No commitment. Pick a day and a time, and a trainer will be waiting for you.",
+    "days_ahead": 7,
+    "types": [
+      "Gym trial session",
+      "Personal training trial",
+      "Nutrition consultation"
+    ],
+    "slots": {
+      "sun": [
+        "07:00",
+        "08:00",
+        "09:00"
+      ],
+      "mon": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ],
+      "tue": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ],
+      "wed": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ],
+      "thu": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ],
+      "fri": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ],
+      "sat": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00"
+      ]
+    },
+    "class_types": true
+  },
+  "offers": [
+    {
+      "id": "quarter-to-year",
+      "plan": "quarterly",
+      "extra_months": 9,
+      "window_days": 30,
+      "tag": "Upgrade offer",
+      "title": "Start with 3 months. Turn it into a full year.",
+      "text": "Join on the Quarterly plan. Pay for your next membership within your first month, and the same amount gets you 9 months instead of 3 — a full year in total.",
+      "terms": "Second payment must be made within 30 days of joining. Applies to the Quarterly plan. Ask the front desk for full terms."
+    }
+  ]
+}

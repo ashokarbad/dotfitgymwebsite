@@ -1,2 +1,13 @@
-/shop.html  /nutrition.html#shop  301
+/about.html  /#about  301
+/training.html  /services  301
+/group-fitness.html  /services#group  301
+/sports-performance.html  /services#personal-training  301
+/corporate-wellness.html  /services#corporate  301
+/sports-wear.html  /nutrition#shop  301
+/gallery.html  /services#transformations  301
+/transformations.html  /services#transformations  301
+/transformations  /services#transformations  301
+/activity.html  /activities  301
+/join.html  /membership#trial  301
+/shop.html  /nutrition#shop  301
 /*  /404.html  404
