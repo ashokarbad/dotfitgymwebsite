@@ -69,7 +69,7 @@ schedule or Calendly embed.
 ## Removed in this restructure
 
 About (now the bottom of the home page), Training, Group fitness, Sports performance and
-Corporate wellness (all merged into Services), Sports wear (into Nutrition), Gallery
+Corporate wellness (all merged into Services), Sports wear (removed entirely), Gallery
 (replaced by Transformations), Activity template, DPL, Trekking and Fitness challenges
 (now one Activities page, `activities.html`), Join (replaced by Membership), and the
 gallery/selector build tools. `docs/.htaccess` and `docs/_redirects` send old URLs to
