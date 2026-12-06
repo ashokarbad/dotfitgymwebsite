@@ -46,8 +46,21 @@ def when(e):
     return s + (" · " + e["time"] if e.get("time") else "")
 
 def event(e, i):
-    """The pill is a plain link straight to the event on its activity page."""
+    """The pill is a plain link straight to the event on its activity page.
+    tbc events show 'Coming soon' instead of the date and countdown."""
     a = d(e["start"])
+    if e.get("tbc"):
+        return (
+            '<div class="evp" data-event data-tbc data-start="%(start)s" data-end="%(end)s" hidden>'
+            '<a class="evp__pill" href="%(link)s">'
+            '<span class="evp__dot" aria-hidden="true"></span>'
+            '<span class="evp__up">Upcoming</span>'
+            '%(icon)s<b class="evp__name">%(short)s</b>'
+            '<span class="evp__count">Coming soon</span>%(arrow)s</a>'
+            '</div>' % dict(
+                start=esc(e["start"]), end=esc(e.get("end") or e["start"]),
+                short=esc(e.get("short") or e["name"]), arrow=ARROW,
+                icon=icon(e.get("_icon"), "evp__ico"), link=esc(e.get("link") or "activities.html")))
     return (
         '<div class="evp" data-event data-start="%(start)s" data-end="%(end)s" hidden>'
         '<a class="evp__pill" href="%(link)s">'

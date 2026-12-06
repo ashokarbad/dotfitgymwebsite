@@ -43,7 +43,10 @@ def photos(ev):
 
 def date_block(ev):
     """20th / DEC. Past events also show the year (they span seasons);
-    upcoming ones don't need it."""
+    upcoming ones don't need it. tbc events: 'Coming soon'."""
+    if ev.get("tbc"):
+        return ('<div class="ev__date ev__date--tbc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/>'
+                '<path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2v2.6l1.6 1"/></svg><span>Coming<br> soon</span></div>')
     a = d(ev["start"])
     n = build_events.nth(a.day)
     past = d(ev.get("end") or ev["start"]) < TODAY
@@ -105,12 +108,16 @@ def event_card(ev, act):
              if ev.get("venue_map") else esc(ev["venue"]))) if ev.get("venue") else ""
     directions = ('<a class="btn btn--ghost btn--sm ev__dir" href="%s" target="_blank" rel="noopener">%s Get directions</a>' % (esc(ev["venue_map"]), PIN)
                   if ev.get("venue_map") else "")
-    msg = wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"])
+    tbc = bool(ev.get("tbc"))
+    if tbc:   # date, time and venue not decided: keep them out of the page
+        venue = directions = ""
+    msg = (wa_msg("I'd like to register for *%s*." % ev["name"], asks=act["wa_asks"]) if tbc else
+           wa_msg("I'd like to register for *%s* (%s)." % (ev["name"], when(ev)), asks=act["wa_asks"][1:] or act["wa_asks"]))
     hl = "".join("<li>%s</li>" % esc(h) for h in ev.get("highlights", []))
     return (
-        '<article class="ev rv" id="ev-%(id)s" data-ev data-start="%(start)s" data-end="%(end)s">%(wm)s%(date)s'
+        '<article class="ev rv" id="ev-%(id)s" data-ev%(tbcattr)s data-start="%(start)s" data-end="%(end)s">%(wm)s%(date)s'
         '<div class="ev__body">'
-        '<p class="ev__tag">%(icon)s%(tag)s %(sample)s<span class="ev__count" data-event-count></span></p>'
+        '<p class="ev__tag">%(icon)s%(tag)s %(sample)s<span class="ev__count"%(countattr)s>%(count)s</span></p>'
         '<h3 class="ev__title">%(name)s%(local)s</h3>'
         '<p class="ev__when"><span>%(when)s</span>%(venue)s</p>'
         # shown while upcoming
@@ -122,7 +129,10 @@ def event_card(ev, act):
             id=esc(ev["id"]), start=esc(ev["start"]), end=esc(end), date=date_block(ev),
             wm=('<svg class="ev__wm" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % build_events.ICONS[act["icon"]]) if act.get("icon") in build_events.ICONS else "", tag=esc(ev.get("tag") or act["short"]),
             sample=sample, icon=icon(act.get("icon"), "ev__ico"), name=esc(ev["name"]),
-            local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "", when=esc(when(ev)), venue=venue, about='<p class="ev__about">%s</p>' % esc(ev["about"]) if ev.get("about") else "",
+            local='<span class="ev__local" lang="mr">%s</span>' % esc(ev["name_local"]) if ev.get("name_local") else "",
+            when="Date &amp; venue to be announced" if tbc else esc(when(ev)), venue=venue,
+            tbcattr=" data-tbc" if tbc else "", count="",
+            countattr="" if tbc else " data-event-count", about='<p class="ev__about">%s</p>' % esc(ev["about"]) if ev.get("about") else "",
             facts=facts, msg=wa_attr(msg), wa=WA, directions=directions, summary=esc(ev.get("summary", "")),
             hl='<ul class="ev__hl">%s</ul>' % hl if hl else "", gal=gallery(ev, "g-" + esc(ev["id"]))))
 
@@ -167,8 +177,8 @@ def teams_section(act):
 
 def page_main(act, events, acts):
     mine = [e for e in events if e.get("activity") == act["id"]]
-    up = sorted([e for e in mine if d(e.get("end") or e["start"]) >= TODAY], key=lambda e: e["start"])
-    past = sorted([e for e in mine if d(e.get("end") or e["start"]) < TODAY], key=lambda e: e["start"], reverse=True)
+    up = sorted([e for e in mine if e.get("tbc") or d(e.get("end") or e["start"]) >= TODAY], key=lambda e: e["start"])
+    past = sorted([e for e in mine if not e.get("tbc") and d(e.get("end") or e["start"]) < TODAY], key=lambda e: e["start"], reverse=True)
     msg = wa_attr(wa_msg(act["wa_intro"], asks=act["wa_asks"]))
     wa_btn = '<a class="btn btn--ghost" href="#" data-wa data-wa-msg="%s">%s Ask on WhatsApp</a>' % (msg, WA)
     facts = "".join("<li>%s</li>" % esc(f) for f in act["facts"])

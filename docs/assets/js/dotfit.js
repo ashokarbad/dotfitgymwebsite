@@ -395,6 +395,7 @@ const DOTFIT = {
     const dn = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
     const t0 = dn(ymdP);
     $$('.ev', evUp).forEach(ev => {
+      if ('tbc' in ev.dataset) return;   // date not decided yet: stays upcoming, shows "Coming soon"
       const a = dn(ev.dataset.start) - t0, z = dn(ev.dataset.end) - t0;
       if (z < 0) { evPast.prepend(ev); return; }
       const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
@@ -456,8 +457,9 @@ const DOTFIT = {
     const ymdPune = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     const dayN = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
     const t = dayN(ymdPune);
-    const next = evps.find(e => dayN(e.dataset.end || e.dataset.start) >= t);
-    if (next) {
+    const next = evps.find(e => 'tbc' in e.dataset || dayN(e.dataset.end || e.dataset.start) >= t);
+    if (next && 'tbc' in next.dataset) next.hidden = false;
+    else if (next) {
       const a = dayN(next.dataset.start) - t, z = dayN(next.dataset.end || next.dataset.start) - t;
       const label = a > 1 ? a + ' days to go' : a === 1 ? 'Tomorrow' : (a === 0 && z === 0) ? 'Today' : 'On now';
       $$('[data-event-count]', next).forEach(el => { el.textContent = label; });

@@ -2614,3 +2614,13 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 /* "Upcoming" label on activity pages is a heading (for page structure) styled as the small eyebrow */
 h2.eyebrow{font-weight:inherit;line-height:inherit}
 .ahow__up>h2.eyebrow{margin-top:0}
+/* Events whose date and venue aren't decided yet ("tbc" in content/events.json) */
+.ev .ev__date.ev__date--tbc{gap:.5rem}
+.ev__date--tbc svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.evlist[data-ev-up] .ev .ev__date.ev__date--tbc span{margin:0;font-size:.78rem;line-height:1.25;text-align:center;letter-spacing:.14em}
+.ev[data-tbc] .ev__when span{color:rgba(255,255,255,.62)}
+@media(max-width:700px){
+  .ev .ev__date.ev__date--tbc{align-items:center}
+  .ev__date--tbc svg{width:20px;height:20px}
+  .evlist[data-ev-up] .ev .ev__date.ev__date--tbc span br{display:none}
+}
