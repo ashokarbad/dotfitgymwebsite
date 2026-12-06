@@ -2579,3 +2579,11 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .ahero__bg{transition:opacity .9s ease;will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .ahero__bg[data-wait]{opacity:0;animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ahero__bg{transition:none}}
+
+/* Contact FAQ on phones: the single column must not grow to fit the
+   (scrolling) topic chips, or the whole page becomes ~2x screen width. */
+.faqx__main,.faqx__side{min-width:0}
+@media(max-width:900px){
+  .faqx__in{grid-template-columns:minmax(0,1fr)}
+  .faqx__chips .filter{white-space:nowrap;flex:none}
+}
