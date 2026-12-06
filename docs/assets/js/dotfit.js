@@ -94,7 +94,7 @@ const DOTFIT = {
     activities: waMsg("I'd like to join *Dotfit activities* (DPL, treks, challenges).",
       ['Upcoming dates', 'Who can join', 'How to register']),
     dpl: waMsg("I'd like to play in the *Dotfit Premier League (DPL)* cricket.",
-      ['Season 14 dates and fixtures', 'How teams are picked', 'How to register']),
+      ['Season 10 dates and fixtures', 'How teams are picked', 'How to register']),
     trekking: waMsg("I'd like to join the next *Dotfit winter trek*.",
       ['Date and destination', 'Difficulty level', "Cost and what's included"]),
     'fitness-challenges': waMsg("I'd like to join the next *Dotfit fitness challenge*.",

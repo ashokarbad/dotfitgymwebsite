@@ -29,9 +29,9 @@
   ],
   "events": [
     {
-      "id": "dpl-season-14",
-      "name": "DPL Season 14",
-      "short": "DPL Season 14",
+      "id": "dpl-season-10",
+      "name": "DPL Season 10",
+      "short": "DPL Season 10",
       "tag": "Dotfit Premier League · Cricket",
       "tbc": true,
       "start": "2026-12-20",
@@ -69,16 +69,16 @@
       ]
     },
     {
-      "id": "dpl-season-13",
+      "id": "dpl-season-9",
       "activity": "dpl",
       "sample": true,
-      "name": "DPL Season 13",
+      "name": "DPL Season 9",
       "tag": "Dotfit Premier League · Cricket",
       "start": "2026-03-14",
       "end": "2026-04-12",
-      "summary": "Sample entry. Add Season 13's champions, the final result and the photos here.",
+      "summary": "Sample entry. Add Season 9's champions, the final result and the photos here.",
       "highlights": [],
-      "photos": "images/activities/dpl/season-13"
+      "photos": "images/activities/dpl/season-9"
     },
     {
       "id": "consistency-challenge-2026",
