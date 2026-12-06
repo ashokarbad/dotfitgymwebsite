@@ -27,9 +27,6 @@ def when(e):
 
 def event(e, i):
     a = d(e["start"])
-    msg = wa_msg("I'd like to register for *%s* (%s)." % (e["name"], when(e)),
-                 asks=["How to register and the last date", "Team or player format", "Entry fee, if any",
-                       "Whether non-members can join"])
     facts = "".join('<li>%s</li>' % esc(f) for f in e.get("facts", [])[:4])
     venue = '<p class="evp__venue">%s</p>' % esc(e["venue"]) if e.get("venue") else ""
     sample = ('<p class="evp__sample">Sample event: dates and details to be confirmed.</p>' if e.get("sample") else "")
@@ -46,14 +43,13 @@ def event(e, i):
         '<p class="evp__tag">%(tag)s</p><h2 class="evp__title">%(name)s</h2>'
         '<p class="evp__when"><span>%(when)s</span><b data-event-count></b></p>%(venue)s'
         '<p class="evp__about">%(about)s</p><ul class="evp__facts">%(facts)s</ul>%(sample)s'
-        '<div class="evp__btns"><a class="btn btn--primary btn--sm" href="#" data-wa data-wa-msg="%(msg)s">%(wa)s Register on WhatsApp</a>'
-        '<a class="evp__more" href="%(link)s">Full details %(arrow)s</a></div>'
+        '<div class="evp__btns"><a class="btn btn--primary btn--sm evp__go" href="%(link)s">View %(short)s %(arrow)s</a></div>'
         '<button type="button" class="evp__close" aria-label="Close">×</button>'
         '</div></div>' % dict(
             start=esc(e["start"]), end=esc(e.get("end") or e["start"]), pid=pid,
             short=esc(e.get("short") or e["name"]), date=esc(a.strftime("%-d %b")), arrow=ARROW,
             name=esc(e["name"]), tag=esc(e.get("tag", "")), when=esc(when(e)), venue=venue,
-            about=esc(e.get("about", "")), facts=facts, sample=sample, msg=wa_attr(msg), wa=WA,
+            about=esc(e.get("about", "")), facts=facts, sample=sample,
             link=esc(e.get("link") or "activities.html")))
 
 def main():

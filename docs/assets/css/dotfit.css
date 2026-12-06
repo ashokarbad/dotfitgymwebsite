@@ -1816,7 +1816,8 @@ html,body{background:var(--paper)}
 .evp__facts li{padding:.3rem .7rem;border-radius:999px;font-size:.75rem;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85)}
 .evp__sample{margin:-.2rem 0 1rem;font-size:.75rem;color:#E8C468}
 .evp__btns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
-.evp__btns .btn svg{width:16px;height:16px}
+.evp__btns .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.evp__go:hover svg{transform:translateX(4px)}
 .evp__more{display:inline-flex;align-items:center;gap:.4rem;color:#fff;font-weight:600;font-size:.85rem;text-decoration:none}
 .evp__more svg{width:15px;height:15px;fill:none;stroke:var(--lime);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .evp__more:hover{color:var(--lime)}
