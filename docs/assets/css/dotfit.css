@@ -2624,3 +2624,9 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
   .ev__date--tbc svg{width:20px;height:20px}
   .evlist[data-ev-up] .ev .ev__date.ev__date--tbc span br{display:none}
 }
+/* "Coming soon" card has less to show: keep the button with the content and
+   centre the block in the tall card instead of leaving a gap above the button */
+.evlist[data-ev-up] .ev[data-tbc]:first-child{align-items:center}
+.evlist[data-ev-up] .ev[data-tbc]:first-child .ev__up{flex:none}
+.evlist[data-ev-up] .ev[data-tbc]:first-child .ev__btns{margin-top:0}
+.evlist[data-ev-up] .ev[data-tbc]:first-child .ev__date{align-self:center}

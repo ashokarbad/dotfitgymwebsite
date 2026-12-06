@@ -14,6 +14,9 @@
     "saved here) and shows 'Coming soon'; the event stays under 'Upcoming' and in the",
     "hero pill whatever the date. Delete \"tbc\" once they are final.",
     "",
+    "facts_hidden: facts kept here but not shown (e.g. a fee not confirmed yet).",
+    "Move them back into \"facts\" to show them.",
+    "",
     "name_local: optional second line under the name, e.g. the Marathi name.",
     "short: name used in the hero pill. facts: up to 4 short tags.",
     "summary / highlights: shown once the event is past (results, winners, numbers).",
@@ -40,8 +43,10 @@
       "about": "",
       "facts": [
         "10 teams",
-        "Entry ₹1,200",
         "Open to Dotfit members"
+      ],
+      "facts_hidden": [
+        "Entry ₹1,200"
       ],
       "activity": "dpl"
     },

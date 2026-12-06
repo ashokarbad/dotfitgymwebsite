@@ -69,17 +69,18 @@
         ],
         [
           "Is there an entry fee?",
-          "₹1,200 per player for the season. It covers your team T-shirt with the team logo, snacks on match days and lunch."
+          "Yes. The entry fee is announced with the season dates. It covers your team T-shirt with the team logo, snacks on match days and lunch."
         ]
       ],
       "wa_intro": "I'd like to play in the *Dotfit Premier League (DPL)* cricket.",
       "wa_asks": [
         "Season 14 dates and fixtures",
         "How teams are picked",
-        "How to register and pay the ₹1,200 entry"
+        "How to register and the entry fee"
       ],
       "icon": "cricket",
-      "fee": "1200"
+      "fee": "1200",
+      "fee_note": "Entry ₹1,200 per player: hidden on the site until confirmed. To show it again: put \"Entry ₹1,200\" back in the event's facts (content/events.json), and the amount back in the DPL FAQ here and in content/faq.json."
     },
     {
       "id": "trekking",
