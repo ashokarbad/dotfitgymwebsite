@@ -2639,3 +2639,5 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 }
 /* 3-photo galleries: big photo + two stacked beside it (no empty half-row on desktop) */
 .gal__grid:has(> .gal__tile:first-child:nth-last-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+/* 6-photo galleries: same 3-column layout (big photo, two beside it, three below) - no gaps */
+.gal__grid:has(> .gal__tile:first-child:nth-last-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
