@@ -478,6 +478,10 @@ const DOTFIT = {
     let set = [], i = 0, back = null, W = 0;
     let s = 1, tx = 0, ty = 0;                       // zoom of the current photo
     const cur = () => imgs[1];
+    const hint = $('.pv__hint', pv), mouse = matchMedia('(hover:hover)').matches;
+    const setHint = () => { hint.textContent = s > 1.01
+      ? (mouse ? 'Drag to look around · double-click to zoom out' : 'Drag to look around · double-tap to zoom out')
+      : (mouse ? 'Double-click or Ctrl + scroll to zoom · ← → to move' : 'Pinch or double-tap to zoom'); };
     const wrap = k => (k + set.length) % set.length;
     const place = (dx = 0, anim = false) => { track.style.transition = anim ? ease : 'none'; track.style.transform = 'translate3d(' + (-W + dx) + 'px,0,0)'; };
     const base = () => {                              // displayed size of the photo at zoom 1
@@ -491,13 +495,13 @@ const DOTFIT = {
     const applyZoom = (anim = false) => { const im = cur();
       im.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none';
       im.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
-      pv.classList.toggle('is-zoomed', s > 1.01); };
+      pv.classList.toggle('is-zoomed', s > 1.01); setHint(); };
     const zoomTo = (ns, px, py, anim) => {             // px,py: point relative to the stage centre
       ns = Math.min(4, Math.max(1, ns));
       tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns;
       if (s <= 1.01) { s = 1; tx = ty = 0; }
       clampT(); applyZoom(anim); };
-    const resetZoom = () => { s = 1; tx = ty = 0; imgs.forEach(im => { im.style.transition = 'none'; im.style.transform = ''; }); pv.classList.remove('is-zoomed'); };
+    const resetZoom = () => { s = 1; tx = ty = 0; imgs.forEach(im => { im.style.transition = 'none'; im.style.transform = ''; }); pv.classList.remove('is-zoomed'); setHint(); };
     const fill = () => {
       const k = [wrap(i - 1), i, wrap(i + 1)];
       imgs.forEach((im, n) => { const a = set[k[n]]; if (im.getAttribute('src') !== a.getAttribute('href')) im.src = a.getAttribute('href'); im.alt = n === 1 ? (a.dataset.cap || '') : ''; });

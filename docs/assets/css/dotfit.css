@@ -2722,7 +2722,7 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .pv .pv__thumbs button.is-on{opacity:1;border-color:var(--lime);transform:translateY(-2px)}
 .pv__thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pv__hint{margin:.65rem 0 0;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42)}
-.pv.is-bare .pv__top,.pv.is-zoomed .pv__foot{opacity:0;pointer-events:none}
+.pv.is-bare .pv__top{opacity:0;pointer-events:none}
 .pv.is-bare .pv__top{transform:translateY(-12px)}
 .pv.is-bare .pv__foot{opacity:0;transform:translateY(12px);pointer-events:none}
 .pv.is-bare .pv__prev,.pv.is-bare .pv__next{opacity:0;pointer-events:none}
@@ -2733,8 +2733,6 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
   .pv__top{padding-left:.9rem}
   .pv .pv__thumbs button{width:48px;height:48px}
 }
-@media(hover:none){.pv__hint{display:block}}
-@media(hover:hover){.pv__hint::before{content:"";}.pv__hint{font-size:0}.pv__hint::after{content:"Double-click or Ctrl + scroll to zoom · ← → to move";font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.pv,.pv__slide img,.gal__grid .gal__tile{transition:none!important;animation:none!important}.gal__grid.is-wait .gal__tile{opacity:1;transform:none}}
 .pv__top,.pv__stage,.pv__foot{min-width:0}
 .pv__slide img{min-width:0;min-height:0;width:auto;height:auto;flex:none}
