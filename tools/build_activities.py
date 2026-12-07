@@ -29,7 +29,7 @@ def photos(ev):
     if not p:
         return []
     if isinstance(p, list):
-        return [{"src": x["src"], "alt": x.get("alt") or ev["name"]} for x in p
+        return [{"src": x["src"], "alt": x.get("alt") or ev["name"], "overlay": x.get("overlay", "")} for x in p
                 if os.path.exists(os.path.join(SITE, x["src"])) or print("  ! missing photo %s" % x["src"])]
     files = sorted(f for f in glob.glob(os.path.join(SITE, p, "*"))
                    if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
@@ -58,9 +58,10 @@ def gallery(ev, gid):
     if ph:
         shown, more = ph[:9], len(ph) - 9
         tiles = "".join(
-            '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s</a>'
+            '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s%s</a>'
             % (" gal__tile--more" if (more > 0 and i == 8) else "", esc(p["src"]), gid, esc(p["alt"]),
                ' style="--more:\'+%d\'"' % more if (more > 0 and i == 8) else "", esc(p["src"]), esc(p["alt"]),
+               '<span class="gal__over" lang="mr" aria-hidden="true">%s</span>' % esc(p["overlay"]) if p.get("overlay") else "",
                '<span class="gal__more"><b>+%d</b><small>more photos</small></span>' % more if (more > 0 and i == 8) else "")
             for i, p in enumerate(shown))
         hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s" hidden></a>' % (esc(p["src"]), gid, esc(p["alt"])) for p in ph[9:])
