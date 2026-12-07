@@ -61,10 +61,13 @@ def gallery(ev, gid):
             '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s</a>'
             % (" gal__tile--more" if (more > 0 and i == 8) else "", esc(p["src"]), gid, esc(p["alt"]),
                ' style="--more:\'+%d\'"' % more if (more > 0 and i == 8) else "", esc(p["src"]), esc(p["alt"]),
-               '<span class="gal__more">+%d</span>' % more if (more > 0 and i == 8) else "")
+               '<span class="gal__more"><b>+%d</b><small>more photos</small></span>' % more if (more > 0 and i == 8) else "")
             for i, p in enumerate(shown))
         hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s" hidden></a>' % (esc(p["src"]), gid, esc(p["alt"])) for p in ph[9:])
-        return '<div class="gal" data-gallery="%s"><p class="gal__count">%s %d photo%s</p><div class="gal__grid">%s</div>%s</div>' % (gid, CAM, len(ph), "" if len(ph) == 1 else "s", tiles, hidden)
+        view_all = ('<a class="gal__all" href="%s" data-lb-all="%s">View all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
+                    % (esc(ph[0]["src"]), gid)) if len(ph) > 1 else ""
+        return ('<div class="gal" data-gallery="%s"><p class="gal__count"><span>%s %d photo%s</span>%s</p><div class="gal__grid">%s</div>%s</div>'
+                % (gid, CAM, len(ph), "" if len(ph) == 1 else "s", view_all, tiles, hidden))
     if ev.get("sample"):
         return ('<div class="gal gal--empty"><div class="gal__grid">%s</div>'
                 '<!-- Photo gallery: put this event\'s photos in docs/%s and rebuild. -->'

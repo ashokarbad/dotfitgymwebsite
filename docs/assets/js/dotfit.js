@@ -450,35 +450,186 @@ const DOTFIT = {
     }
   }
 
-  /* ── Photo lightbox: any [data-lb] link; same data-lb value = one gallery ── */
+  /* ── Photo viewer: any [data-lb] link; same data-lb value = one gallery ──
+     Swipe / arrows / keys to move; pinch, double-tap, double-click or ctrl+wheel
+     to zoom (one finger then pans - it never changes the photo while zoomed);
+     swipe down to close; thumbnails along the bottom. */
   if ($('[data-lb]')) {
-    const lb = document.createElement('div');
-    lb.className = 'lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
-    lb.innerHTML = '<div class="lb__stage"><img class="lb__img" alt=""></div><div class="lb__bar"><span class="lb__n"></span><span class="lb__cap"></span></div>' +
-      '<button type="button" class="lb__x" aria-label="Close">×</button><button type="button" class="lb__prev" aria-label="Previous photo">‹</button>' +
-      '<button type="button" class="lb__next" aria-label="Next photo">›</button>';
-    document.body.appendChild(lb);
-    const img = $('.lb__img', lb), num = $('.lb__n', lb), cap = $('.lb__cap', lb);
-    let set = [], i = 0, back = null;
-    const show = k => { i = (k + set.length) % set.length; const a = set[i];
-      img.src = a.getAttribute('href'); img.alt = a.dataset.cap || ''; cap.textContent = a.dataset.cap || '';
+    const pv = document.createElement('div');
+    pv.className = 'pv'; pv.hidden = true;
+    pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-modal', 'true'); pv.setAttribute('aria-label', 'Photo viewer');
+    const ico = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    pv.innerHTML =
+      '<div class="pv__bg" aria-hidden="true"></div>' +
+      '<div class="pv__top"><span class="pv__n"></span><span class="pv__title"></span>' +
+      '<button type="button" class="pv__zoom" aria-label="Zoom">' + ico('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.2-4.2M11 8v6M8 11h6') + '</button>' +
+      '<button type="button" class="pv__x" aria-label="Close">' + ico('M6 6l12 12M18 6 6 18') + '</button></div>' +
+      '<div class="pv__stage"><div class="pv__track">' +
+      '<div class="pv__slide"><img alt="" draggable="false"></div><div class="pv__slide"><img alt="" draggable="false"></div><div class="pv__slide"><img alt="" draggable="false"></div>' +
+      '</div></div>' +
+      '<button type="button" class="pv__prev" aria-label="Previous photo">' + ico('M15 5l-7 7 7 7') + '</button>' +
+      '<button type="button" class="pv__next" aria-label="Next photo">' + ico('M9 5l7 7-7 7') + '</button>' +
+      '<div class="pv__foot"><p class="pv__cap"></p><div class="pv__thumbs" role="tablist" aria-label="All photos"></div>' +
+      '<p class="pv__hint">Pinch or double-tap to zoom</p></div>';
+    document.body.appendChild(pv);
+    const stage = $('.pv__stage', pv), track = $('.pv__track', pv), slides = $$('.pv__slide', pv), imgs = slides.map(s => $('img', s));
+    const num = $('.pv__n', pv), cap = $('.pv__cap', pv), title = $('.pv__title', pv), thumbs = $('.pv__thumbs', pv), bg = $('.pv__bg', pv);
+    const ease = 'transform .42s cubic-bezier(.2,.8,.2,1)';
+    let set = [], i = 0, back = null, W = 0;
+    let s = 1, tx = 0, ty = 0;                       // zoom of the current photo
+    const cur = () => imgs[1];
+    const wrap = k => (k + set.length) % set.length;
+    const place = (dx = 0, anim = false) => { track.style.transition = anim ? ease : 'none'; track.style.transform = 'translate3d(' + (-W + dx) + 'px,0,0)'; };
+    const base = () => {                              // displayed size of the photo at zoom 1
+      const im = cur(), sw = stage.clientWidth, sh = stage.clientHeight;
+      const nw = im.naturalWidth || sw, nh = im.naturalHeight || sh, r = Math.min(sw / nw, sh / nh);
+      return { w: nw * r, h: nh * r, sw, sh };
+    };
+    const clampT = () => { const b = base();
+      const mx = Math.max(0, (b.w * s - b.sw) / 2), my = Math.max(0, (b.h * s - b.sh) / 2);
+      tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
+    const applyZoom = (anim = false) => { const im = cur();
+      im.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none';
+      im.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
+      pv.classList.toggle('is-zoomed', s > 1.01); };
+    const zoomTo = (ns, px, py, anim) => {             // px,py: point relative to the stage centre
+      ns = Math.min(4, Math.max(1, ns));
+      tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns;
+      if (s <= 1.01) { s = 1; tx = ty = 0; }
+      clampT(); applyZoom(anim); };
+    const resetZoom = () => { s = 1; tx = ty = 0; imgs.forEach(im => { im.style.transition = 'none'; im.style.transform = ''; }); pv.classList.remove('is-zoomed'); };
+    const fill = () => {
+      const k = [wrap(i - 1), i, wrap(i + 1)];
+      imgs.forEach((im, n) => { const a = set[k[n]]; if (im.getAttribute('src') !== a.getAttribute('href')) im.src = a.getAttribute('href'); im.alt = n === 1 ? (a.dataset.cap || '') : ''; });
+      const a = set[i];
       num.textContent = (i + 1) + ' / ' + set.length;
-      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
-      $('.lb__prev', lb).hidden = $('.lb__next', lb).hidden = set.length < 2; };
-    const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; if (back) back.focus(); };
-    document.addEventListener('click', e => { const a = e.target.closest('[data-lb]'); if (!a) return;
-      e.preventDefault(); back = a; set = $$('[data-lb="' + a.dataset.lb + '"]'); show(set.indexOf(a));
-      lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $('.lb__x', lb).focus(); });
-    $('.lb__x', lb).addEventListener('click', close);
-    $('.lb__prev', lb).addEventListener('click', () => show(i - 1));
-    $('.lb__next', lb).addEventListener('click', () => show(i + 1));
-    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb__stage')) close(); });
-    document.addEventListener('keydown', e => { if (lb.hidden) return;
-      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1); });
-    let x0 = null;
-    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 45) show(i + (dx < 0 ? 1 : -1)); });
+      cap.textContent = a.dataset.cap || '';
+      bg.style.backgroundImage = 'url("' + a.getAttribute('href') + '")';
+      $$('button', thumbs).forEach((t, n) => { const on = n === i; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on));
+        if (on) thumbs.scrollTo({ left: t.offsetLeft - (thumbs.clientWidth - t.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); });
+      const many = set.length > 1;
+      $('.pv__prev', pv).hidden = $('.pv__next', pv).hidden = !many; thumbs.hidden = !many;
+    };
+    let busy = false;
+    const go = (dir) => {                             // dir: +1 next, -1 previous (animated slide)
+      if (busy || set.length < 2) return;
+      resetZoom();
+      if (reduced) { i = wrap(i + dir); fill(); place(); return; }
+      busy = true; place(-dir * W, true);
+      setTimeout(() => { i = wrap(i + dir); fill(); place(); busy = false; }, 430);
+    };
+    const jump = k => { if (k === i) return; resetZoom(); i = wrap(k); fill(); place(); };
+    const open = (a, list) => {
+      back = a; set = list; i = Math.max(0, set.indexOf(a));
+      const ev = a.closest('.ev'); title.textContent = ev ? ($('.ev__title', ev)?.firstChild?.textContent || '').trim() : '';
+      thumbs.innerHTML = set.map((x, n) => '<button type="button" role="tab" aria-label="Photo ' + (n + 1) + '"><img src="' + x.getAttribute('href') + '" alt="" loading="lazy"></button>').join('');
+      pv.hidden = false; document.documentElement.style.overflow = 'hidden';
+      W = stage.clientWidth; resetZoom(); fill(); place();
+      requestAnimationFrame(() => pv.classList.add('is-open'));
+      $('.pv__x', pv).focus({ preventScroll: true });
+    };
+    const close = () => {
+      pv.classList.remove('is-open');
+      setTimeout(() => { pv.hidden = true; resetZoom(); }, reduced ? 0 : 260);
+      document.documentElement.style.overflow = ''; if (back) back.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', e => {
+      const all = e.target.closest('[data-lb-all]');
+      const a = all ? $('[data-lb="' + all.dataset.lbAll + '"]') : e.target.closest('[data-lb]');
+      if (!a) return; e.preventDefault(); open(a, $$('[data-lb="' + a.dataset.lb + '"]'));
+    });
+    $('.pv__x', pv).addEventListener('click', close);
+    $('.pv__prev', pv).addEventListener('click', () => go(-1));
+    $('.pv__next', pv).addEventListener('click', () => go(1));
+    $('.pv__zoom', pv).addEventListener('click', () => zoomTo(s > 1.01 ? 1 : 2.5, 0, 0, true));
+    thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump($$('button', thumbs).indexOf(b)); });
+    document.addEventListener('keydown', e => { if (pv.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === '+' || e.key === '=') zoomTo(s * 1.5, 0, 0, true); else if (e.key === '-') zoomTo(s / 1.5, 0, 0, true); });
+    addEventListener('resize', () => { if (pv.hidden) return; W = stage.clientWidth; place(); clampT(); applyZoom(); });
+
+    // ── gestures (pointer events: touch, pen and mouse) ──
+    const pts = new Map();
+    let mode = null, downOnImg = false, sx = 0, sy = 0, st = 0, t0x = 0, t0y = 0, d0 = 0, s0 = 1, lastTap = 0, lastX = 0, lastY = 0, moved = false, tapTimer = null;
+    const rel = (x, y) => { const r = stage.getBoundingClientRect(); return [x - r.left - r.width / 2, y - r.top - r.height / 2]; };
+    const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    stage.addEventListener('pointerdown', e => {
+      if (busy) return;
+      downOnImg = e.target.tagName === 'IMG';
+      stage.setPointerCapture(e.pointerId);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {                         // pinch starts: never a swipe
+        const g = two(); mode = 'pinch'; d0 = g.d; s0 = s; t0x = tx; t0y = ty;
+        const [px, py] = rel(g.x, g.y); sx = px; sy = py; place(0); moved = true;
+      } else if (pts.size === 1) {
+        mode = s > 1.01 ? 'pan' : 'idle'; sx = e.clientX; sy = e.clientY; st = performance.now(); t0x = tx; t0y = ty; moved = false;
+      }
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (mode === 'pinch' && pts.size === 2) {
+        const g = two(), [px, py] = rel(g.x, g.y), ns = Math.min(4, Math.max(1, s0 * g.d / d0));
+        // keep the point between the fingers under the fingers
+        tx = px - (sx - t0x) * (ns / s0); ty = py - (sy - t0y) * (ns / s0); s = ns; clampT(); applyZoom();
+        return;
+      }
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 8) moved = true;
+      if (mode === 'pan') { tx = t0x + dx; ty = t0y + dy; clampT(); applyZoom(); return; }
+      if (mode === 'idle' && moved && set.length) mode = Math.abs(dx) > Math.abs(dy) ? (set.length > 1 ? 'swipe' : 'none') : (dy > 0 ? 'down' : 'none');
+      if (mode === 'swipe') place(dx);
+      if (mode === 'down') { stage.style.transform = 'translate3d(0,' + dy + 'px,0) scale(' + (1 - Math.min(dy, 400) / 2000) + ')'; pv.style.setProperty('--fade', String(1 - Math.min(dy, 300) / 400)); }
+    });
+    const end = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      const dx = e.clientX - sx, dy = e.clientY - sy, dt = performance.now() - st;
+      if (mode === 'pinch') {                       // one finger left: carry on panning with it
+        if (s <= 1.01) { s = 1; tx = ty = 0; applyZoom(true); }
+        if (pts.size === 1) { const p = [...pts.values()][0]; mode = s > 1.01 ? 'pan' : 'none'; sx = p.x; sy = p.y; t0x = tx; t0y = ty; }
+        else mode = null;
+        return;
+      }
+      if (mode === 'swipe') {
+        const fast = Math.abs(dx) / Math.max(dt, 1) > 0.45;
+        if (Math.abs(dx) > W * 0.18 || (fast && Math.abs(dx) > 30)) go(dx < 0 ? 1 : -1); else place(0, true);
+      } else if (mode === 'down') {
+        stage.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+        if (dy > 110) close(); stage.style.transform = ''; pv.style.removeProperty('--fade');
+        setTimeout(() => { stage.style.transition = ''; }, 320);
+      } else if (!moved && dt < 300) {              // a tap
+        const now = performance.now(), [px, py] = rel(e.clientX, e.clientY);
+        if (now - lastTap < 300 && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 30) {   // double tap / double click: zoom
+          clearTimeout(tapTimer); lastTap = 0;
+          if (s > 1.01) zoomTo(1, 0, 0, true); else zoomTo(2.5, px, py, true);
+        } else {
+          lastTap = now; lastX = e.clientX; lastY = e.clientY;
+          const onImg = downOnImg;
+          tapTimer = setTimeout(() => {               // single tap: show/hide the bars (touch) or close when clicking beside the photo (mouse)
+            if (e.pointerType === 'mouse') { if (!onImg && s <= 1.01) close(); }
+            else pv.classList.toggle('is-bare');
+          }, 300);
+        }
+      }
+      mode = null;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', e => {            // trackpad pinch / ctrl+wheel zoom
+      if (!e.ctrlKey) return; e.preventDefault();
+      const [px, py] = rel(e.clientX, e.clientY); zoomTo(s * Math.exp(-e.deltaY / 200), px, py);
+    }, { passive: false });
+  }
+
+  /* ── Gallery tiles: rise in one after another when the gallery comes into view ── */
+  const gals = $$('.gal__grid');
+  if (gals.length) {
+    gals.forEach(g => $$('.gal__tile', g).forEach((t, n) => t.style.setProperty('--i', n)));
+    if ('IntersectionObserver' in window && !reduced) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      gals.forEach(g => { g.classList.add('is-wait'); io.observe(g); });
+    }
   }
 
   /* ── Hero "Upcoming" event pill (index.html, content/events.json) ──
