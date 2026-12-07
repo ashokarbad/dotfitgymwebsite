@@ -411,14 +411,42 @@ const DOTFIT = {
     if (nb) { nb.href = anyUp ? '#upcoming' : '#past'; nb.textContent = anyUp ? "See what's next" : 'See past events'; }
     const pastE = $('[data-ev-past-empty]');
     if (pastE) pastE.hidden = !!$('.ev', evPast);
-    // sub-nav: highlight the section in view
-    // (only the visible links; #upcoming sits inside #how, so watch #how for whichever of the two is shown)
+    // sub-nav: highlight the section in view, and slide the strip so the
+    // highlighted link is always visible (phones: it scrolls sideways)
+    // (only the visible links; #upcoming sits inside #how, so it follows #how)
     const sub = $$('.asub a').filter(a => !a.hidden);
-    if (sub.length && 'IntersectionObserver' in window) {
+    const strip = $('.asub__in'), bar = $('.asub');
+    if (sub.length && strip) {
       const secOf = a => document.querySelector(a.getAttribute('href') === '#upcoming' ? '#how' : a.getAttribute('href'));
-      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
-        sub.forEach(a => a.classList.toggle('is-on', secOf(a) === e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
-      sub.forEach(a => { const sec = secOf(a); if (sec) io2.observe(sec); });
+      const secs = sub.map(secOf);
+      let current = null, lockUntil = 0;
+      const centre = a => {
+        const sr = strip.getBoundingClientRect(), ar = a.getBoundingClientRect();
+        const left = strip.scrollLeft + (ar.left - sr.left) - (strip.clientWidth - ar.width) / 2;
+        strip.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+      };
+      const setOn = a => {
+        if (a === current) return;
+        current = a;
+        sub.forEach(x => x.classList.toggle('is-on', x === a));
+        if (a) centre(a);
+      };
+      const pick = () => {
+        if (performance.now() < lockUntil) return;
+        const line = (bar ? bar.getBoundingClientRect().bottom : 0) + innerHeight * 0.25;
+        let k = -1;
+        secs.forEach((sec, n) => { if (sec && sec.getBoundingClientRect().top <= line) k = n; });
+        // at the very bottom of the page, the last section counts as in view
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1;
+        setOn(k >= 0 ? sub[k] : null);
+      };
+      let ticking = false;
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); } }, { passive: true });
+      addEventListener('resize', pick);
+      // tap/click: highlight and centre straight away; ignore the sections the
+      // page passes on its way there
+      sub.forEach(a => a.addEventListener('click', () => { setOn(a); lockUntil = performance.now() + 1100; setTimeout(pick, 1150); }));
+      pick();
     }
   }
 
