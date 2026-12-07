@@ -100,7 +100,7 @@
       "tag": "Winter trek",
       "start": "2026-12-05",
       "end": "2026-12-05",
-      "summary": "The Dotfit trek group made it to the top of Harishchandra gad. The trek poster and a photo from the summit below.",
+      "summary": "The Dotfit trek group made it to the top of Harishchandra gad. The trek poster and photos from the day below.",
       "highlights": [
         "Harishchandra gad, Sahyadri"
       ],
@@ -112,6 +112,14 @@
         {
           "src": "images/activities/trekking/harishchandragad-2026-12/01.jpg",
           "alt": "The Dotfit trek group at the top of Harishchandra gad, with the saffron flag"
+        },
+        {
+          "src": "images/activities/trekking/harishchandragad-2026-12/02.jpg",
+          "alt": "The Dotfit trek group at the base of Harishchandra gad, ready to start the climb"
+        },
+        {
+          "src": "images/activities/trekking/harishchandragad-2026-12/03.jpg",
+          "alt": "Dotfit trekkers at the rock-cut temple caves on Harishchandra gad"
         }
       ]
     },

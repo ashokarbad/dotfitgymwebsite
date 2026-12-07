@@ -2630,3 +2630,10 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .evlist[data-ev-up] .ev[data-tbc]:first-child .ev__up{flex:none}
 .evlist[data-ev-up] .ev[data-tbc]:first-child .ev__btns{margin-top:0}
 .evlist[data-ev-up] .ev[data-tbc]:first-child .ev__date{align-self:center}
+/* 4-photo galleries: the last photo widens to fill the row instead of leaving a gap */
+@media(min-width:701px){.gal__grid:has(> .gal__tile:first-child:nth-last-child(4)){grid-auto-rows:1fr}}
+.gal__grid:has(> .gal__tile:first-child:nth-last-child(4)) .gal__tile:last-child{grid-column:span 2;aspect-ratio:auto;align-self:stretch}
+.gal__grid:has(> .gal__tile:first-child:nth-last-child(4)) .gal__tile:last-child img{position:absolute;inset:0;height:100%}
+@media(max-width:700px){
+  .gal__grid:has(> .gal__tile:first-child:nth-last-child(4)) .gal__tile:last-child{grid-column:1 / -1;aspect-ratio:2/1}
+}
