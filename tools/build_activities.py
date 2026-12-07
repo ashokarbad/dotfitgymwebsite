@@ -58,13 +58,14 @@ def gallery(ev, gid):
     if ph:
         shown, more = ph[:9], len(ph) - 9
         tiles = "".join(
-            '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s%s</a>'
+            '<a class="gal__tile%s" href="%s" data-lb="%s" data-cap="%s"%s%s><img src="%s" alt="%s" loading="lazy" decoding="async">%s</a>'
             % (" gal__tile--more" if (more > 0 and i == 8) else "", esc(p["src"]), gid, esc(p["alt"]),
-               ' style="--more:\'+%d\'"' % more if (more > 0 and i == 8) else "", esc(p["src"]), esc(p["alt"]),
-               '<span class="gal__over" lang="mr" aria-hidden="true">%s</span>' % esc(p["overlay"]) if p.get("overlay") else "",
+               ' style="--more:\'+%d\'"' % more if (more > 0 and i == 8) else "",
+               ' data-over="%s"' % esc(p["overlay"]) if p.get("overlay") else "", esc(p["src"]), esc(p["alt"]),
                '<span class="gal__more"><b>+%d</b><small>more photos</small></span>' % more if (more > 0 and i == 8) else "")
             for i, p in enumerate(shown))
-        hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s" hidden></a>' % (esc(p["src"]), gid, esc(p["alt"])) for p in ph[9:])
+        hidden = "".join('<a href="%s" data-lb="%s" data-cap="%s"%s hidden></a>' % (esc(p["src"]), gid, esc(p["alt"]),
+                         ' data-over="%s"' % esc(p["overlay"]) if p.get("overlay") else "") for p in ph[9:])
         view_all = ('<a class="gal__all" href="%s" data-lb-all="%s">View all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
                     % (esc(ph[0]["src"]), gid)) if len(ph) > 1 else ""
         return ('<div class="gal" data-gallery="%s"><p class="gal__count"><span>%s %d photo%s</span>%s</p><div class="gal__grid">%s</div>%s</div>'

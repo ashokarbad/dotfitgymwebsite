@@ -2736,10 +2736,11 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 @media(prefers-reduced-motion:reduce){.pv,.pv__slide img,.gal__grid .gal__tile{transition:none!important;animation:none!important}.gal__grid.is-wait .gal__tile{opacity:1;transform:none}}
 .pv__top,.pv__stage,.pv__foot{min-width:0}
 .pv__slide img{min-width:0;min-height:0;width:auto;height:auto;flex:none}
-/* Text written across the sky of a gallery photo ("overlay" in content/events.json) */
-.gal__over{position:absolute;z-index:1;top:7%;left:0;right:0;text-align:center;pointer-events:none;
-  font-family:"Noto Sans Devanagari","Mukta","Hind",var(--f-body,system-ui),sans-serif;font-weight:800;line-height:1.15;
-  font-size:clamp(1.15rem,4.2vw,2.6rem);color:#fff;letter-spacing:.01em;
-  text-shadow:0 2px 12px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.4)}
-.gal__tile:not(:first-child) .gal__over{font-size:clamp(.8rem,1.6vw,1.1rem);top:6%}
-@media(max-width:700px){.gal__tile:first-child .gal__over{font-size:clamp(1rem,5.8vw,1.6rem)}}
+/* Text written across the sky of a photo in the viewer ("overlay" in content/events.json) */
+.pv__slide{position:relative}
+.pv__over{position:absolute;z-index:1;pointer-events:none;will-change:transform}
+.pv__over[hidden]{display:none}
+.pv__over span{position:absolute;top:6%;left:4%;right:4%;text-align:center;
+  font-family:"Noto Sans Devanagari","Mukta","Hind",var(--f-body,system-ui),sans-serif;font-weight:800;line-height:1.15;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.45)}
+.pv.is-open .pv__slide:nth-child(2) .pv__over{animation:pvIn .45s var(--ease) both}

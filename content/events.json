@@ -18,7 +18,7 @@
     "Move them back into \"facts\" to show them.",
     "",
     "photos: list of {src, alt}; optional \"overlay\": text written across the top (sky) of that",
-    "photo's tile in the gallery.",
+    "photo when it is opened in the photo viewer (not on the gallery tile).",
     "",
     "name_local: optional second line under the name, e.g. the Marathi name.",
     "short: name used in the hero pill. facts: up to 4 short tags.",

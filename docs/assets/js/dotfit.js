@@ -465,7 +465,7 @@ const DOTFIT = {
       '<button type="button" class="pv__zoom" aria-label="Zoom">' + ico('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4.2-4.2M11 8v6M8 11h6') + '</button>' +
       '<button type="button" class="pv__x" aria-label="Close">' + ico('M6 6l12 12M18 6 6 18') + '</button></div>' +
       '<div class="pv__stage"><div class="pv__track">' +
-      '<div class="pv__slide"><img alt="" draggable="false"></div><div class="pv__slide"><img alt="" draggable="false"></div><div class="pv__slide"><img alt="" draggable="false"></div>' +
+      '<div class="pv__slide"><img alt="" draggable="false"><div class="pv__over" lang="mr" aria-hidden="true" hidden><span></span></div></div>'.repeat(3) +
       '</div></div>' +
       '<button type="button" class="pv__prev" aria-label="Previous photo">' + ico('M15 5l-7 7 7 7') + '</button>' +
       '<button type="button" class="pv__next" aria-label="Next photo">' + ico('M9 5l7 7-7 7') + '</button>' +
@@ -477,7 +477,15 @@ const DOTFIT = {
     const ease = 'transform .42s cubic-bezier(.2,.8,.2,1)';
     let set = [], i = 0, back = null, W = 0;
     let s = 1, tx = 0, ty = 0;                       // zoom of the current photo
+    const overs = slides.map(s => $('.pv__over', s));
     const cur = () => imgs[1];
+    // overlay text sits on the photo's own box, so it lines up with the photo and zooms with it
+    const layoutOver = n => { const ov = overs[n], im = imgs[n];
+      if (ov.hidden || !im.offsetWidth) return;
+      ov.style.left = im.offsetLeft + 'px'; ov.style.top = im.offsetTop + 'px';
+      ov.style.width = im.offsetWidth + 'px'; ov.style.height = im.offsetHeight + 'px';
+      $('span', ov).style.fontSize = Math.max(16, Math.min(56, im.offsetWidth * 0.075)) + 'px'; };
+    imgs.forEach((im, n) => im.addEventListener('load', () => layoutOver(n)));
     const hint = $('.pv__hint', pv), mouse = matchMedia('(hover:hover)').matches;
     const setHint = () => { hint.textContent = s > 1.01
       ? (mouse ? 'Drag to look around · double-click to zoom out' : 'Drag to look around · double-tap to zoom out')
@@ -494,17 +502,19 @@ const DOTFIT = {
       tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
     const applyZoom = (anim = false) => { const im = cur();
       im.style.transition = anim ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none';
-      im.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
+      im.style.transform = overs[1].style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
+      overs[1].style.transition = im.style.transition;
       pv.classList.toggle('is-zoomed', s > 1.01); setHint(); };
     const zoomTo = (ns, px, py, anim) => {             // px,py: point relative to the stage centre
       ns = Math.min(4, Math.max(1, ns));
       tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns;
       if (s <= 1.01) { s = 1; tx = ty = 0; }
       clampT(); applyZoom(anim); };
-    const resetZoom = () => { s = 1; tx = ty = 0; imgs.forEach(im => { im.style.transition = 'none'; im.style.transform = ''; }); pv.classList.remove('is-zoomed'); setHint(); };
+    const resetZoom = () => { s = 1; tx = ty = 0; imgs.concat(overs).forEach(im => { im.style.transition = 'none'; im.style.transform = ''; }); pv.classList.remove('is-zoomed'); setHint(); };
     const fill = () => {
       const k = [wrap(i - 1), i, wrap(i + 1)];
-      imgs.forEach((im, n) => { const a = set[k[n]]; if (im.getAttribute('src') !== a.getAttribute('href')) im.src = a.getAttribute('href'); im.alt = n === 1 ? (a.dataset.cap || '') : ''; });
+      imgs.forEach((im, n) => { const a = set[k[n]]; if (im.getAttribute('src') !== a.getAttribute('href')) im.src = a.getAttribute('href'); im.alt = n === 1 ? (a.dataset.cap || '') : '';
+        const t = a.dataset.over || ''; overs[n].hidden = !t; $('span', overs[n]).textContent = t; layoutOver(n); });
       const a = set[i];
       num.textContent = (i + 1) + ' / ' + set.length;
       cap.textContent = a.dataset.cap || '';
@@ -528,7 +538,7 @@ const DOTFIT = {
       const ev = a.closest('.ev'); title.textContent = ev ? ($('.ev__title', ev)?.firstChild?.textContent || '').trim() : '';
       thumbs.innerHTML = set.map((x, n) => '<button type="button" role="tab" aria-label="Photo ' + (n + 1) + '"><img src="' + x.getAttribute('href') + '" alt="" loading="lazy"></button>').join('');
       pv.hidden = false; document.documentElement.style.overflow = 'hidden';
-      W = stage.clientWidth; resetZoom(); fill(); place();
+      W = stage.clientWidth; resetZoom(); fill(); place(); requestAnimationFrame(() => [0, 1, 2].forEach(layoutOver));
       requestAnimationFrame(() => pv.classList.add('is-open'));
       $('.pv__x', pv).focus({ preventScroll: true });
     };
@@ -550,7 +560,7 @@ const DOTFIT = {
     document.addEventListener('keydown', e => { if (pv.hidden) return;
       if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
       else if (e.key === '+' || e.key === '=') zoomTo(s * 1.5, 0, 0, true); else if (e.key === '-') zoomTo(s / 1.5, 0, 0, true); });
-    addEventListener('resize', () => { if (pv.hidden) return; W = stage.clientWidth; place(); clampT(); applyZoom(); });
+    addEventListener('resize', () => { if (pv.hidden) return; W = stage.clientWidth; place(); clampT(); applyZoom(); [0, 1, 2].forEach(layoutOver); });
 
     // ── gestures (pointer events: touch, pen and mouse) ──
     const pts = new Map();
