@@ -2744,3 +2744,16 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
   font-family:"Noto Sans Devanagari","Mukta","Hind",var(--f-body,system-ui),sans-serif;font-weight:800;line-height:1.15;color:#fff;
   text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.45)}
 .pv.is-open .pv__slide:nth-child(2) .pv__over{animation:pvIn .45s var(--ease) both}
+
+/* Privacy policy / legal text */
+.legal__in{max-width:760px}
+.legal__date{display:inline-block;margin:0 0 1.6rem;padding:.35rem .8rem;border-radius:999px;background:rgba(188,214,65,.18);color:var(--lime-ink);font-size:.8rem;font-weight:700}
+.legal h2{margin:2.2rem 0 .7rem;font-family:var(--f-display);font-size:clamp(1.15rem,2.4vw,1.45rem);letter-spacing:.01em;text-transform:uppercase}
+.legal h2:first-of-type{margin-top:0}
+.legal p,.legal li{font-size:1rem;line-height:1.7;color:#3a3d31}
+.legal ul{margin:.4rem 0 0;padding-left:1.2rem}
+.legal li{margin:.45rem 0}
+.legal li::marker{color:var(--lime-ink)}
+.legal a{color:inherit;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:3px}
+.foot__base a{color:inherit;opacity:.85;text-decoration:none}
+.foot__base a:hover{opacity:1;color:var(--lime)}
