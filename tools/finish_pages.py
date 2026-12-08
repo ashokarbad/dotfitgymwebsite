@@ -10,7 +10,8 @@ build script (tools/_blocks.py registers it), or by hand:
    Canonical and og:url tags and sitemap.xml get the clean form too.
 2. Versioned CSS/JS links (dotfit.css?v=<hash>), so phones load the new
    file after a change instead of an old saved copy.
-3. Footer "Last updated <date> · <code>" label: the code is a fingerprint of
+3. Footer "Last updated <date> · <code>" label (hidden from visitors; visible
+   in the page source): the code is a fingerprint of
    the whole site (pages, CSS/JS, images), so it changes with every change
    and shows which version is live. The date only moves when the code does.
 Safe to re-run."""
@@ -85,7 +86,8 @@ def stamp_version():
     if not date:
         date = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
     d = datetime.date.fromisoformat(date)
-    label = '<span class="foot__ver" data-ver="%s" data-date="%s">Last updated %d %s %d · %s</span>' % (
+    # hidden: not shown to visitors, but still in the page source to check which version is live
+    label = '<span class="foot__ver" data-ver="%s" data-date="%s" hidden>Last updated %d %s %d · %s</span>' % (
         code, date, d.day, d.strftime("%b"), d.year, code)
     n = 0
     for page, html in texts.items():
