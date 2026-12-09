@@ -47,7 +47,7 @@ def section(d):
     if d.get("class_id"):
         cls = next((c for c in load("classes.json")["classes"] if c["id"] == d["class_id"]), None)
         if cls:
-            sched = [{"label": cls["name"] if len(cls["batches"]) == 1 else "%s · %s" % (cls["name"], b["label"].replace(" Batch", "")),
+            sched = [{"label": cls["name"] if len(cls["batches"]) == 1 else b["label"].replace(" Batch", ""),
                       "days": " · ".join(DAYS[x] for x in b["days"]) + ({"paid": " · Paid", "free": " · Free"}.get(b.get("fee"), "")), "time": "%s – %s" % (b["start"], b["end"])} for b in cls["batches"]]
     t = d.get("teacher") or {}
     rows = "".join('<div class="ptx__wrow"><p class="ptx__wlabel">%s</p><p>%s<span>%s</span></p><p>%s<span>%s</span></p></div>' % (
