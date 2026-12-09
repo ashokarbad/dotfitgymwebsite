@@ -90,7 +90,7 @@ def class_card(c, i):
     return (
         '<article class="ttc rv" data-cat="%s" data-days="%s" style="--i:%d">'
         '<div class="ttc__top"><span class="ttc__ico"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span>'
-        '<div><h3>%s</h3><span class="ttc__level">%s</span><span class="ttc__today">On today</span></div></div>'
+        '<div><h3>%s</h3><span class="ttc__level">%s</span></div></div>'
         '<div class="ttc__batches">%s</div>'
         '</article>' % (esc(c["category"]), " ".join(all_days), i % 3, icon, esc(c["name"]), esc(c["level"]),
                         "".join(batch_html(b, k, c["id"]) for k, b in enumerate(c["batches"]))))
