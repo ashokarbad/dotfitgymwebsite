@@ -101,7 +101,8 @@ def section(d):
         "tag": esc(d.get("card_tag") or d["eyebrow"]),
         "daytext": rs(d["day_text"]), "rates": rates,
         "pts": '<ul class="ptx__mini">%s</ul>' % "".join("<li>%s</li>" % rs(x) for x in pts) if pts else "",
-        "price": ('<p class="ptx__price"><span class="ptx__cur">₹</span><b>%s</b><span class="ptx__per">%s</span></p>' % (inr(d["day_price"]).lstrip("₹"), esc(d["day_period"])))
+        "price": (('<p class="ptx__price"><span class="ptx__cur">₹</span><b>%s</b><span class="ptx__per">%s</span></p>' % (inr(d["day_price"]).lstrip("₹"), esc(d["day_period"])))
+                  if str(d["day_price"]).strip().isdigit() else '<p class="ptx__price ptx__price--ask"><b>%s</b></p>' % esc(d["day_price"]))
                  if str(d.get("day_price", "")).strip() else '<p class="ptx__price ptx__price--ask"><b>Ask for price</b></p>',
         "msg": msg, "wa": WA, "cta": esc(d.get("cta_label", "Book on WhatsApp")), "call": call,
         "try": esc(d.get("trial") or d.get("class_id") or ("pt" if d["block"] == "PERSONAL-TRAINING" else "gym"))}

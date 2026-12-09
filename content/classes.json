@@ -4,7 +4,7 @@
     "Edit this file, then run: python3 tools/build_classes.py",
     "",
     "FINAL timetable, taken from the printed Dotfit timetable (Mon-Sat; no classes on Sunday).",
-    "Class names, days, times and the Paid / Free tags are exactly as printed.",
+    "Class names, days, times and the Paid / Free tags are as printed; Bollybeats is also marked Free (confirmed).",
     "Instructor names are NOT on the timetable: 'Instructor: [Instructor Name]' stays hidden until a real name goes in.",
     "",
     "day codes: mon tue wed thu fri sat sun",
@@ -192,7 +192,8 @@
           "start": "7:30 PM",
           "end": "8:30 PM",
           "time_of_day": "evening",
-          "instructor": "[Instructor Name]"
+          "instructor": "[Instructor Name]",
+          "fee": "free"
         }
       ]
     }

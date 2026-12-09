@@ -3,16 +3,16 @@
     "Bollybeats section on services.html (#bollywood).",
     "Edit this file, then run: python3 tools/build_programs.py",
     "Days and times come from the Bollybeats class in content/classes.json (printed timetable: Thursday 7:30-8:30 PM). Aero Bollybeats (Wednesday 8-9 AM) is listed on the Classes page.",
-    "PRICES ARE PLACEHOLDERS (Rs 1,800 / Rs 4,800), set as a guide. Replace with the real fees."
+    "Bollybeats is FREE (confirmed). A non-number in day_price / rates shows as plain text, e.g. 'Free'."
   ],
   "block": "BOLLYWOOD",
   "flip": false,
   "eyebrow": "Bollybeats",
   "title": "Dance it out,<br>Bollywood style.",
   "lede": "A high-energy dance workout to Bollywood hits: easy routines, a full-body sweat, and you'll leave smiling.",
-  "day_price": "1800",
-  "day_period": "for 1 month",
-  "day_text": "A Thursday evening class. No dance experience needed.",
+  "day_price": "Free",
+  "day_period": "",
+  "day_text": "A free Thursday evening class. No dance experience needed.",
   "session_length": "",
   "card_tag": "Bollybeats",
   "card_points": [],
@@ -20,14 +20,9 @@
   "class_id": "bollybeats",
   "rates": [
     {
-      "name": "1 month",
-      "price": "1800",
-      "period": "for 1 month"
-    },
-    {
-      "name": "3 months",
-      "price": "4800",
-      "period": "for 3 months"
+      "name": "Bollybeats",
+      "price": "Free",
+      "period": ""
     }
   ],
   "included": [
@@ -46,7 +41,6 @@
   "wa_intro": "I'd like to join the *Bollybeats* class (Thursday, 7:30–8:30 PM).",
   "wa_asks": [
     "Batch timings",
-    "Fees",
     "How to join"
   ]
 }
