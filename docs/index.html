@@ -17,13 +17,11 @@
 <meta name="theme-color" content="#0B0C08">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="images/hero-bg-m.webp" type="image/webp" media="(max-width:700px)">
 <link rel="preload" as="image" href="images/hero-bg.webp" type="image/webp" media="(min-width:701px)">
 <!-- DOTFIT:CRIT BEGIN -->
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>*,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#0F100B;color:#E9EBE1;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -51,9 +49,12 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
   .nav__links li{border-bottom:1px solid rgba(255,255,255,.1)}
   .nav__links a{display:block;padding:.8rem 0;font-size:1rem}
   .burger{display:block}
-}</style>
+}
+@keyframes dfshim{to{background-position:-200% 0}}
+img[loading=lazy]{background:linear-gradient(100deg,#171810 30%,#25271a 50%,#171810 70%) 0 0/200% 100%;animation:dfshim 1.3s linear infinite}
+@media(prefers-reduced-motion:reduce){img[loading=lazy]{animation:none}}</style>
 <!-- DOTFIT:CRIT END -->
-<link rel="stylesheet" href="assets/css/dotfit.css?v=8a8bafd1">
+<link rel="stylesheet" href="assets/css/dotfit.css?v=c0965983">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Gym","LocalBusiness"],"@id":"https://dotfit.in/#gym","name":"Dotfit Fitness","slogan":"Stronger. Fitter. Better.","image":"https://dotfit.in/assets/img/dotfit-logo.png","logo":"https://dotfit.in/assets/img/dotfit-logo.png","url":"https://dotfit.in/","telephone":"+919822843366","address":{"@type":"PostalAddress","streetAddress":"Srushti Elegance, 5th Floor, Old Baner-Balewadi Road, near Prathamesh Park, Balewadi Phata","addressLocality":"Baner, Pune","addressRegion":"Maharashtra","postalCode":"411045","addressCountry":"IN"},"hasMap":"https://maps.app.goo.gl/fq2DvLizS3UX4j9V6","sameAs":["https://www.instagram.com/dotfit.fitness/","https://www.facebook.com/DotfitFitness"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"06:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"11:00"}]}</script>
 
 </head>
@@ -355,7 +356,7 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
 
     <div class="foot__base">
       <span>© 2026 Dotfit Fitness. All Rights Reserved.</span>
-      <span class="foot__ver" data-ver="ae90ac9" data-date="2026-12-09" hidden>Last updated 9 Dec 2026 · ae90ac9</span>
+      <span class="foot__ver" data-ver="0e84947" data-date="2026-12-09" hidden>Last updated 9 Dec 2026 · 0e84947</span>
       <a href="privacy">Privacy policy</a>
       <span>#stayfitwithdotfit</span>
     </div>

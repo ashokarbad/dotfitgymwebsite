@@ -64,6 +64,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 # Correct content types
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType font/woff2 .woff2
   AddType image/svg+xml .svg
   AddType application/manifest+json .webmanifest
 </IfModule>
@@ -87,6 +88,7 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType text/javascript "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/webp "access plus 1 month"

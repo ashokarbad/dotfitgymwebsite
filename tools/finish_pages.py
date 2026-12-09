@@ -31,18 +31,19 @@ def clean(html):
     return html
 
 CRIT_RE = re.compile(r'<!-- DOTFIT:CRIT BEGIN -->.*?<!-- DOTFIT:CRIT END -->\n?', re.S)
-FONT_RE = re.compile(r'(?<!<noscript>)<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">')
+GFONT = re.compile(r'<link rel="preconnect" href="https://fonts\.g[a-z]+\.com"[^>]*>\n?|<link href="https://fonts\.googleapis\.com/css2\?[^>]*>\n?|<noscript><link href="https://fonts\.googleapis\.com[^>]*></noscript>\n?')
 CSS_LINK = re.compile(r'<link rel="stylesheet" href="assets/css/dotfit\.css')
+PRELOAD = "".join('<link rel="preload" href="assets/fonts/%s" as="font" type="font/woff2" crossorigin>\n' % f for f in ("archivo-latin-wdth-normal.woff2", "figtree-latin-wght-normal.woff2"))
 
 def head_safety(html):
     """Slow-network safety: inline a tiny style so the page is readable
-    before dotfit.css arrives, and load Google Fonts without blocking."""
+    before dotfit.css arrives, preload the self-hosted fonts, drop any Google Fonts link."""
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "critical.css"), encoding="utf-8") as fh:
         css = re.sub(r"/\*.*?\*/\s*", "", fh.read(), flags=re.S).strip()
     html = CRIT_RE.sub("", html)
-    block = "<!-- DOTFIT:CRIT BEGIN -->\n<style>%s</style>\n<!-- DOTFIT:CRIT END -->\n" % css
+    html = GFONT.sub("", html)
+    block = "<!-- DOTFIT:CRIT BEGIN -->\n%s<style>%s</style>\n<!-- DOTFIT:CRIT END -->\n" % (PRELOAD, css)
     html = CSS_LINK.sub(lambda m: block + m.group(0), html, count=1)
-    html = FONT_RE.sub(lambda m: '<link href="%s" rel="stylesheet" media="print" onload="this.media=\'all\'">\n<noscript><link href="%s" rel="stylesheet"></noscript>' % (m.group(1), m.group(1)), html)
     return html
 
 def main():

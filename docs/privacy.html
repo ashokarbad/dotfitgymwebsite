@@ -17,11 +17,9 @@
 <meta name="theme-color" content="#0B0C08">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@300..900&display=swap" rel="stylesheet"></noscript>
 <!-- DOTFIT:CRIT BEGIN -->
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>*,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#0F100B;color:#E9EBE1;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -49,9 +47,12 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
   .nav__links li{border-bottom:1px solid rgba(255,255,255,.1)}
   .nav__links a{display:block;padding:.8rem 0;font-size:1rem}
   .burger{display:block}
-}</style>
+}
+@keyframes dfshim{to{background-position:-200% 0}}
+img[loading=lazy]{background:linear-gradient(100deg,#171810 30%,#25271a 50%,#171810 70%) 0 0/200% 100%;animation:dfshim 1.3s linear infinite}
+@media(prefers-reduced-motion:reduce){img[loading=lazy]{animation:none}}</style>
 <!-- DOTFIT:CRIT END -->
-<link rel="stylesheet" href="assets/css/dotfit.css?v=8a8bafd1">
+<link rel="stylesheet" href="assets/css/dotfit.css?v=c0965983">
 
 </head>
 <body>
@@ -97,7 +98,7 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
       <li><b>No sign-ups, no analytics, no ads.</b> We have not added analytics, advertising cookies or tracking pixels to this website, and you never need an account.</li>
       <li><b>The trial form does not store anything.</b> When you press “Request this slot”, the form opens WhatsApp with a message containing what you typed (name, phone number, trial type, day and time, and any note). Nothing is sent until you press send in WhatsApp, and nothing is saved on this website.</li>
       <li><b>Hosting.</b> The website is hosted by GoDaddy. Like every host, it keeps short technical logs (such as IP address, browser type and the pages requested) to keep the site running and secure, and its security check may set a small cookie to tell real visitors from automated bots.</li>
-      <li><b>Google services.</b> The website’s fonts come from Google Fonts, so Google receives your IP address and browser details when a page loads. The map on our <a href="contact">Contact</a> page is Google Maps; when it loads, Google may set its own cookies. Both follow <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
+      <li><b>Google Maps.</b> The map on our <a href="contact">Contact</a> page comes from Google; when it loads, Google receives your IP address and browser details and may set its own cookies. It follows <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
     </ul>
 
     <h2>What we collect at the gym and on WhatsApp</h2>
@@ -121,7 +122,7 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
     <ul>
       <li>Dotfit staff, trainers and our nutritionist, only as much as they need to look after you.</li>
       <li>WhatsApp (Meta), which carries the messages you send us under its own privacy policy.</li>
-      <li>GoDaddy (our website host) and Google (fonts and the map), only as described above.</li>
+      <li>GoDaddy (our website host) and Google (the map), only as described above.</li>
       <li>Authorities, only if the law requires it.</li>
     </ul>
 
@@ -224,7 +225,7 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
 
     <div class="foot__base">
       <span>© 2026 Dotfit Fitness. All Rights Reserved.</span>
-      <span class="foot__ver" data-ver="ae90ac9" data-date="2026-12-09" hidden>Last updated 9 Dec 2026 · ae90ac9</span>
+      <span class="foot__ver" data-ver="0e84947" data-date="2026-12-09" hidden>Last updated 9 Dec 2026 · 0e84947</span>
       <a href="privacy">Privacy policy</a>
       <span>#stayfitwithdotfit</span>
     </div>

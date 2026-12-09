@@ -29,3 +29,7 @@ h1{font-size:clamp(2rem,9vw,3.4rem)}
   .nav__links a{display:block;padding:.8rem 0;font-size:1rem}
   .burger{display:block}
 }
+/* Shimmer while photos load (opaque photos only: lazy-loaded content images) */
+@keyframes dfshim{to{background-position:-200% 0}}
+img[loading=lazy]{background:linear-gradient(100deg,#171810 30%,#25271a 50%,#171810 70%) 0 0/200% 100%;animation:dfshim 1.3s linear infinite}
+@media(prefers-reduced-motion:reduce){img[loading=lazy]{animation:none}}
