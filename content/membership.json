@@ -74,8 +74,14 @@
     {
       "name": "Nutrition consultation",
       "price": "1000",
-      "period": "per consult",
+      "period": "per session",
       "text": "Sit down with our nutritionist for a plan built around your kitchen."
+    },
+    {
+      "name": "Nutrition plan",
+      "price": "2700",
+      "period": "for 3 months",
+      "text": "Three months with our nutritionist: your plan, with follow-ups as your training changes."
     },
     {
       "name": "Online personal training",

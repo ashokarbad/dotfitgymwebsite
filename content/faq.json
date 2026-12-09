@@ -81,7 +81,7 @@
       "items": [
         [
           "Do you have a nutritionist?",
-          "Yes, an in-house nutritionist. A consultation is {nutrition_fee}, and the plan is built around what you actually eat. [Nutrition](nutrition.html)."
+          "Yes, an in-house nutritionist. Sessions are {nutrition_fee}, or {nutrition_plan_fee}. The plan is built around what you actually eat. [Nutrition](nutrition.html)."
         ],
         [
           "Do you sell protein and supplements?",

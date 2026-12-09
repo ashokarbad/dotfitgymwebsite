@@ -51,6 +51,7 @@ def tokens():
                               for i, f in enumerate(load("facilities.json")["items"])),
         "products": listing(brands) + " whey protein",
         "nutrition_fee": rate(addon.get("nutrition consultation")),
+        "nutrition_plan_fee": rate(addon.get("nutrition plan")),
         "dpl_season": "Season 10" if not dpl else re.sub(r"^DPL\s+", "", dpl["name"]),
     }
 

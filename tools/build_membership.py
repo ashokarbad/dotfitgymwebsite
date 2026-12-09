@@ -151,6 +151,11 @@ def main():
             for a in d["addons"])
     fine = '\n<p class="small rv" style="margin-top:1.6rem;max-width:64ch">%s</p>' % esc(d["fine_print"]) if d.get("fine_print") else ""
     offers = offers_html(d, plans, "#trial")
+    nut = [a for a in d.get("addons", []) if a["name"].lower().startswith("nutrition")]
+    if nut:
+        put("nutrition.html", "NUTRITION_FEES", '<div class="addons rv" style="margin-top:2rem">%s</div>' % "".join(
+            '<div class="addon"><h3>%s</h3><p>%s</p><b>%s</b></div>' % (esc(a["name"]), esc(a.get("text", "")), esc(inr(a["price"]) + " " + a.get("period", "")))
+            for a in nut))
     put("membership.html", "PLANS", plans_html + ("\n" + offers if offers else "") + addons + fine)
 
     # Home shows the plans only; the upgrade offer lives on membership.html
