@@ -2762,3 +2762,5 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .plans__offers{text-align:center;margin:1.6rem 0 0;color:rgba(255,255,255,.78);font-size:.95rem;font-weight:600}
 .plans__offers + .plans__trial{margin-top:.55rem}
 .plx--light .plans__offers{color:var(--ink)}
+/* Long plan names must not run under the "Best value" badge */
+.plan--hi .plan__name{padding-right:6.6rem}

@@ -3,10 +3,10 @@
   "plans": [
     {
       "id": "monthly",
-      "name": "Monthly",
+      "name": "Kickstart Pass",
       "price": "2999",
-      "period": "per month",
-      "tagline": "Start without a long commitment.",
+      "period": "for 1 month",
+      "tagline": "Begin your fitness journey with a powerful, one-month introduction to our facilities and classes.",
       "features": [
         "Full gym floor access",
         "Trainer-guided starting plan",
@@ -17,12 +17,12 @@
     },
     {
       "id": "quarterly",
-      "name": "Quarterly",
+      "name": "Momentum Package",
       "price": "5999",
       "period": "for 3 months",
-      "tagline": "Long enough to see real change.",
+      "tagline": "Build momentum and see real progress with three months of dedicated workouts and support.",
       "features": [
-        "Everything in Monthly",
+        "Everything in Kickstart Pass",
         "Progress check-in with a trainer",
         "Group classes"
       ],
@@ -31,12 +31,12 @@
     },
     {
       "id": "half-yearly",
-      "name": "Half-yearly",
+      "name": "Transformation Plan",
       "price": "8999",
       "period": "for 6 months",
-      "tagline": "For people building a habit.",
+      "tagline": "Commit to a six-month journey to transform your body and lifestyle with expert guidance.",
       "features": [
-        "Everything in Quarterly",
+        "Everything in Momentum Package",
         "Nutrition consultation",
         "Membership freeze option"
       ],
@@ -45,12 +45,12 @@
     },
     {
       "id": "annual",
-      "name": "Annual",
+      "name": "Commitment Club",
       "price": "11999",
       "period": "for 12 months",
-      "tagline": "Your full year, at the lowest rate.",
+      "tagline": "Join the club for a year of unparalleled access to all our facilities and premium services.",
       "features": [
-        "Everything in Half-yearly",
+        "Everything in Transformation Plan",
         "Priority batch booking",
         "Member events: DPL, treks, challenges"
       ],
