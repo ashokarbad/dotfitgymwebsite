@@ -2,7 +2,7 @@
   "_readme": [
     "Bollybeats section on services.html (#bollywood).",
     "Edit this file, then run: python3 tools/build_programs.py",
-    "Days and times come from the Bollybeats class in content/classes.json (printed timetable: Thursday 7:30-8:30 PM). Aero Bollybeats (Wednesday 8-9 AM) is listed on the Classes page.",
+    "Days and times come from the Bollybeats class in content/classes.json (Thursday 7:30-8:30 PM and Saturday 7-8 PM).",
     "Bollybeats is FREE (confirmed). A non-number in day_price / rates shows as plain text, e.g. 'Free'."
   ],
   "block": "BOLLYWOOD",
@@ -12,7 +12,7 @@
   "lede": "A high-energy dance workout to Bollywood hits: easy routines, a full-body sweat, and you'll leave smiling.",
   "day_price": "Free",
   "day_period": "",
-  "day_text": "A free Thursday evening class. No dance experience needed.",
+  "day_text": "Free evening classes on Thursday and Saturday. No dance experience needed.",
   "session_length": "",
   "card_tag": "Bollybeats",
   "card_points": [],
@@ -38,7 +38,7 @@
     "Weight loss",
     "Beginners"
   ],
-  "wa_intro": "I'd like to join the *Bollybeats* class (Thursday, 7:30–8:30 PM).",
+  "wa_intro": "I'd like to join the *Bollybeats* class (Thursday 7:30–8:30 PM, or Saturday 7:00–8:00 PM).",
   "wa_asks": [
     "Batch timings",
     "How to join"

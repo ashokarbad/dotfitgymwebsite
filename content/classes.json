@@ -3,7 +3,7 @@
     "Class schedule for classes.html and the home page 'Find Your Class' preview.",
     "Edit this file, then run: python3 tools/build_classes.py",
     "",
-    "FINAL timetable, taken from the printed Dotfit timetable (Mon-Sat; no classes on Sunday).",
+    "FINAL timetable, confirmed by the gym on 9 Dec 2026 (Mon-Sat; no classes on Sunday). Circuit Training and Aero Bollybeats are not on the final list, so they were removed.",
     "Class names, days, times and the Paid / Free tags are as printed; Bollybeats is also marked Free (confirmed).",
     "Instructor names are NOT on the timetable: 'Instructor: [Instructor Name]' stays hidden until a real name goes in.",
     "",
@@ -24,10 +24,6 @@
     [
       "zumba",
       "Zumba"
-    ],
-    [
-      "circuit-training",
-      "Circuit Training"
     ],
     [
       "bollywood",
@@ -63,7 +59,7 @@
             "sat"
           ],
           "start": "6:30 AM",
-          "end": "7:30 AM",
+          "end": "8:30 AM",
           "time_of_day": "morning",
           "instructor": "[Instructor Name]",
           "fee": "paid"
@@ -73,8 +69,8 @@
           "days": [
             "sat"
           ],
-          "start": "8:30 AM",
-          "end": "9:30 AM",
+          "start": "8:00 AM",
+          "end": "9:00 AM",
           "time_of_day": "morning",
           "instructor": "[Instructor Name]",
           "fee": "free"
@@ -96,6 +92,16 @@
           "start": "8:00 AM",
           "end": "9:00 AM",
           "time_of_day": "morning",
+          "instructor": "[Instructor Name]"
+        },
+        {
+          "label": "Evening Batch",
+          "days": [
+            "wed"
+          ],
+          "start": "8:00 PM",
+          "end": "9:00 PM",
+          "time_of_day": "evening",
           "instructor": "[Instructor Name]"
         }
       ]
@@ -130,54 +136,6 @@
       ]
     },
     {
-      "id": "circuit-training",
-      "name": "Circuit Training",
-      "category": "circuit-training",
-      "level": "All levels",
-      "confirmed": true,
-      "batches": [
-        {
-          "label": "Morning Batch",
-          "days": [
-            "thu"
-          ],
-          "start": "7:30 AM",
-          "end": "8:30 AM",
-          "time_of_day": "morning",
-          "instructor": "[Instructor Name]"
-        },
-        {
-          "label": "Evening Batch",
-          "days": [
-            "mon"
-          ],
-          "start": "7:30 PM",
-          "end": "8:30 PM",
-          "time_of_day": "evening",
-          "instructor": "[Instructor Name]"
-        }
-      ]
-    },
-    {
-      "id": "aero-bollybeats",
-      "name": "Aero Bollybeats",
-      "category": "bollywood",
-      "level": "All levels",
-      "confirmed": true,
-      "batches": [
-        {
-          "label": "Morning Batch",
-          "days": [
-            "wed"
-          ],
-          "start": "8:00 AM",
-          "end": "9:00 AM",
-          "time_of_day": "morning",
-          "instructor": "[Instructor Name]"
-        }
-      ]
-    },
-    {
       "id": "bollybeats",
       "name": "Bollybeats",
       "category": "bollywood",
@@ -191,6 +149,17 @@
           ],
           "start": "7:30 PM",
           "end": "8:30 PM",
+          "time_of_day": "evening",
+          "instructor": "[Instructor Name]",
+          "fee": "free"
+        },
+        {
+          "label": "Saturday Evening Batch",
+          "days": [
+            "sat"
+          ],
+          "start": "7:00 PM",
+          "end": "8:00 PM",
           "time_of_day": "evening",
           "instructor": "[Instructor Name]",
           "fee": "free"
