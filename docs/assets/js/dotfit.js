@@ -725,14 +725,14 @@ const DOTFIT = {
       if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h + (+m[2]) / 60; };
     const dur = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return (H ? H + 'h ' : '') + M + 'm'; };
 
-    // Day strip: date under each day, "Today" under today
+    // Day strip: date under each day; today is marked by its outline only
     const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     const base = new Date(ymd + 'T00:00:00');
     $$('.tt-day[data-classday]').forEach(b => {
       const k = b.dataset.classday; if (k === 'all') return;
       const ahead = (KEYS.indexOf(k) - now.day + 7) % 7;
       const d = new Date(base); d.setDate(base.getDate() + ahead);
-      b.querySelector('small').textContent = ahead === 0 ? 'Today' : d.getDate() + ' ' + d.toLocaleDateString('en-IN', { month: 'short' });
+      b.querySelector('small').textContent = d.getDate() + ' ' + d.toLocaleDateString('en-IN', { month: 'short' });
       if (ahead === 0) b.classList.add('is-today');
     });
     $$('.ttb__week i[data-d="' + todayKey + '"]').forEach(i => i.classList.add('is-today'));
