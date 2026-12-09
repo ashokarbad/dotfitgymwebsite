@@ -53,12 +53,6 @@ def plan_card(p, trial_href, i=0, base_monthly=None, offer=None):
         if months > 1:
             per += ' <b>· %s/mo</b>' % inr(round(amount / months))
         price_html += '<p class="plan__per">%s</p>' % per
-        if base_monthly and months > 1 and base_monthly * months > amount:
-            saved = base_monthly * months - amount
-            price_html += ('<span class="plan__save">Save %s <i>· %d%%</i></span>'
-                           % (inr(saved), round(saved * 100 / (base_monthly * months))))
-        else:
-            price_html += '<span class="plan__save plan__save--none">Pay month to month</span>'
     else:
         price_html = ('<div class="plan__price plan__price--ask">Ask for price</div>'
                       '<p class="plan__per">%s</p>' % esc(p.get("period", "")))
@@ -135,7 +129,9 @@ def offers_html(d, plans, trial_href):
 def grid(plans, trial_href, trial_note=False, offers=()):
     base = next((num(p.get("price")) for p in plans if int(p.get("months") or 0) == 1), None)
     by_plan = {o.get("plan"): o for o in offers}
-    note = ('\n<p class="plans__trial">Not sure yet? <a href="%s">Book a trial first →</a></p>' % trial_href) if trial_note else ""
+    note = '\n<p class="plans__offers">For current offers, please contact the front desk.</p>'
+    if trial_note:
+        note += '\n<p class="plans__trial">Not sure yet? <a href="%s">Book a trial first →</a></p>' % trial_href
     return ('<div class="plans" data-plans>\n%s\n</div>\n<p class="plans__hint">Swipe to compare plans →</p>%s'
             % ("\n".join(plan_card(p, trial_href, i, base, by_plan.get(p["id"])) for i, p in enumerate(plans)), note))
 

@@ -1,11 +1,10 @@
 {
-  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically. Offers: each entry in \"offers\" points at a plan by id; the totals, per-month rate and comparison with the Annual plan are calculated from the plan prices. Delete an entry to take the offer off the site.",
+  "_readme": "Edit this file, then run: python3 tools/build_membership.py  — it rewrites the plans and the trial booking slots on membership.html and the plan preview on index.html. Leave a price as \"\" and the card shows 'Ask for price' instead of a number. Each plan has \"months\": the per-month price and the saving against the 1-month plan are worked out from it automatically.",
   "plans": [
     {
       "id": "monthly",
       "name": "Monthly",
-      "was": "3000",
-      "price": "2000",
+      "price": "2999",
       "period": "per month",
       "tagline": "Start without a long commitment.",
       "features": [
@@ -19,8 +18,7 @@
     {
       "id": "quarterly",
       "name": "Quarterly",
-      "was": "7500",
-      "price": "5000",
+      "price": "5999",
       "period": "for 3 months",
       "tagline": "Long enough to see real change.",
       "features": [
@@ -34,8 +32,7 @@
     {
       "id": "half-yearly",
       "name": "Half-yearly",
-      "was": "10500",
-      "price": "7000",
+      "price": "8999",
       "period": "for 6 months",
       "tagline": "For people building a habit.",
       "features": [
@@ -49,8 +46,7 @@
     {
       "id": "annual",
       "name": "Annual",
-      "was": "15000",
-      "price": "10000",
+      "price": "11999",
       "period": "for 12 months",
       "tagline": "Your full year, at the lowest rate.",
       "features": [
@@ -88,7 +84,7 @@
       "text": "Your program, check-ins and tracking, wherever you are."
     }
   ],
-  "fine_print": "Standard rates, shown as a guide. Prices, inclusions and current offers are confirmed at the front desk when you join.",
+  "fine_print": "Standard rates, shown as a guide. For current offers, please contact the front desk. Prices and inclusions are confirmed at the front desk when you join.",
   "trial": {
     "title": "Book your trial",
     "note": "No commitment. Pick a day and a time, and a trainer will be waiting for you.",
@@ -166,17 +162,5 @@
       ]
     },
     "class_types": true
-  },
-  "offers": [
-    {
-      "id": "quarter-to-year",
-      "plan": "quarterly",
-      "extra_months": 9,
-      "window_days": 30,
-      "tag": "Upgrade offer",
-      "title": "Start with 3 months. Turn it into a full year.",
-      "text": "Join on the Quarterly plan. Pay for your next membership within your first month, and the same amount gets you 9 months instead of 3 — a full year in total.",
-      "terms": "Second payment must be made within 30 days of joining. Applies to the Quarterly plan. Ask the front desk for full terms."
-    }
-  ]
+  }
 }
