@@ -1,24 +1,23 @@
 {
   "_readme": [
-    "Bollywood dance section on services.html (#bollywood).",
+    "Bollybeats section on services.html (#bollywood).",
     "Edit this file, then run: python3 tools/build_programs.py",
-    "Days and times come from the Bollywood class in content/classes.json (currently a SAMPLE: Mon/Wed/Fri 8-9 PM).",
-    "Add teacher (photo, name, role) like yoga.json when you have the instructor's photo.",
+    "Days and times come from the Bollybeats class in content/classes.json (printed timetable: Thursday 7:30-8:30 PM). Aero Bollybeats (Wednesday 8-9 AM) is listed on the Classes page.",
     "PRICES ARE PLACEHOLDERS (Rs 1,800 / Rs 4,800), set as a guide. Replace with the real fees."
   ],
   "block": "BOLLYWOOD",
   "flip": false,
-  "eyebrow": "Bollywood dance",
+  "eyebrow": "Bollybeats",
   "title": "Dance it out,<br>Bollywood style.",
   "lede": "A high-energy dance workout to Bollywood hits: easy routines, a full-body sweat, and you'll leave smiling.",
   "day_price": "1800",
   "day_period": "for 1 month",
-  "day_text": "Three evening classes a week. No dance experience needed.",
+  "day_text": "A Thursday evening class. No dance experience needed.",
   "session_length": "",
-  "card_tag": "Bollywood dance",
+  "card_tag": "Bollybeats",
   "card_points": [],
-  "cta_label": "Join the Bollywood batch",
-  "class_id": "bollywood",
+  "cta_label": "Join Bollybeats",
+  "class_id": "bollybeats",
   "rates": [
     {
       "name": "1 month",
@@ -44,7 +43,7 @@
     "Weight loss",
     "Beginners"
   ],
-  "wa_intro": "I'd like to join the *Bollywood dance* batch.",
+  "wa_intro": "I'd like to join the *Bollybeats* class (Thursday, 7:30–8:30 PM).",
   "wa_asks": [
     "Batch timings",
     "Fees",

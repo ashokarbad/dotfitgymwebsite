@@ -30,8 +30,11 @@ def tokens():
     online = next((r for r in pt["rates"] if "online" in r["name"].lower()), None)
     DAYS = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
     yc = next(c for c in cls["classes"] if c["id"] == yoga.get("class_id", "yoga"))
-    yb = yc["batches"][0]
-    sched = {"days": ", ".join(DAYS[x] for x in yb["days"]), "time": "%s – %s" % (yb["start"], yb["end"])}
+    AB = {"mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun"}
+    def when(b):
+        t = "%s to %s" % (b["start"].replace(":00", ""), b["end"].replace(":00", ""))
+        return "%s %s%s" % (", ".join(AB[x] for x in b["days"]), t, {"paid": " (paid)", "free": " (free)"}.get(b.get("fee"), ""))
+    yoga_when = listing(when(b) for b in yc["batches"])
     yr = yoga["rates"]
     dpl = next((e for e in load("events.json")["events"] if e.get("activity") == "dpl" and e["name"].lower().startswith("dpl season")), None)
     prods = load("products.json")["products"]
@@ -44,7 +47,7 @@ def tokens():
         "day_pass": rate(addon.get("day pass")),
         "pt_day": "%s %s" % (inr(pt["day_price"]), pt["day_period"]),
         "pt_online": rate(online),
-        "yoga": "%s runs %s, %s. It's %s" % (yc["name"], sched["days"], sched["time"].replace(":00", ""),
+        "yoga": "%s runs %s. Paid yoga is %s" % (yc["name"], yoga_when,
                  " or ".join("%s %s" % (inr(r["price"]), r["period"]) for r in yr)),
         "classes": listing(c["name"] for c in cls["classes"]),
         "facilities": listing((f["name"] if i == 0 else f["name"].lower()) + (" (%s)" % f["note"].lower() if f.get("note") else "")

@@ -2779,3 +2779,8 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .plx--light .plans__offers{color:var(--ink)}
 /* Long plan names must not run under the "Best value" badge */
 .plan--hi .plan__name{padding-right:6.6rem}
+
+/* Paid / Free tag on a class batch */
+.ttb__fee{display:inline-block;margin-left:.15rem;padding:.12rem .5rem;border-radius:4px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.ttb__fee--paid{background:#16170F;color:#fff}
+.ttb__fee--free{background:var(--lime);color:#23241E}

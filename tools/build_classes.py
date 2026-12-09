@@ -57,6 +57,7 @@ ICONS = {
     "weight-training": '<path d="M2 12h2M20 12h2M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/>',
     "functional-training": '<path d="M4 9v6M20 9v6M7 6v12M17 6v12M7 12h10"/>',
     "mobility": '<path d="M6 4v7a6 6 0 0 0 12 0V4M9 20h6M12 17v3"/>',
+    "circuit-training": '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/>',
     "group-training": '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20M17 13.5a3.5 3.5 0 0 1 3.5 3.5V20"/>',
 }
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
@@ -70,16 +71,17 @@ def batch_html(b, i, cid=""):
     days_str = ", ".join(DAY_LABEL[d] for d in b["days"])
     dots = "".join('<i class="%s" data-d="%s" title="%s">%s</i>' % ("on" if d in b["days"] else "", d, DAY_LABEL[d], DOT_LETTER[d])
                    for d in DAY_ORDER)
+    fee = ('<span class="ttb__fee ttb__fee--%s">%s</span>' % (esc(b["fee"]), "Paid" if b["fee"] == "paid" else "Free")) if b.get("fee") in ("paid", "free") else ""
     instr = "" if is_placeholder(b.get("instructor")) else '<p class="ttb__instr">with <b>%s</b></p>' % esc(b["instructor"])
     return (
         '<div class="ttb" data-batch="%s" data-days="%s" data-start="%s" data-end="%s">'
-        '<div class="ttb__head"><span class="ttb__when">%s%s</span><span class="ttb__live" aria-live="polite"></span></div>'
+        '<div class="ttb__head"><span class="ttb__when">%s%s%s</span><span class="ttb__live" aria-live="polite"></span></div>'
         '<p class="ttb__time">%s <span>– %s</span></p>'
         '<div class="ttb__foot"><div class="ttb__week" role="img" aria-label="%s" style="--b:%d">%s</div>'
         '<a class="ttb__book" href="membership.html?class=%s#trial">Book <span aria-hidden="true">→</span></a></div>%s'
         "</div>" % (
             esc(b["time_of_day"]), " ".join(b["days"]), esc(b["start"]), esc(b["end"]),
-            SUN if b["time_of_day"] == "morning" else MOON, esc(b["label"]),
+            SUN if b["time_of_day"] == "morning" else MOON, esc(b["label"]), fee,
             esc(b["start"]), esc(b["end"]), esc(days_str), i, dots, esc(cid), instr))
 
 def class_card(c, i):

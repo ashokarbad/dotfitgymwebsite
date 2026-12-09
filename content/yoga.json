@@ -2,7 +2,7 @@
   "_readme": [
     "Yoga section on services.html (#yoga), from the Iyengar Yoga poster.",
     "Edit this file, then run: python3 tools/build_programs.py",
-    "Confirmed from the poster: Iyengar Yoga, Tue/Thu/Sat 10-11 AM, Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
+    "Class days and times come from the printed timetable (content/classes.json): paid batches Mon/Wed/Fri 10-11 AM and Tue/Thu/Sat 6:30-7:30 AM, plus a free Saturday 8:30-9:30 AM class. Prices from the yoga poster: Rs 2,000 for 1 month, Rs 4,500 for 3 months.",
     "flip: true puts the price card on the left and the information on the right.",
     "class_id: the timetable class (content/classes.json) whose days and times are shown, so both always match.",
     "teacher: photo, name (leave empty until confirmed) and role, shown in the timings box."
@@ -13,7 +13,7 @@
   "lede": "Iyengar Yoga at Dotfit: careful alignment and steady breath, with every pose built step by step for your level.",
   "day_price": "2000",
   "day_period": "for 1 month",
-  "day_text": "Three morning classes a week, Tuesday, Thursday and Saturday.",
+  "day_text": "Paid batches Monday, Wednesday and Friday at 10 AM, or Tuesday, Thursday and Saturday at 6:30 AM. Plus a free class every Saturday.",
   "session_length": "",
   "instructor": "",
   "card_tag": "Iyengar Yoga",
@@ -25,7 +25,7 @@
       "name": "1 month",
       "price": "2000",
       "period": "for 1 month",
-      "text": "Three mornings a week for a month."
+      "text": "One month of paid yoga batches."
     },
     {
       "name": "3 months",
@@ -36,7 +36,7 @@
   ],
   "included": [
     "Iyengar Yoga, focused on alignment",
-    "Three classes a week",
+    "Paid batches six days a week",
     "Breathing and relaxation",
     "Posture, flexibility and balance"
   ],
@@ -47,8 +47,9 @@
     "Calmer mind, better sleep",
     "Rest days for lifters"
   ],
-  "wa_intro": "I'd like to join the *Iyengar Yoga* batch (Tue, Thu, Sat, 10–11 AM).",
+  "wa_intro": "I'd like to join the *Yoga* batch (Mon, Wed, Fri 10–11 AM, or Tue, Thu, Sat 6:30–7:30 AM).",
   "wa_asks": [
+    "Which batch suits my schedule",
     "Start date",
     "Package: 1 month (Rs 2,000) or 3 months (Rs 4,500)",
     "What to bring"
