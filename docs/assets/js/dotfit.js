@@ -757,6 +757,22 @@ const DOTFIT = {
     };
     live(); setInterval(live, 60000);
 
+    // "Book" on a batch: carry the class, the day the visitor picked (or the batch's next day)
+    // and the start time to the booking form, which selects them for the visitor.
+    ttGrid.addEventListener('click', e => {
+      const a = e.target.closest('.ttb__book'); if (!a) return;
+      const b = a.closest('.ttb'), bd = (b.dataset.days || '').split(' ').filter(Boolean), start = toDec(b.dataset.start);
+      let day = st.day;
+      if (!bd.includes(day)) {
+        const ahead = k => { const x = (KEYS.indexOf(k) - now.day + 7) % 7; return x === 0 && start <= now.dec + 1 ? 7 : x; };
+        day = bd.slice().sort((p, q) => ahead(p) - ahead(q))[0];
+      }
+      const hh = String(Math.floor(start)).padStart(2, '0'), mm = String(Math.round((start % 1) * 60)).padStart(2, '0');
+      const [pq, hash] = a.getAttribute('href').split('#'), [path, q] = pq.split('?');
+      const p = new URLSearchParams(q || ''); p.set('day', day); p.set('time', hh + ':' + mm);
+      a.setAttribute('href', path + '?' + p.toString().replace(/%3A/g, ':') + (hash ? '#' + hash : ''));
+    });
+
     // Sliding indicator on the Morning / Evening switch
     const seg = $('#classTimeFilters'), ind = seg && $('.tt-seg__ind', seg);
     const moveInd = () => { const b = $('[aria-pressed="true"]', seg); if (!b || !ind) return;
@@ -812,12 +828,12 @@ const DOTFIT = {
     const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     const base = new Date(ymd + 'T00:00:00');
     // Days and times come from the gym slots, or from the chosen class's batches
-    let days = [], labels = {};
+    let days = [], labels = {}, fees = {};
     const typeSel = $('#t-type');
     const currentClass = () => { const o = typeSel.selectedOptions[0]; return o && o.dataset.class ? cfg.classes[o.dataset.class] : null; };
     const buildDays = () => {
       const cls = currentClass();
-      const map = cls ? cls.slots : cfg.slots; labels = cls ? cls.labels : {};
+      const map = cls ? cls.slots : cfg.slots; labels = cls ? cls.labels : {}; fees = cls ? (cls.fees || {}) : {};
       days = [];
       for (let i = 0; i < 21 && days.length < cfg.daysAhead; i++) {
         const d = new Date(base); d.setDate(base.getDate() + i);
@@ -850,7 +866,7 @@ const DOTFIT = {
       slotBox.innerHTML = x.slots.map((o, k) =>
         '<button type="button" class="filter" aria-pressed="false" data-slot="' + o.s + '" style="--k:' + k + '"' +
         (o.past ? ' disabled aria-disabled="true"' : '') + '>' + label12(o.s) +
-        (labels[o.s] ? '<small>' + labels[o.s] + '</small>' : '') + '</button>').join('');
+        (labels[o.s] ? '<small>' + labels[o.s] + (fees[o.s] ? ' · ' + fees[o.s] : '') + '</small>' : '') + '</button>').join('');
     };
 
     // Preselect what the visitor came for. ?class=zumba / ?try=pt|nutrition|gym
@@ -883,8 +899,17 @@ const DOTFIT = {
     });
     slotBox.addEventListener('click', e => {
       const b = e.target.closest('[data-slot]'); if (!b || b.disabled) return;
-      pick(slotBox, b); inSlot.value = label12(b.dataset.slot) + (labels[b.dataset.slot] ? ' (' + labels[b.dataset.slot].split(' · ')[0] + ')' : ''); $('#f-slot').classList.remove('is-bad');
+      pick(slotBox, b); inSlot.value = label12(b.dataset.slot) + (labels[b.dataset.slot] ? ' (' + labels[b.dataset.slot].split(' · ')[0] + (fees[b.dataset.slot] ? ', ' + fees[b.dataset.slot] : '') + ')' : ''); $('#f-slot').classList.remove('is-bad');
     });
+
+    // From a timetable Book button: also pick the day and the start time that were clicked
+    // (?day=wed&time=10:00). The nearest matching date is chosen; anything missing is skipped.
+    const pDay = qs.get('day'), pTime = qs.get('time');
+    if (pDay && KEYS.includes(pDay)) {
+      const n = days.findIndex(x => KEYS[x.d.getDay()] === pDay);
+      const db = n >= 0 && $('[data-day="' + n + '"]', dayBox);
+      if (db) { db.click(); const sb = pTime && $('[data-slot="' + pTime + '"]', slotBox); if (sb && !sb.disabled) sb.click(); }
+    }
 
     const meter = $('#trialMeter'), stepN = $('#trialStep'), stepT = $('#trialStepText');
     const progress = () => {

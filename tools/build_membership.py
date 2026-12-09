@@ -177,15 +177,16 @@ def main():
         return "%02d:%s" % (h, m.group(2))
     cls_cfg = {}
     for c in classes:
-        slots, labels = {}, {}
+        slots, labels, fees = {}, {}, {}
         for b in c["batches"]:
             hm = to24(b["start"])
             labels[hm] = "%s · till %s" % (b["label"], b["end"])
+            if b.get("fee") in ("paid", "free"): fees[hm] = b["fee"].capitalize()
             for dkey in b["days"]:
                 slots.setdefault(dkey, [])
                 if hm not in slots[dkey]: slots[dkey].append(hm)
         for dkey in slots: slots[dkey].sort()
-        cls_cfg[c["id"]] = {"name": c["name"], "slots": slots, "labels": labels}
+        cls_cfg[c["id"]] = {"name": c["name"], "slots": slots, "labels": labels, "fees": fees}
     opts = '<option value="" selected disabled>Select one</option>'
     def try_key(x):   # ?try=gym|pt|nutrition preselects these (see dotfit.js)
         x = x.lower()
