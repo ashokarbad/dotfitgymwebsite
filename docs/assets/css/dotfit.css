@@ -2282,6 +2282,8 @@ a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]
 .ptx__when{margin:1.6rem 0 .4rem;padding:1.2rem 1.3rem;border-radius:20px;background:#16170F;color:#fff;display:grid;gap:.55rem;
   box-shadow:0 24px 50px -34px rgba(20,22,10,.8)}
 .ptx__wrow+.ptx__wrow{margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.12)}
+.ptx__wrow--same{border-top-style:dashed!important}
+.ptx__wdays span{font-weight:800}
 .ptx__wlabel{margin:0 0 .1rem;font-family:var(--f-display);font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
 .ptx__when p{margin:0;display:flex;align-items:center;gap:.6rem;font-size:1.02rem;font-weight:600}
 .ptx__when svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
