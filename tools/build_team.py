@@ -60,25 +60,12 @@ def card(m, i, compact=False):
     has_photo = bool(photo) and os.path.exists(os.path.join(SITE, photo))
     img = ('<img src="%s" alt="%s, %s at Dotfit Fitness" loading="lazy" decoding="async">'
            % (esc(photo), esc(title), esc(m["role"]))) if has_photo else ""
-    tags = "" if compact else "".join('<li>%s</li>' % esc(t) for t in m.get("specialization") or [])
-    label, msg = cta(m, title)
     return (
         '<article class="tm rv%s" data-group="%s" style="--i:%d">'
-        '<div class="tm__media">'
-        '<div class="tm__art" aria-hidden="true">%s</div>%s'
-        '<span class="tm__ico" aria-hidden="true"><svg viewBox="0 0 24 24">%s</svg></span>'
-        '<span class="tm__group">%s</span></div>'
-        '<div class="tm__body">'
-        '%s<h3 class="tm__name">%s</h3>'
-        '<p class="tm__bio">%s</p>%s'
-        '<a class="tm__cta" href="#" data-wa data-wa-msg="%s">%s %s</a>'
-        '</div></article>' % (
+        '<div class="tm__media"><div class="tm__art" aria-hidden="true">%s</div>%s</div>'
+        '<div class="tm__body">%s<h3 class="tm__name">%s</h3></div></article>' % (
             " has-photo" if has_photo else "", esc(m.get("group", "")), i % 3, silhouette(("p-" if compact else "") + esc(m["id"])), img,
-            ICONS.get(m.get("icon"), ICONS["dumbbell"]),
-            esc(GROUP_LABEL.get(m.get("group"), "")),
-            '<p class="tm__role">%s</p>' % esc(m["role"]) if name else "", esc(title),
-            esc(m.get("bio", "")), '<ul class="tm__tags">%s</ul>' % tags if tags else "",
-            wa_attr(msg), esc(label), ARROW))
+            '<p class="tm__role">%s</p>' % esc(m["role"]) if name else "", esc(title)))
 
 def main():
     with open(os.path.join(CONTENT, "team.json"), encoding="utf-8") as fh:
