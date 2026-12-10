@@ -778,7 +778,6 @@ const DOTFIT = {
         if (a == null || z == null) return;
         if (t < a) { chip.textContent = a - t <= 12 ? 'Today · starts in ' + dur(a - t) : 'Today'; chip.classList.add('is-soon'); }
         else if (t < z) { chip.textContent = 'On now'; chip.classList.add('is-on'); }
-        else { chip.textContent = 'Done for today'; chip.classList.add('is-done'); }
       });
     };
     live(); setInterval(live, 60000);
