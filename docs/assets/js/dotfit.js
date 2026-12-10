@@ -117,6 +117,21 @@ const DOTFIT = {
   });
   $$('[data-tel]').forEach(el => { el.href = 'tel:' + DOTFIT.phone; });
 
+  /* ── Snappier navigation on slow networks ──
+     The main pages are fetched quietly while the browser is idle, and a tapped
+     button shows it was pressed straight away instead of looking frozen. */
+  if (page === 'index' || page === '') {
+    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1800));
+    idle(() => ['services', 'classes', 'membership'].forEach(p => {
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = p; document.head.appendChild(l); }));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('a.btn[href]'); if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+    const h = b.getAttribute('href'); if (/^(#|tel:|mailto:|https?:|javascript:)/.test(h) || b.hasAttribute('data-wa')) return;
+    b.classList.add('is-go');
+  });
+  addEventListener('pageshow', () => $$('.btn.is-go').forEach(b => b.classList.remove('is-go')));   // back button
+
   /* ── "Book a trial" from anywhere: tell the booking form what was clicked ──
      Links to membership#trial without ?class / ?try get ?try=<nearest section
      ids> (e.g. zumba,group or nutrition), plus nutrition on the Nutrition page.
