@@ -2264,7 +2264,7 @@ a.acard__img{display:block;overflow:hidden}
 .phero--act::after{animation:none;
   background:linear-gradient(90deg,rgba(11,12,8,.94) 0%,rgba(11,12,8,.72) 45%,rgba(11,12,8,.35) 100%),
              linear-gradient(0deg,rgba(11,12,8,.9),transparent 45%)}
-a.acard__img[href="dpl"],a.acard__img[href="dpl.html"]{background-image:url('../../images/dpl-season-10.jpg'),var(--dots)!important;aspect-ratio:4/5;background-position:center top}
+a.acard__img[href="dpl"],a.acard__img[href="dpl.html"]{background-image:url('../../images/dpl-season-10.jpg'),var(--dots)!important;background-position:center}
 a.acard__img[href="trekking.html"],a.acard__img[href="trekking"]{background-position:center 40%}
 @media(prefers-reduced-motion:reduce){.ahero__bg{animation:none}}
 a.acard__img[href="community-events.html"],a.acard__img[href="community-events"]{background-position:center 30%}
