@@ -120,17 +120,28 @@ const DOTFIT = {
   /* ── Snappier navigation on slow networks ──
      The main pages are fetched quietly while the browser is idle, and a tapped
      button shows it was pressed straight away instead of looking frozen. */
-  if (page === 'index' || page === '') {
+  {
     const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1800));
-    idle(() => ['services', 'classes', 'membership'].forEach(p => {
+    idle(() => (page === 'index' ? ['services', 'classes', 'membership'] : ['./', 'membership']).forEach(p => {
       const l = document.createElement('link'); l.rel = 'prefetch'; l.href = p; document.head.appendChild(l); }));
   }
+  // Start fetching a page the moment a finger or mouse goes down on its link (before the click lands)
+  const warmed = new Set();
+  const warm = e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    if (!h || /^(#|tel:|mailto:|https?:|javascript:)/.test(h) || a.hasAttribute('data-wa') || warmed.has(h)) return;
+    warmed.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h.split('#')[0] || './'; document.head.appendChild(l);
+  };
+  document.addEventListener('touchstart', warm, { passive: true });
+  document.addEventListener('mousedown', warm, { passive: true });
   document.addEventListener('click', e => {
-    const b = e.target.closest('a.btn[href]'); if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+    const b = e.target.closest('a.btn[href], .nav__logo, .nav__links a, .foot a[href]'); if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
     const h = b.getAttribute('href'); if (/^(#|tel:|mailto:|https?:|javascript:)/.test(h) || b.hasAttribute('data-wa')) return;
+    const u = new URL(b.href, location.href); if (u.pathname.replace(/(\.html|\/)$/, '') === location.pathname.replace(/(\.html|\/)$/, '') && !u.search) return;   // same page: nothing loads
     b.classList.add('is-go');
   });
-  addEventListener('pageshow', () => $$('.btn.is-go').forEach(b => b.classList.remove('is-go')));   // back button
+  addEventListener('pageshow', () => $$('.is-go').forEach(b => b.classList.remove('is-go')));   // back button
 
   /* ── "Book a trial" from anywhere: tell the booking form what was clicked ──
      Links to membership#trial without ?class / ?try get ?try=<nearest section
