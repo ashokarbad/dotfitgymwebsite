@@ -86,8 +86,8 @@
     },
     {
       "id": "nutrition-coach",
-      "name": "[Trainer Name]",
-      "role": "Nutrition Coach",
+      "name": "Dinesh Sir",
+      "role": "Nutritionist",
       "group": "nutrition",
       "icon": "leaf",
       "bio": "Runs nutrition consultations and works with the training team on programs that need both.",
@@ -95,7 +95,7 @@
     },
     {
       "id": "floor-manager",
-      "name": "[Trainer Name]",
+      "name": "Yogesh Sir",
       "role": "Floor Manager",
       "group": "support",
       "icon": "clipboard",
