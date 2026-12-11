@@ -153,9 +153,17 @@ def main():
     offers = offers_html(d, plans, "#trial")
     nut = [a for a in d.get("addons", []) if a["name"].lower().startswith("nutrition")]
     if nut:
-        put("services.html", "NUTRITION_FEES", '<div class="addons rv" style="margin-top:2rem">%s</div>' % "".join(
-            '<div class="addon"><h3>%s</h3><p>%s</p><b>%s</b></div>' % (esc(a["name"]), esc(a.get("text", "")), esc(inr(a["price"]) + " " + a.get("period", "")))
-            for a in nut))
+        cards = []
+        for i, a in enumerate(nut):
+            per = a.get("period", "")
+            cards.append(
+                '<div class="nfee%s"><p class="nfee__tag">%s</p><h3>%s</h3><p class="nfee__txt">%s</p>'
+                '<p class="nfee__price"><span>\u20b9</span>%s<small>%s</small></p></div>'
+                % (" nfee--star" if i == len(nut) - 1 and len(nut) > 1 else "",
+                   "Single session" if i == 0 else "Full program",
+                   esc(a["name"]), esc(a.get("text", "")),
+                   "{:,}".format(int(a["price"])), esc(per)))
+        put("services.html", "NUTRITION_FEES", '<div class="nfees rv">%s</div>' % "".join(cards))
     put("membership.html", "PLANS", plans_html + ("\n" + offers if offers else "") + addons + fine)
 
     # Home shows the plans only; the upgrade offer lives on membership.html

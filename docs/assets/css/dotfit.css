@@ -2797,3 +2797,22 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .ttb__fee{display:inline-block;margin-left:.15rem;padding:.12rem .5rem;border-radius:4px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
 .ttb__fee--paid{background:#16170F;color:#fff}
 .ttb__fee--free{background:var(--lime);color:#23241E}
+
+/* Nutrition fees: premium price cards */
+.nfees{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-top:2rem}
+.nfee{position:relative;display:flex;flex-direction:column;padding:1.7rem 1.6rem 1.6rem;border-radius:var(--r);
+  background:linear-gradient(160deg,#2B2D22 0%,#16170F 100%);color:#fff;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 26px 50px -30px rgba(20,22,10,.75);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.nfee::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--lime),rgba(188,214,65,.15))}
+.nfee__tag{margin:0 0 1rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.nfee h3{font-family:var(--f-display);font-variation-settings:'wdth' 104,'wght' 760;text-transform:uppercase;font-size:1.05rem;margin:0 0 .5rem;color:#fff}
+.nfee__txt{margin:0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.62);flex:1}
+.nfee__price{margin:1.5rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);font-family:var(--f-display);
+  font-variation-settings:'wdth' 100,'wght' 800;font-size:2.5rem;line-height:1;color:#fff;letter-spacing:-.02em}
+.nfee__price span{font-size:1.3rem;margin-right:.12em;color:var(--lime);vertical-align:.5em}
+.nfee__price small{display:block;margin-top:.55rem;font-family:var(--f-body);font-variation-settings:normal;font-weight:600;
+  font-size:.82rem;letter-spacing:.02em;color:rgba(255,255,255,.55)}
+.nfee--star{border-color:rgba(188,214,65,.55);box-shadow:0 26px 50px -28px rgba(188,214,65,.35)}
+.nfee--star::before{background:var(--lime)}
+@media (hover:hover){.nfee:hover{transform:translateY(-4px)}}
+@media (max-width:520px){.nfee__price{font-size:2.15rem}}
