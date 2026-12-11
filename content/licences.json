@@ -6,7 +6,7 @@
       "title": "FSSAI registered",
       "label": "FSSAI Reg. No.",
       "number": "21526036005510",
-      "text": "Protein and supplements at our front desk are sold under a food business (retailer) registration with the Food Safety and Standards Authority of India, issued for these premises."
+      "text": "Registered with the Food Safety and Standards Authority of India as a food business (retailer), for these premises."
     },
     {
       "kind": "nutritionist",
@@ -15,13 +15,6 @@
       "number": "[Degree / certification, institute]",
       "name": "Dinesh Choudhary",
       "text": "Every consultation is run by our in-house nutritionist — general fitness nutrition, not medical or clinical dietetics."
-    },
-    {
-      "kind": "packs",
-      "title": "Sealed, original packs",
-      "label": "At the counter",
-      "number": "Batch & expiry on every tub",
-      "text": "Products are sold in the brand's sealed packaging. Ask us to show you the batch number, expiry date and brand authenticity sticker before you buy."
     }
   ]
 }
