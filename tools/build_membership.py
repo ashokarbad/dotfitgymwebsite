@@ -153,7 +153,7 @@ def main():
     offers = offers_html(d, plans, "#trial")
     nut = [a for a in d.get("addons", []) if a["name"].lower().startswith("nutrition")]
     if nut:
-        put("nutrition.html", "NUTRITION_FEES", '<div class="addons rv" style="margin-top:2rem">%s</div>' % "".join(
+        put("services.html", "NUTRITION_FEES", '<div class="addons rv" style="margin-top:2rem">%s</div>' % "".join(
             '<div class="addon"><h3>%s</h3><p>%s</p><b>%s</b></div>' % (esc(a["name"]), esc(a.get("text", "")), esc(inr(a["price"]) + " " + a.get("period", "")))
             for a in nut))
     put("membership.html", "PLANS", plans_html + ("\n" + offers if offers else "") + addons + fine)
