@@ -552,7 +552,7 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
   --img-dpl:none; /* photo not supplied yet: add docs/images/dpl.jpg, then set this back to url('images/dpl.jpg') */
   --img-trek:url('images/trekking.jpg');
   --img-outdoor:url('images/outdoor.jpg');
-  --img-challenge:none; /* photo not supplied yet: add docs/images/fitness-challenge.jpg, then set this back to url('images/fitness-challenge.jpg') */
+  --img-challenge:url('images/fitness-challenge.jpg');
   --img-yoga:url('images/yoga.jpg');
   --img-zumba:url('images/zumba.jpg');
   --img-cycling:url('images/cycling.jpg');
