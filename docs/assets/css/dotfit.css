@@ -1791,6 +1791,8 @@ html,body{background:var(--paper)}
 .fac__list li:nth-child(2) .fac__ico svg *{transition-delay:.12s}
 .fac__list li:nth-child(3) .fac__ico svg *{transition-delay:.24s}
 .fac__list li:nth-child(4) .fac__ico svg *{transition-delay:.36s}
+.fac__list li:nth-child(5) .fac__ico svg *{transition-delay:.48s}
+.fac__list li:nth-child(6) .fac__ico svg *{transition-delay:.6s}
 @media(max-width:760px){
   .fac{display:block}
   .fac__eyebrow{margin-bottom:.8rem}

@@ -1,14 +1,35 @@
 {
   "_readme": [
-    "Facilities list shown under 'Come and see the floor' on index.html and contact.html.",
+    "Facilities list shown on contact.html and services.html (Facilities section).",
     "Edit this file, then run: python3 tools/build_facilities.py",
-    "icon: one of water, washroom, changing, shower (see ICONS in the build script).",
+    "icon: one of water, washroom, changing, shower, locker, parking (see ICONS in the build script).",
     "note is optional: a small second line under the name."
   ],
   "items": [
-    {"name": "Filtered water", "icon": "water"},
-    {"name": "Washrooms", "icon": "washroom"},
-    {"name": "Changing rooms", "note": "Ladies & gents", "icon": "changing"},
-    {"name": "Showers", "icon": "shower"}
+    {
+      "name": "Changing rooms",
+      "note": "Ladies & gents",
+      "icon": "changing"
+    },
+    {
+      "name": "Lockers",
+      "icon": "locker"
+    },
+    {
+      "name": "Showers",
+      "icon": "shower"
+    },
+    {
+      "name": "Washrooms",
+      "icon": "washroom"
+    },
+    {
+      "name": "Filtered water",
+      "icon": "water"
+    },
+    {
+      "name": "Parking",
+      "icon": "parking"
+    }
   ]
 }
