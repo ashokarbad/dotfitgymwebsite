@@ -898,7 +898,7 @@ const DOTFIT = {
     // or a list of section ids from the page they clicked on (?try=zumba,group).
     // Anything unknown falls back to a gym trial, so the dropdown is never empty.
     const ALIAS = { 'personal-training': 'pt', personal: 'pt', 'one-on-one': 'pt', online: 'pt',
-                    nutrition: 'nutrition', 'nutrition-shop': 'nutrition', shop: 'nutrition' };
+                    nutrition: 'nutrition', 'nutrition-services': 'nutrition' };
     const choose = list => {
       const sel = $('#t-type');
       for (const raw of list) {

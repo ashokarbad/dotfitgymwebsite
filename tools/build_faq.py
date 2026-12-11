@@ -37,11 +37,6 @@ def tokens():
     yoga_when = listing(when(b) for b in yc["batches"])
     yr = yoga["rates"]
     dpl = next((e for e in load("events.json")["events"] if e.get("activity") == "dpl" and e["name"].lower().startswith("dpl season")), None)
-    prods = load("products.json")["products"]
-    brands = []
-    for p in prods:
-        b = p.get("brand") or p["name"].split()[0]
-        if b not in brands: brands.append(b)
     return {
         "plans": listing("%s %s %s" % (p["name"], inr(p["price"]), p["period"]) for p in mem["plans"]),
         "day_pass": rate(addon.get("day pass")),
@@ -52,7 +47,6 @@ def tokens():
         "classes": listing(c["name"] for c in cls["classes"]),
         "facilities": listing((f["name"] if i == 0 else f["name"].lower()) + (" (%s)" % f["note"].lower() if f.get("note") else "")
                               for i, f in enumerate(load("facilities.json")["items"])),
-        "products": listing(brands) + " whey protein",
         "nutrition_fee": rate(addon.get("nutrition consultation")),
         "nutrition_plan_fee": rate(addon.get("nutrition plan")),
         "dpl_season": "Season 10" if not dpl else re.sub(r"^DPL\s+", "", dpl["name"]),
