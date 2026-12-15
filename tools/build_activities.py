@@ -164,8 +164,10 @@ def teams_section(act):
         has_logo = bool(logo) and os.path.exists(os.path.join(SITE, logo))
         art = ('<img src="%s" alt="%s logo" loading="lazy" decoding="async">' % (esc(logo), esc(name or "Team %d" % (i + 1)))
                if has_logo else SHIELD % (i + 1))
-        cards.append('<li class="dteam rv%s" style="--i:%d"><div class="dteam__logo">%s</div><p class="dteam__name">%s</p>%s</li>' % (
-            "" if name else " dteam--tbc", i % 5, art, esc(name or "Team %d" % (i + 1)),
+        bg = (tm.get("bg") or "").strip() if has_logo else ""
+        cards.append('<li class="dteam rv%s%s" style="--i:%d"><div class="dteam__logo"%s>%s</div><p class="dteam__name">%s</p>%s</li>' % (
+            "" if name else " dteam--tbc", " dteam--img" if has_logo else "", i % 5,
+            ' style="background:%s"' % esc(bg) if bg else "", art, esc(name or "Team %d" % (i + 1)),
             '<p class="dteam__cap">Captain: %s</p>' % esc(tm["captain"]) if tm.get("captain") else ""))
     pending = sum(1 for tm in teams if not (tm.get("name") or "").strip())
     note = '<p class="dteams__note">Team names and logos for %s will be added soon.</p>' % esc(t.get("season", "this season")) if pending else ""

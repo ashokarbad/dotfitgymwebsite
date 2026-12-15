@@ -5,58 +5,69 @@
     "name: the team name. Empty shows 'Team 1', 'Team 2'... as a placeholder.",
     "logo: path to the logo, e.g. images/dpl-teams/team-01.png (square, transparent PNG is best). Empty shows a numbered shield.",
     "captain: optional, shown under the name.",
-    "season: shown in the section heading."
+    "season: shown in the section heading.",
+    "bg: optional background colour of the logo tile (the logo's own background colour)."
   ],
   "season": "Season 10",
   "teams": [
     {
-      "name": "",
-      "logo": "",
+      "name": "Destroyers",
+      "logo": "images/dpl-teams/team-01.png",
+      "bg": "#FFCB04",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Chetan Super Kings",
+      "logo": "images/dpl-teams/team-02.png",
+      "bg": "#FFFFFF",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Fit Freak",
+      "logo": "images/dpl-teams/team-03.png",
+      "bg": "#417CC0",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Spartans",
+      "logo": "images/dpl-teams/team-04.png",
+      "bg": "#6D6E70",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Bull Riders",
+      "logo": "images/dpl-teams/team-05.png",
+      "bg": "#77D407",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Thunder Strom",
+      "logo": "images/dpl-teams/team-06.png",
+      "bg": "#520F49",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Royal Challengers",
+      "logo": "images/dpl-teams/team-07.png",
+      "bg": "#2A3182",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "UC Players",
+      "logo": "images/dpl-teams/team-08.png",
+      "bg": "#F57B20",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "Royal Kings XI",
+      "logo": "images/dpl-teams/team-09.png",
+      "bg": "#00562E",
       "captain": ""
     },
     {
-      "name": "",
-      "logo": "",
+      "name": "SK Challengers",
+      "logo": "images/dpl-teams/team-10.png",
+      "bg": "#062057",
       "captain": ""
     }
   ]

@@ -2818,3 +2818,10 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .nfee--star::before{background:var(--lime)}
 @media (hover:hover){.nfee:hover{transform:translateY(-4px)}}
 @media (max-width:520px){.nfee__price{font-size:2.15rem}}
+
+/* DPL team cards with real logos: the logo sits on its own colour tile */
+.dteam--img{padding:.7rem .7rem 1.05rem}
+.dteam--img .dteam__logo{display:block;position:relative;width:100%;height:auto;aspect-ratio:1/1;border-radius:16px;margin-bottom:.85rem;overflow:hidden}
+.dteam--img .dteam__logo img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border-radius:0;object-fit:contain;padding:7%}
+.dteam--img:hover .dteam__logo{transform:scale(1.03)}
+@media(min-width:1001px){.dteams__grid{gap:1.1rem}}
