@@ -11,7 +11,7 @@
   "season": "Season 10",
   "teams": [
     {
-      "name": "Rising Dragons",
+      "name": "Rising Dragon",
       "logo": "images/dpl-teams/rising-dragons.png",
       "bg": "#FFFFFF",
       "captain": "Tukaram Sir"
@@ -59,7 +59,7 @@
       "captain": "Pratik Sir"
     },
     {
-      "name": "Royal Challengers",
+      "name": "Royal Challenge",
       "logo": "images/dpl-teams/team-07.png",
       "bg": "#2A3182",
       "captain": "Praveen Sir"
