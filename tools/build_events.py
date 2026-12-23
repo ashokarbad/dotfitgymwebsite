@@ -87,9 +87,9 @@ def main():
         e["_icon"] = icons.get(e.get("activity"))
     events.sort(key=lambda e: e["start"])
     today = datetime.date.today()
-    soon = [e for e in events if d(e.get("end") or e["start"]) >= today]   # past ones never come back
+    soon = [e for e in events if e.get("tbc") or d(e.get("end") or e["start"]) >= today]   # past ones never come back
     put("index.html", "EVENT-PILL", "\n".join(event(e, i) for i, e in enumerate(soon)))
-    live = [e["name"] for e in events if d(e.get("end") or e["start"]) >= today]
+    live = [e["name"] for e in soon]
     print("  events  %d in file, upcoming: %s" % (len(events), ", ".join(live) or "none (pill hidden)"))
     for e in events:
         if e.get("sample"):

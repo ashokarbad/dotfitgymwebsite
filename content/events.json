@@ -54,24 +54,6 @@
       "activity": "dpl"
     },
     {
-      "id": "new-year-transformation",
-      "activity": "challenges",
-      "sample": true,
-      "name": "New Year transformation challenge",
-      "short": "Transformation challenge",
-      "tag": "Fitness challenge",
-      "start": "2027-01-05",
-      "end": "2027-02-28",
-      "time": "",
-      "venue": "",
-      "about": "Eight weeks, a recorded starting point and a trainer keeping you to the target.",
-      "facts": [
-        "8 weeks",
-        "Start and end check-ins",
-        "Nutritionist support"
-      ]
-    },
-    {
       "id": "dpl-season-9",
       "activity": "dpl",
       "name": "DPL Season 9",
