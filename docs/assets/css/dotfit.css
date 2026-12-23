@@ -1203,6 +1203,12 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .a-in{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 110ms + 250ms)}
 .a-bar{animation:barIn .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d) * 110ms + 250ms);transform-origin:50% 100%}
 
+/* second hero photo: fades in over the first and back out, forever (no JS) */
+.hero__bg--2{background-image:url('../../images/hero-gym2.jpg');
+  background-image:image-set(url('../../images/hero-gym2.webp') type('image/webp'),url('../../images/hero-gym2.jpg') type('image/jpeg'));
+  opacity:0;transform:none;animation:heroSwap 16s ease-in-out 5s infinite both}
+@keyframes heroSwap{0%,4%{opacity:0}16%,46%{opacity:1}58%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero__bg--2{animation:none;opacity:0}}
 @keyframes heroZoom{from{transform:scale(1.14);filter:brightness(.6)}to{transform:scale(1.02);filter:brightness(1)}}
 @keyframes lineUp{from{transform:translateY(108%)}to{transform:translateY(0)}}
 @keyframes heroShine{from{background-position:100% 0}to{background-position:0 0}}
@@ -1213,6 +1219,8 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
   .hero__bg{background-image:url('../../images/hero-gym-m.jpg');
     background-image:image-set(url('../../images/hero-gym-m.webp') type('image/webp'),url('../../images/hero-gym-m.jpg') type('image/jpeg'));
     background-position:center}
+  .hero__bg--2{background-image:url('../../images/hero-gym2-m.jpg');
+    background-image:image-set(url('../../images/hero-gym2-m.webp') type('image/webp'),url('../../images/hero-gym2-m.jpg') type('image/jpeg'))}
   .hero--bg::after{background:linear-gradient(180deg,rgba(9,10,6,.62) 0%,rgba(9,10,6,.78) 45%,rgba(9,10,6,.94) 100%)}
   .hero--bg{min-height:0}
   .hero--bg .hero__in{padding:2.75rem 0 3rem}
