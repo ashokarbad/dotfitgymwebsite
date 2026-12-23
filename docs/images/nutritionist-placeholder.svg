@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Photo of Dinesh Sir coming soon">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F40"/><stop offset="1" stop-color="#2E3121"/></linearGradient>
+<radialGradient id="r" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#6d7a1c" stop-opacity=".55"/><stop offset="1" stop-color="#14160c" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="500" fill="#14160C"/><rect width="400" height="500" fill="url(#r)"/>
+<circle cx="200" cy="190" r="78" fill="url(#g)"/><path d="M36 500c0-124 74-200 164-200s164 76 164 200z" fill="url(#g)"/>
+</svg>
