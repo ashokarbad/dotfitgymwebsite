@@ -32,7 +32,7 @@ def silhouette(uid):
             '<circle cx="100" cy="92" r="40" fill="url(#tmSil-%s)"/>'
             '<path d="M18 250c0-62 37-100 82-100s82 38 82 100z" fill="url(#tmSil-%s)"/></svg>' % (uid, uid, uid))
 
-GROUPS = [("coaching", "Coaches"), ("classes", "Class instructors"), ("nutrition", "Nutrition"), ("support", "Floor & support")]
+GROUPS = [("coaching", "Coaches"), ("classes", "Class instructors"), ("nutrition", "Nutrition"), ("support", "Floor & support"), ("team", "Dotfit team")]
 GROUP_LABEL = dict(GROUPS)
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
