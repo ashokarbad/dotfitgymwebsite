@@ -1168,8 +1168,8 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 .hero--bg{color:#fff;background:#0B0C08;padding:0;min-height:clamp(600px,88vh,880px);display:flex;align-items:center;isolation:isolate}
 .hero--bg::before{display:none}
 /* Paths here are relative to THIS file (used inside the stylesheet, not inline). */
-.hero__bg{position:absolute;inset:0;z-index:-2;background:url('../../images/hero-bg.jpg') 70% center/cover no-repeat;
-  background-image:image-set(url('../../images/hero-bg.webp') type('image/webp'),url('../../images/hero-bg.jpg') type('image/jpeg'));
+.hero__bg{position:absolute;inset:0;z-index:-2;background:url('../../images/hero-gym.jpg') 70% center/cover no-repeat;
+  background-image:image-set(url('../../images/hero-gym.webp') type('image/webp'),url('../../images/hero-gym.jpg') type('image/jpeg'));
   transform-origin:70% 50%;animation:heroZoom 3.2s cubic-bezier(.2,.7,.2,1) both}
 .hero--bg::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
@@ -1210,8 +1210,8 @@ h3.display{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.05}
 @keyframes barIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
 @media(max-width:700px){
-  .hero__bg{background-image:url('../../images/hero-bg-m.jpg');
-    background-image:image-set(url('../../images/hero-bg-m.webp') type('image/webp'),url('../../images/hero-bg-m.jpg') type('image/jpeg'));
+  .hero__bg{background-image:url('../../images/hero-gym-m.jpg');
+    background-image:image-set(url('../../images/hero-gym-m.webp') type('image/webp'),url('../../images/hero-gym-m.jpg') type('image/jpeg'));
     background-position:center}
   .hero--bg::after{background:linear-gradient(180deg,rgba(9,10,6,.62) 0%,rgba(9,10,6,.78) 45%,rgba(9,10,6,.94) 100%)}
   .hero--bg{min-height:0}
@@ -2124,9 +2124,9 @@ a.acard__img{display:block;overflow:hidden}
    ═══════════════════════════════════════════════════════════════ */
 .plx{background:#0D0E09}
 .plx::after{content:"";position:absolute;inset:-24px;z-index:-2;pointer-events:none;
-  background:url('../../images/hero-bg.jpg') center 40%/cover no-repeat;filter:blur(6px) saturate(.7) brightness(.55)}
+  background:url('../../images/hero-gym.jpg') center 40%/cover no-repeat;filter:blur(6px) saturate(.7) brightness(.55)}
 @supports (background-image:image-set(url("x.webp") type("image/webp"))){
-  .plx::after{background-image:image-set(url('../../images/hero-bg.webp') type("image/webp"),url('../../images/hero-bg.jpg') type("image/jpeg"))}
+  .plx::after{background-image:image-set(url('../../images/hero-gym.webp') type("image/webp"),url('../../images/hero-gym.jpg') type("image/jpeg"))}
 }
 .plx::before{opacity:1;-webkit-mask-image:none;mask-image:none;background-size:auto;
   background:
