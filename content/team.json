@@ -14,75 +14,14 @@
  ],
  "members": [
   {
-   "id": "head-trainer",
-   "name": "[Trainer Name]",
-   "role": "Head Trainer",
-   "group": "coaching",
-   "icon": "star",
-   "bio": "Oversees programming across the floor and signs off on every new member's starting plan.",
-   "photo": "assets/img/team-head-trainer.jpg",
-   "specialization": [
-    "Strength programming",
-    "Form correction"
-   ],
-   "featured": true
-  },
-  {
-   "id": "personal-trainer",
-   "name": "[Trainer Name]",
-   "role": "Personal Trainer",
-   "group": "coaching",
-   "icon": "dumbbell",
-   "bio": "Works one-on-one with members on strength, technique and progress tracked session to session.",
-   "photo": "assets/img/team-personal-trainer.jpg",
-   "specialization": [
-    "1:1 coaching"
-   ],
-   "featured": true
-  },
-  {
-   "id": "strength-conditioning-coach",
-   "name": "[Trainer Name]",
-   "role": "Strength & Conditioning Coach",
-   "group": "coaching",
-   "icon": "bolt",
-   "bio": "Runs strength and conditioning programming for members training for performance, not just aesthetics.",
-   "photo": "assets/img/team-strength-conditioning-coach.jpg",
-   "specialization": [
-    "Strength & conditioning"
-   ],
-   "featured": true
-  },
-  {
-   "id": "functional-training-coach",
-   "name": "[Trainer Name]",
-   "role": "Functional Training Coach",
-   "group": "coaching",
-   "icon": "kettlebell",
-   "bio": "Coaches functional and movement-based training built around everyday strength and mobility.",
-   "photo": "assets/img/team-functional-training-coach.jpg",
-   "specialization": [
-    "Functional training",
-    "Mobility"
-   ]
-  },
-  {
    "id": "yoga-instructor",
-   "name": "[Trainer Name]",
+   "name": "Poonam Ma'am",
    "role": "Yoga Instructor",
    "group": "classes",
    "icon": "yoga",
    "bio": "Leads the yoga sessions — mobility, breath work and the sessions members lean on for recovery.",
-   "photo": "assets/img/team-yoga-instructor.jpg"
-  },
-  {
-   "id": "zumba-instructor",
-   "name": "[Trainer Name]",
-   "role": "Zumba Instructor",
-   "group": "classes",
-   "icon": "music",
-   "bio": "Runs the Zumba floor with the kind of energy that makes the cardio feel beside the point.",
-   "photo": "assets/img/team-zumba-instructor.jpg"
+   "photo": "assets/img/team-yoga-instructor.jpg",
+   "featured": true
   },
   {
    "id": "nutrition-coach",
@@ -91,7 +30,8 @@
    "group": "nutrition",
    "icon": "leaf",
    "bio": "Runs nutrition consultations and works with the training team on programs that need both.",
-   "photo": "assets/img/team-nutrition-coach.jpg"
+   "photo": "assets/img/team-nutrition-coach.jpg",
+   "featured": true
   },
   {
    "id": "floor-manager",
@@ -110,7 +50,8 @@
    "group": "support",
    "icon": "headset",
    "bio": "The first and last person most members talk to — membership, scheduling and everything in between.",
-   "photo": "assets/img/team-front-desk.jpg"
+   "photo": "assets/img/team-front-desk.jpg",
+   "featured": true
   },
   {
    "id": "team-1-danny",

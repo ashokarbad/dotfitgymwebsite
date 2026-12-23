@@ -2850,3 +2850,6 @@ h2.eyebrow{font-weight:inherit;line-height:inherit}
 .nhead__ph figcaption strong{font-family:var(--f-display);font-variation-settings:'wdth' 108,'wght' 800;text-transform:uppercase;font-size:1rem}
 .nhead__ph figcaption span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
 @media(max-width:760px){.nhead{grid-template-columns:1fr}.nhead__ph{max-width:240px}}
+
+/* Home team preview: names line up whether or not the card has a photo */
+.tmgrid--preview .tm.has-photo .tm__body{margin-top:0;padding-top:1.1rem}
